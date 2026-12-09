@@ -7,610 +7,227 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
   <style>
     * { box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #ffffff;
-      background-image: url('fondo-sortek.jpg');
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      color: #000000;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 32px 16px 36px 16px;
-      gap: 24px;
-      margin: 0;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        background-size: cover;
-        padding: 24px 14px 32px 14px;
-      }
-    }
-
+    body { font-family: 'Inter', sans-serif; background-color: #ffffff; background-image: url('fondo-sortek.jpg'); background-size: contain; background-position: center; background-repeat: no-repeat; background-attachment: fixed; color: #000000; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 28px 14px 36px 14px; gap: 20px; margin: 0; }
+    @media (max-width: 600px) { body { background-size: cover; padding: 22px 12px 30px 12px; } }
     .oculto { display: none !important; }
     .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 800; }
 
-    /* TOASTS ESTILO SISEI */
-    #toastContainer {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 12000;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: min(92vw, 380px);
-      pointer-events: none;
-    }
-    .toast {
-      padding: 12px 16px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
-      text-align: center;
-      animation: toastIn 0.28s ease-out;
-    }
-    .toast.ok { background: rgba(21, 128, 61, 0.94); }
-    .toast.err { background: rgba(220, 38, 38, 0.94); }
+    /* TOASTS */
+    #toastContainer { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 12000; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 380px); pointer-events: none; }
+    .toast { padding: 12px 16px; border-radius: 18px; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); text-align: center; animation: toastIn 0.28s ease-out; }
+    .toast.ok { background: linear-gradient(120deg, rgba(22, 163, 74, 0.94), rgba(16, 185, 129, 0.94)); }
+    .toast.err { background: linear-gradient(120deg, rgba(231, 33, 37, 0.95), rgba(255, 72, 0, 0.94)); }
     @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* TARJETAS LIQUID GLASS */
-    .encabezado-logos, .panel, .marco-boleto-glass, .pie-institucional {
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
-      backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 28px;
-      box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.08),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
-        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45),
-        inset 0 0 24px rgba(255, 255, 255, 0.25);
-    }
+    /* LIQUID GLASS PRINCIPALES */
+    .encabezado-logos, .panel, .marco-boleto-glass, .pie-institucional { width: 100%; max-width: 440px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.22) 100%); backdrop-filter: blur(26px) saturate(185%) brightness(1.06); -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.06); border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 30px; box-shadow: 0 20px 42px rgba(0, 0, 0, 0.08), inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.96), inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45), inset 0 0 26px rgba(255, 255, 255, 0.28); }
+    .encabezado-logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 16px 22px; }
+    .logo-sortek { display: block; max-width: 230px; max-height: 82px; object-fit: contain; }
+    .badge-rifa { display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0500ff; background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.52)); border: 1px solid rgba(5, 0, 255, 0.24); box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.9); }
+    .contenido-central { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .panel { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
 
-    .encabezado-logos {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 18px 24px;
-    }
-    .logo-sortek {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 240px;
-      max-height: 86px;
-      object-fit: contain;
-    }
-    .badge-rifa {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #0500ff;
-      background: rgba(5, 0, 255, 0.1);
-      border: 1px solid rgba(5, 0, 255, 0.22);
-    }
-
-    .contenido-central {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .panel {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    /* KPIS ESTILO SISEI (META 300 BOLETOS) */
+    /* MÓDULO GLOBAL LIQUID GLASS */
     @keyframes brilloNumeros { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes popNumero { 0% { transform: scale(0.88); opacity: 0.6; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
-    .bloque-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .meta-titulo {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #334155;
-      text-align: center;
-    }
-    .resumen-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .dato-kpi {
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 16px;
-      padding: 12px 6px 10px 6px;
-      text-align: center;
-      box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
-    }
-    .dato-kpi strong {
-      display: block;
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      background: linear-gradient(135deg, #0f172a, #334155);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .dato-kpi strong.azul {
-      background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloNumeros 4s ease infinite;
-    }
-    .dato-kpi strong.ok {
-      background: linear-gradient(135deg, #16a34a, #059669, #34d399);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloNumeros 4s ease infinite;
-    }
-    .dato-kpi strong.pend {
-      background: linear-gradient(135deg, #dc2626, #ef4444, #f97316);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .modulo-global { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(5, 0, 255, 0.14) 0%, rgba(0, 158, 255, 0.09) 48%, rgba(255, 255, 255, 0.44) 100%); backdrop-filter: blur(22px) saturate(195%) brightness(1.06); -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.06); border: 1.5px solid rgba(255, 255, 255, 0.86); border-radius: 26px; padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 14px 32px rgba(5, 0, 255, 0.12), inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.98), inset -1.5px -1.5px 4px rgba(5, 0, 255, 0.10), inset 0 0 28px rgba(255, 255, 255, 0.34); }
+    .modulo-global::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 44%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0)); pointer-events: none; }
+    .global-header { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .global-tag { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #0500ff; }
+    .global-fecha-pill { font-size: 10px; font-weight: 800; color: #0f172a; background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(255, 255, 255, 0.95); padding: 4px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(5, 0, 255, 0.08), inset 1px 1px 1.5px rgba(255, 255, 255, 1); }
+
+    /* RELOJ SPLIT-FLAP */
+    .split-flap-row { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .flap-prefix { font-family: 'Blinker', sans-serif; font-size: 23px; font-weight: 800; background: linear-gradient(135deg, #0500ff, #0099ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-right: 2px; margin-top: -12px; padding: 0 2px; }
+    .flap-sep { font-weight: 900; font-size: 18px; color: rgba(5, 0, 255, 0.35); margin-top: -12px; }
+    .flap-unit { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .flap-unit small { font-size: 8.5px; font-weight: 800; letter-spacing: 0.07em; color: #334155; text-transform: uppercase; }
+    .flap-card { position: relative; width: 52px; height: 46px; border-radius: 14px; background: linear-gradient(155deg, rgba(15, 23, 42, 0.90), rgba(30, 41, 59, 0.78)); color: #ffffff; font-family: 'Blinker', sans-serif; font-size: 29px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.42); box-shadow: 0 8px 16px rgba(15, 23, 42, 0.16), inset 1px 1px 1.5px rgba(255, 255, 255, 0.35); overflow: hidden; }
+    .flap-card::before { content: ""; position: absolute; inset: 0 0 50% 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03)); pointer-events: none; }
+    .flap-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.32); }
+    .flap-card.azul { background: linear-gradient(135deg, #0500ff, #0095ff); border-color: rgba(255, 255, 255, 0.58); box-shadow: 0 8px 18px rgba(5, 0, 255, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
+
+    /* KPIS BLINKER SIN RECORTES + ETIQUETA PEGADA */
+    .resumen-kpis { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .dato-kpi { background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.30)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.90); border-radius: 18px; padding: 8px 6px 8px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(5, 0, 255, 0.08), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98), inset -1px -1px 2px rgba(255, 255, 255, 0.45); }
+    .dato-kpi strong, .dato-resumen strong, .corte-pill strong { display: inline-block; font-family: 'Blinker', sans-serif; font-weight: 800; line-height: 1.18; padding: 2px 4px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #0b1120, #334155); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .dato-kpi strong { font-size: 27px; }
+    .dato-kpi strong.azul, .dato-resumen strong.azul, .corte-pill strong.azul { background: linear-gradient(135deg, #0500ff, #008cff, #00c8ff, #0500ff); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-kpi strong.ok, .dato-resumen strong.ok { background: linear-gradient(135deg, #16a34a, #059669, #34d399, #16a34a); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-kpi strong.pend, .dato-resumen strong.naranja { background: linear-gradient(135deg, #FF3B00, #FF6200, #FF9500, #FF4500); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
     .dato-kpi strong.pop-num { animation: popNumero 0.35s ease-out; }
-    .dato-kpi span {
-      display: block;
-      margin-top: 4px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #333333;
-      text-transform: uppercase;
-    }
+    .dato-kpi span { font-size: 9.5px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; margin-top: -3px; }
 
-    .barra-meta-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(5, 0, 255, 0.12);
-      overflow: hidden;
-    }
-    .barra-meta-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0500ff, #00c6ff, #16a34a);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .barra-meta-track { position: relative; width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.85); overflow: hidden; box-shadow: inset 0 1px 3px rgba(5, 0, 255, 0.12); }
+    .barra-meta-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0500ff, #00a2ff, #16a34a); box-shadow: 0 0 10px rgba(5, 0, 255, 0.35); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* BARRA DE SESIÓN Y TABS */
-    .barra-sesion {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-      padding-bottom: 12px;
-      gap: 8px;
-    }
-    .acciones-sesion {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .info-vendedor strong {
-      font-size: 15.5px;
-      font-weight: 800;
-      display: block;
-      color: #000000;
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
-    .info-vendedor span {
-      font-size: 11.5px;
-      color: #333333;
-      font-weight: 700;
-    }
+    /* CORTE DIARIO: AYER (IZQ) vs HOY (DER) SIN RECORTES */
+    .corte-diario-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .corte-pill { display: flex; justify-content: space-between; align-items: center; padding: 7px 14px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.30)); border: 1px solid rgba(255, 255, 255, 0.90); box-shadow: 0 6px 14px rgba(5, 0, 255, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.95); }
+    .corte-pill span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; }
+    .corte-pill strong { font-size: 26px; line-height: 1.2; padding: 2px 5px; }
 
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      padding: 4px;
-      border-radius: 999px;
-    }
-    .tab-btn {
-      padding: 9px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #222222;
-      box-shadow: none;
-    }
-    .tab-btn.activo {
-      background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85));
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25);
-    }
+    /* TOP 3 VERTICAL EN 2 COLUMNAS A LO ALTO (CEFIX | PAI-DI) */
+    .top-doble-wrap { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+    .top-extras-box { position: relative; background: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(219, 234, 254, 0.32)); border: 1px solid rgba(255, 255, 255, 0.92); border-radius: 20px; padding: 11px 9px; display: flex; flex-direction: column; gap: 7px; min-height: 148px; box-shadow: 0 8px 18px rgba(5, 0, 255, 0.07), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95); }
+    .top-extras-box.paidi-box { background: linear-gradient(155deg, rgba(255, 90, 0, 0.13), rgba(255, 255, 255, 0.60)); border-color: rgba(255, 110, 0, 0.42); box-shadow: 0 8px 18px rgba(255, 78, 0, 0.09), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95); }
+    .top-extras-head { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; padding-bottom: 6px; border-bottom: 1px solid rgba(5, 0, 255, 0.10); }
+    .top-extras-box.paidi-box .top-extras-head { border-bottom-color: rgba(255, 78, 0, 0.18); }
+    .top-extras-kicker { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #475569; }
+    .top-extras-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; background: linear-gradient(120deg, #0500ff, #0095ff); color: #ffffff; box-shadow: 0 4px 10px rgba(5, 0, 255, 0.22); }
+    .top-extras-box.paidi-box .top-extras-badge { background: linear-gradient(120deg, #FF4800, #FF7A00); box-shadow: 0 4px 10px rgba(255, 78, 0, 0.26); }
+    .top-lista { display: flex; flex-direction: column; gap: 5px; flex: 1; justify-content: center; }
+    .top-fila { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 6px 7px; border-radius: 12px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.96); }
+    .top-izq { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .medalla { width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Blinker', sans-serif; font-size: 11px; font-weight: 800; flex-shrink: 0; color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); }
+    .medalla.p1 { background: linear-gradient(135deg, #d97706, #fbbf24, #f59e0b); color: #3b1d00; }
+    .medalla.p2 { background: linear-gradient(135deg, #64748b, #cbd5e1, #94a3b8); color: #0f172a; }
+    .medalla.p3 { background: linear-gradient(135deg, #FF4800, #FF7A00); }
+    .top-nombre { font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .top-cant { font-family: 'Blinker', sans-serif; font-size: 17px; font-weight: 800; line-height: 1.1; color: #0500ff; flex-shrink: 0; }
+    .top-extras-box.paidi-box .top-cant { color: #FF4800; }
+    .top-vacio { font-size: 10.5px; color: #475569; text-align: center; padding: 12px 4px; font-weight: 600; line-height: 1.35; }
 
-    /* RESUMEN PERSONAL DEL VENDEDOR */
-    .resumen-vendedor {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .dato-resumen {
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: 14px;
-      padding: 8px 6px;
-      text-align: center;
-      box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
-    }
-    .dato-resumen strong { display: block; font-size: 15px; font-weight: 800; color: #000000; }
-    .dato-resumen span { font-size: 10px; font-weight: 700; color: #444444; text-transform: uppercase; }
+    /* MÓDULO PERSONAL Y CEGB */
+    .modulo-personal { background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 100%); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1.5px solid rgba(255, 255, 255, 0.90); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 13px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06), inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.98), inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45); }
+    .personal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid rgba(5, 0, 255, 0.10); padding-bottom: 9px; }
+    .personal-tag { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.07em; color: #0500ff; }
+    .serie-badge { padding: 4px 12px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; background: linear-gradient(120deg, #0500ff, #0095ff); color: #ffffff; box-shadow: 0 5px 14px rgba(5, 0, 255, 0.25), inset 1px 1px 1.5px rgba(255, 255, 255, 0.5); }
+    .serie-badge.club { background: linear-gradient(120deg, #0f172a, #0500ff); }
 
-    /* CHIPS DE BOLETOS */
-    .estado-boletos { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ayuda-chips { margin: -6px 0 0 0; font-size: 11px; color: #333333; font-weight: 500; }
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      color: #111111;
-      background: rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), inset 1px 1px 1.5px rgba(255, 255, 255, 0.9);
-      transition: transform 0.15s ease;
-    }
-    .chip.extra-disp {
-      background: rgba(5, 0, 255, 0.12);
-      border-color: rgba(5, 0, 255, 0.35);
-      color: #0500ff;
-    }
+    .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 10px; gap: 8px; }
+    .acciones-sesion { display: flex; gap: 6px; flex-shrink: 0; }
+    .info-vendedor strong { font-size: 15px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
+    .info-vendedor span { font-size: 11px; color: #334155; font-weight: 700; }
+
+    .resumen-vendedor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .dato-resumen { background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.30)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.92); border-radius: 18px; padding: 8px 6px 8px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98); }
+    .dato-resumen strong { font-size: 26px; }
+    .dato-resumen span { font-size: 9.5px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.03em; margin-top: -3px; }
+
+    /* FIRMA ELECTRÓNICA */
+    .pad-firma-wrap { background: #ffffff; border: 1.5px dashed rgba(5, 0, 255, 0.45); border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 2px 8px rgba(5, 0, 255, 0.05); }
+    .pad-canvas { width: 100%; height: 150px; border-radius: 12px; background: #ffffff; touch-action: none; cursor: crosshair; display: block; }
+    .pad-footer { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+    .pad-footer span { font-size: 10.5px; font-weight: 700; color: #64748b; }
+
+    .caja-contrato { background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(5, 0, 255, 0.18); border-radius: 16px; padding: 12px; max-height: 170px; overflow-y: auto; font-size: 11.5px; line-height: 1.5; color: #1e293b; }
+    .caja-contrato h5 { margin: 8px 0 4px 0; font-size: 11.5px; font-weight: 800; color: #0500ff; }
+    .caja-contrato h5:first-child { margin-top: 0; }
+    .caja-contrato p { margin: 0 0 6px 0; }
+
+    .resumen-paquete-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .paquete-cell { background: rgba(15, 23, 42, 0.90); color: #ffffff; border-radius: 14px; padding: 8px 10px; text-align: center; }
+    .paquete-cell span { display: block; font-size: 9px; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.05em; }
+    .paquete-cell strong { display: block; font-family: 'Blinker', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.1; }
+
+    .banner-espera-aval { background: linear-gradient(135deg, rgba(255, 85, 0, 0.14), rgba(255, 138, 0, 0.08), rgba(255, 255, 255, 0.72)); border: 1.5px solid rgba(255, 85, 0, 0.62); border-radius: 20px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .banner-espera-aval h4 { margin: 0; font-size: 14px; font-weight: 900; color: #FF4800; text-transform: uppercase; }
+    .banner-espera-aval p { margin: 0; font-size: 12px; color: #334155; font-weight: 600; line-height: 1.45; }
+
+    /* CHIPS */
+    .estado-boletos { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ayuda-chips { margin: -5px 0 0 0; font-size: 11px; color: #475569; font-weight: 500; }
+    .chip { padding: 7px 14px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 14.5px; font-weight: 800; letter-spacing: 0.02em; border: 1px solid rgba(255, 255, 255, 0.88); color: #0f172a; background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.35)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05), inset 1px 1px 1.5px rgba(255, 255, 255, 0.95); transition: transform 0.15s ease; }
+    .chip.extra-disp { background: linear-gradient(135deg, rgba(5, 0, 255, 0.16), rgba(0, 153, 255, 0.10)); border-color: rgba(5, 0, 255, 0.35); color: #0500ff; }
     .chip.vendido, .chip.revision { cursor: pointer; }
     .chip.vendido:hover, .chip.revision:hover { transform: scale(1.06); }
-    .chip.revision {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(120deg, rgba(245, 158, 11, 0.92), rgba(251, 191, 36, 0.9), rgba(217, 119, 6, 0.92));
-      background-size: 250% 250%;
-      animation: flujoLiquido 5s ease infinite;
-      border: 1px solid rgba(254, 243, 199, 0.85);
-      color: #451a03;
-      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.32), inset 1px 1px 2px rgba(255, 255, 255, 0.7);
-    }
+    .chip.revision { background: linear-gradient(120deg, #FF4800, #FF6D00, #FF8A00, #FF4800); background-size: 240% 240%; animation: flujoLiquido 4.5s ease infinite; border: 1px solid rgba(255, 255, 255, 0.72); color: #ffffff; box-shadow: 0 7px 18px rgba(255, 82, 0, 0.42), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
 
-    /* PANEL CONSULTA / REENVÍO */
-    .panel-reenvio {
-      background: rgba(255, 255, 255, 0.74);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(5, 0, 255, 0.25);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-    }
+    .panel-reenvio { background: rgba(255, 255, 255, 0.86); border: 1.5px solid rgba(5, 0, 255, 0.25); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 26px rgba(5, 0, 255, 0.10); }
     .reenvio-header { display: flex; justify-content: space-between; align-items: center; }
     .reenvio-header strong { font-size: 14px; color: #0500ff; }
     .reenvio-datos { font-size: 12.5px; color: #222222; line-height: 1.45; }
     .reenvio-botones { display: flex; flex-direction: column; gap: 7px; }
     .reenvio-botones button { padding: 10px 14px; font-size: 13px; }
 
-    /* PANEL CORTE COMPLETO + BOLETOS EXTRAORDINARIOS */
-    .panel-completado {
-      background: rgba(240, 253, 244, 0.70);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(22, 163, 74, 0.6);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
-    }
+    .panel-completado { background: linear-gradient(135deg, rgba(240, 253, 244, 0.82), rgba(220, 252, 231, 0.55)); border: 1.5px solid rgba(22, 163, 74, 0.55); border-radius: 20px; padding: 15px; text-align: center; display: flex; flex-direction: column; gap: 9px; }
+    .panel-completado.espera-cierre { background: linear-gradient(135deg, rgba(255, 85, 0, 0.14), rgba(255, 136, 0, 0.08), rgba(255, 255, 255, 0.62)); border-color: rgba(255, 85, 0, 0.60); }
     .panel-completado p { margin: 0; font-size: 13.5px; color: #166534; font-weight: 800; line-height: 1.35; }
-    .panel-completado small { font-size: 11.5px; color: #15803d; font-weight: 600; }
+    .panel-completado.espera-cierre p { color: #FF4800; }
+    .panel-completado small { font-size: 11.5px; color: #334155; font-weight: 600; line-height: 1.4; }
 
-    /* INPUTS Y PIN CON OJITO */
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
-    input[type="text"], input[type="tel"], input[type="password"], select {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #000000;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-      transition: all 0.2s ease;
-    }
-    input:focus, select:focus {
-      outline: none;
-      background: rgba(255, 255, 255, 0.85);
-      border-color: rgba(5, 0, 255, 0.55);
-      box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12);
-    }
+    .panel-club-banner { background: linear-gradient(135deg, rgba(5, 0, 255, 0.12), rgba(0, 170, 255, 0.08), rgba(255, 255, 255, 0.55)); border: 1.5px solid rgba(5, 0, 255, 0.25); border-radius: 18px; padding: 13px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .panel-club-banner strong { font-size: 12.5px; color: #0500ff; }
+    .panel-club-banner span { font-size: 11.5px; color: #334155; font-weight: 600; }
+
+    /* INPUTS */
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #111111; }
+    input[type="text"], input[type="tel"], input[type="password"], input[type="datetime-local"], input[type="number"], select { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #000000; font-family: 'Inter', sans-serif; font-size: 14.5px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.95); transition: all 0.2s ease; }
+    input:focus, select:focus { outline: none; background: rgba(255, 255, 255, 0.94); border-color: rgba(5, 0, 255, 0.60); box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12); }
     .pin-wrapper { position: relative; display: flex; align-items: center; }
     .pin-wrapper input { padding-right: 46px; }
-    .btn-ojo {
-      position: absolute;
-      right: 8px;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: #333333;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-      backdrop-filter: none;
-    }
+    .btn-ojo { position: absolute; right: 8px; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: none; background: transparent; color: #333333; display: flex; align-items: center; justify-content: center; box-shadow: none; backdrop-filter: none; }
 
-    .caja-tyc {
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      border-radius: 14px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.45);
-      font-size: 12px;
-    }
+    .caja-tyc { border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 14px; padding: 10px 13px; background: rgba(255, 255, 255, 0.50); font-size: 12px; }
     .caja-tyc summary { cursor: pointer; font-weight: 700; color: #000000; user-select: none; }
     .texto-tyc { margin-top: 8px; color: #222222; line-height: 1.5; }
-    .check-tyc { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; font-weight: 600; }
-    .check-tyc input { width: 16px; height: 16px; accent-color: #0500ff; }
+    .check-tyc { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; cursor: pointer; font-weight: 600; line-height: 1.35; }
+    .check-tyc input { width: 16px; height: 16px; accent-color: #0500ff; margin-top: 1px; flex-shrink: 0; }
 
-    /* BOTONES LIQUID GLASS + PUSH SQUISH */
+    /* BOTONES LIQUID GLASS */
     @keyframes flujoLiquido { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes destelloCristal { 0% { left: -120%; } 35%, 100% { left: 140%; } }
-    @keyframes reboteSlime {
-      0%   { transform: scale(0.85, 0.82) translateY(3px); }
-      35%  { transform: scale(1.06, 1.05) translateY(-1px); }
-      62%  { transform: scale(0.96, 0.97) translateY(1px); }
-      82%  { transform: scale(1.02, 1.01) translateY(0); }
-      100% { transform: scale(1, 1) translateY(0); }
-    }
+    @keyframes reboteSlime { 0% { transform: scale(0.85, 0.82) translateY(3px); } 35% { transform: scale(1.06, 1.05) translateY(-1px); } 62% { transform: scale(0.96, 0.97) translateY(1px); } 82% { transform: scale(1.02, 1.01) translateY(0); } 100% { transform: scale(1, 1) translateY(0); } }
 
-    button {
-      position: relative;
-      overflow: hidden;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      user-select: none;
-      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.04); }
+    button { position: relative; overflow: hidden; padding: 13px 18px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(16px) saturate(165%); -webkit-backdrop-filter: blur(16px) saturate(165%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease; }
+    button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.05); }
     button.slime-bounce { animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
     button:active { animation: none; transform: scale(0.85, 0.82) translateY(3px); transition: transform 0.08s ease-out; filter: brightness(0.94); }
     button:disabled, button:disabled::after { opacity: 0.45; cursor: not-allowed; transform: none; animation: none; }
 
-    .btn-generar, .btn-whatsapp, .btn-extra {
-      background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88));
-      background-size: 250% 250%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
-    }
-    .btn-completado, .chip.vendido {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(120deg, rgba(22, 163, 74, 0.88), rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.9), rgba(22, 163, 74, 0.88));
-      background-size: 250% 250%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
-    }
-    .btn-critico {
-      background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
-      background-size: 250% 250%;
-      animation: flujoLiquido 6s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(231, 33, 37, 0.28);
-    }
-    .btn-descargar {
-      background: linear-gradient(135deg, rgba(20, 20, 20, 0.84), rgba(0, 0, 0, 0.72));
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.35);
-    }
+    .btn-generar, .btn-whatsapp, .btn-extra { background: linear-gradient(120deg, rgba(5, 0, 255, 0.92), rgba(0, 145, 255, 0.88), rgba(45, 30, 255, 0.94), rgba(5, 0, 255, 0.92)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.52); color: #ffffff; box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); }
+    .btn-completado, .chip.vendido { position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.88), rgba(16, 185, 129, 0.94)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.58); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.30), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
+    .btn-naranja { background: linear-gradient(120deg, #FF4800, #FF6A00, #FF8800, #FF4800); background-size: 250% 250%; animation: flujoLiquido 4.5s ease infinite; border: 1px solid rgba(255, 255, 255, 0.60); color: #ffffff; white-space: nowrap; flex-shrink: 0; box-shadow: 0 9px 22px rgba(255, 78, 0, 0.40), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.50); }
+    .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.45); color: #ffffff; box-shadow: 0 8px 18px rgba(231, 33, 37, 0.28); }
+    .btn-descargar { background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76)); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; }
     .btn-mini { padding: 8px 13px; font-size: 12px; }
-    .btn-actualizar, .btn-otro {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      color: #000000;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
-    }
-    .btn-ayuda {
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(0, 0, 0, 0.14);
-      color: #222222;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 11px 18px;
-    }
+    .btn-actualizar, .btn-otro { background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46)); border: 1px solid rgba(255, 255, 255, 0.90); color: #000000; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.96); }
+    .btn-ayuda { background: linear-gradient(135deg, rgba(255, 85, 0, 0.14), rgba(255, 130, 0, 0.08), rgba(255, 255, 255, 0.56)); border: 1.5px solid rgba(255, 85, 0, 0.58); color: #FF4800; font-size: 13px; font-weight: 800; padding: 11px 16px; box-shadow: 0 6px 16px rgba(255, 85, 0, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.85); }
+    .btn-generar::after, .btn-whatsapp::after, .btn-completado::after, .btn-extra::after, .btn-naranja::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent); transform: skewX(-25deg); animation: destelloCristal 4.5s ease-in-out infinite; pointer-events: none; }
 
-    .btn-generar::after, .btn-whatsapp::after, .btn-completado::after, .btn-extra::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      transform: skewX(-25deg);
-      animation: destelloCristal 4.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* BLOQUES ADMIN ESTILO SISEI */
-    .bloque-info {
-      background: rgba(255, 255, 255, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 18px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bloque-info h4 {
-      margin: 0;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #0500ff;
-      text-transform: uppercase;
-    }
-    .lista-scroll {
-      max-height: 260px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .fila-admin {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      padding: 9px 11px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      gap: 8px;
-    }
-    .badge-pill {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
+    /* BLOQUES ADMIN */
+    .bloque-info { background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.30)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 22px; padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95); }
+    .bloque-info h4 { margin: 0; font-size: 12px; font-weight: 900; color: #0500ff; text-transform: uppercase; letter-spacing: 0.05em; }
+    .bloque-alerta { background: linear-gradient(135deg, rgba(255, 85, 0, 0.18) 0%, rgba(255, 138, 0, 0.11) 52%, rgba(255, 255, 255, 0.56) 100%); backdrop-filter: blur(18px) saturate(185%); -webkit-backdrop-filter: blur(18px) saturate(185%); border: 1.5px solid rgba(255, 85, 0, 0.68); border-radius: 22px; padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 26px rgba(255, 82, 0, 0.18), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.92); }
+    .bloque-alerta h4 { margin: 0; font-size: 12.5px; font-weight: 900; color: #FF4500; text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+    .lista-scroll { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+    .fila-admin { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); gap: 10px; }
+    .badge-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
     .badge-pill.ok { background: rgba(22, 163, 74, 0.16); color: #15803d; }
     .badge-pill.pend { background: rgba(0, 0, 0, 0.08); color: #444444; }
-    .badge-pill.rev { background: rgba(245, 158, 11, 0.24); color: #92400e; }
     .badge-pill.ext { background: rgba(5, 0, 255, 0.12); color: #0500ff; }
-    .filtro-pill {
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      border-radius: 999px;
-      border: 1px solid rgba(5, 0, 255, 0.2);
-      background: rgba(255, 255, 255, 0.65);
-      color: #1e293b;
-      cursor: pointer;
-    }
+    .badge-pill.warn { background: rgba(255, 85, 0, 0.16); color: #FF4800; }
+    .filtro-pill { padding: 5px 11px; font-size: 11px; font-weight: 800; border-radius: 999px; border: 1px solid rgba(5, 0, 255, 0.22); background: rgba(255, 255, 255, 0.8); color: #1e293b; cursor: pointer; }
     .filtro-pill.activo { background: #0500ff; color: #ffffff; border-color: #0500ff; }
 
-    /* MODAL ADMIN CORRECCIÓN */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(10, 14, 28, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 380px;
-      padding: 24px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(242, 246, 255, 0.90));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .modal-card h3 { margin: 0; font-size: 17px; font-weight: 900; color: #0500ff; }
+    .firma-preview-box { background: #ffffff; border: 1px solid rgba(5, 0, 255, 0.22); border-radius: 16px; padding: 10px; text-align: center; }
+    .firma-preview-box img { max-height: 75px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* BOLETO Y ACCIONES */
-    .acciones { display: none; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; }
+    /* MODALES */
+    .modal-overlay { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(10, 14, 28, 0.62); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .modal-card { width: 100%; max-width: 390px; padding: 24px; border-radius: 28px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 246, 255, 0.90)); border: 1.5px solid rgba(255, 255, 255, 0.96); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24), inset 1.5px 1.5px 2px rgba(255, 255, 255, 1); display: flex; flex-direction: column; gap: 12px; }
+    .modal-card h3 { margin: 0; font-size: 17px; font-weight: 900; color: #0500ff; }
+    .modal-resumen-box { background: rgba(5, 0, 255, 0.06); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 14px; padding: 11px 13px; font-size: 12.5px; line-height: 1.5; color: #0f172a; }
+
+    /* BOLETO Y ENTREGA */
+    .acciones { display: none; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.36)); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 26px; padding: 16px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08); }
+    .acciones-titulo { margin: 0; font-size: 13px; font-weight: 800; color: #15803d; text-align: center; }
     .marco-boleto-glass { padding: 18px; display: flex; justify-content: center; align-items: center; }
-    canvas {
-      max-width: 100%;
-      width: 360px;
-      height: auto;
-      border: none;
-      border-radius: 18px;
-      background-color: #ffffff;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
-    }
+    #lienzoBoleto { max-width: 100%; width: 360px; height: auto; border: none; border-radius: 18px; background-color: #ffffff; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18); }
 
     /* PIE INSTITUCIONAL */
-    .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 24px; text-align: center; }
-    .logo-fideico { width: 165px; max-width: 100%; height: auto; object-fit: contain; }
-    .logo-cefix { width: 180px; max-width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
+    .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 22px; text-align: center; }
+    .logo-fideico { width: 160px; max-width: 100%; height: auto; object-fit: contain; }
+    .logo-cefix { width: 175px; max-width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
     .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
     .leyenda-cargo strong { font-style: normal; font-weight: 700; color: #000000; }
 
@@ -619,76 +236,16 @@
     @keyframes escanerLaser { 0% { top: 6%; opacity: 0.4; } 50% { top: 88%; opacity: 1; } 100% { top: 6%; opacity: 0.4; } }
     @keyframes pulsoOro { 0%, 100% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.25), inset 0 0 18px rgba(255, 215, 0, 0.15); } 50% { box-shadow: 0 0 42px rgba(255, 215, 0, 0.55), inset 0 0 28px rgba(255, 235, 150, 0.3); } }
     @keyframes barraCargaOro { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
-
-    .overlay-maquinando {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(8, 10, 18, 0.72);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-    }
-    .tarjeta-maquinando {
-      width: 100%;
-      max-width: 340px;
-      padding: 28px 24px;
-      border-radius: 28px;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(24, 22, 18, 0.92), rgba(12, 11, 9, 0.96));
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      animation: pulsoOro 2.4s ease-in-out infinite;
-    }
-    .boleto-scan {
-      position: relative;
-      width: 96px;
-      height: 150px;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 215, 0, 0.7);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 240, 170, 0.26), rgba(184, 134, 11, 0.12));
-      background-size: 220% 220%;
-      animation: brilloDorado 3s ease infinite;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
+    .overlay-maquinando { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 10, 18, 0.72); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
+    .tarjeta-maquinando { width: 100%; max-width: 340px; padding: 28px 24px; border-radius: 28px; text-align: center; background: linear-gradient(145deg, rgba(24, 22, 18, 0.92), rgba(12, 11, 9, 0.96)); border: 1.5px solid rgba(255, 215, 0, 0.45); display: flex; flex-direction: column; align-items: center; gap: 16px; animation: pulsoOro 2.4s ease-in-out infinite; }
+    .boleto-scan { position: relative; width: 96px; height: 150px; border-radius: 14px; border: 2px solid rgba(255, 215, 0, 0.7); background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 240, 170, 0.26), rgba(184, 134, 11, 0.12)); background-size: 220% 220%; animation: brilloDorado 3s ease infinite; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
     .boleto-scan span { display: block; height: 6px; border-radius: 999px; background: rgba(255, 223, 100, 0.35); }
     .boleto-scan span:nth-child(1) { width: 64%; }
     .boleto-scan span:nth-child(2) { width: 46%; }
     .boleto-scan span:nth-child(3) { width: 72%; height: 22px; border-radius: 6px; }
     .boleto-scan span:nth-child(4) { width: 52%; }
-    .laser-dorado {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, #fff7c2, #ffd700, #fff7c2, transparent);
-      box-shadow: 0 0 14px 3px rgba(255, 215, 0, 0.9);
-      animation: escanerLaser 1.6s ease-in-out infinite;
-    }
-    .titulo-oro {
-      margin: 0;
-      font-family: 'Blinker', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: linear-gradient(120deg, #b8860b, #ffd700, #fff4b8, #d4af37, #ffd700);
-      background-size: 250% 250%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: brilloDorado 3s ease infinite;
-    }
+    .laser-dorado { position: absolute; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, transparent, #fff7c2, #ffd700, #fff7c2, transparent); box-shadow: 0 0 14px 3px rgba(255, 215, 0, 0.9); animation: escanerLaser 1.6s ease-in-out infinite; }
+    .titulo-oro { margin: 0; font-family: 'Blinker', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; background: linear-gradient(120deg, #b8860b, #ffd700, #fff4b8, #d4af37, #ffd700); background-size: 250% 250%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: brilloDorado 3s ease infinite; }
     .subtitulo-oro { margin: 0; font-size: 13px; font-weight: 500; color: rgba(255, 244, 198, 0.85); }
     .barra-oro-fondo { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 215, 0, 0.16); overflow: hidden; }
     .barra-oro-flujo { width: 45%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, transparent, #ffd700, #fff4b8, #d4af37); animation: barraCargaOro 1.4s ease-in-out infinite; }
@@ -698,61 +255,77 @@
   <div id="toastContainer"></div>
   <span class="precarga-fuente" aria-hidden="true">SORTEK CEFIX</span>
 
-  <!-- LOGO SUPERIOR: SORTEK -->
   <header class="encabezado-logos">
     <img src="sortek-logo.png" alt="SORTEK" class="logo-sortek">
     <span class="badge-rifa">Juárez a las Alturas · AR°8</span>
   </header>
 
   <main class="contenido-central">
-    <!-- 1. PANTALLA DE ACCESO (LOGIN CON ID + META 300) -->
+    <!-- 1. PANTALLA DE ACCESO (LOGIN) -->
     <section class="panel" id="panelLogin">
-      <div class="bloque-meta">
-        <div class="meta-titulo">Avance Global · Meta 300 Boletos</div>
+      <div class="modulo-global">
+        <div class="global-header">
+          <span class="global-tag">Avance Global · CEFIX</span>
+          <span class="global-fecha-pill" id="loginFechaRifaTxt">Fecha por definir</span>
+        </div>
+        <div class="split-flap-row">
+          <span class="flap-prefix">T-</span>
+          <div class="flap-unit"><div class="flap-card" id="loginDD">--</div><small>DÍAS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="loginHH">--</div><small>HRS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="loginMM">--</div><small>MIN</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card azul" id="loginSS">--</div><small>SEG</small></div>
+        </div>
         <div class="resumen-kpis">
-          <div class="dato-kpi"><strong id="loginMetaPct" class="azul">0%</strong><span>Avance</span></div>
+          <div class="dato-kpi"><strong id="loginMetaPct" class="azul">0%</strong><span>Meta 300</span></div>
           <div class="dato-kpi"><strong id="loginMetaVendidos">0/300</strong><span>Vendidos</span></div>
           <div class="dato-kpi"><strong id="loginMetaFaltan" class="pend">300</strong><span>Faltan</span></div>
         </div>
         <div class="barra-meta-track"><div id="loginBarraMeta" class="barra-meta-fill"></div></div>
+        <div class="corte-diario-grid">
+          <div class="corte-pill"><span>Ayer</span><strong id="loginAyer">0</strong></div>
+          <div class="corte-pill"><span>Hoy</span><strong id="loginHoy" class="azul">0</strong></div>
+        </div>
+        <!-- TOP 3 EN 2 COLUMNAS VERTICALES -->
+        <div class="top-doble-wrap">
+          <div class="top-extras-box">
+            <div class="top-extras-head">
+              <span class="top-extras-kicker">★ Top 3 Extras</span>
+              <span class="top-extras-badge">CEFIX</span>
+            </div>
+            <div id="loginTopCefix" class="top-lista"></div>
+          </div>
+          <div class="top-extras-box paidi-box">
+            <div class="top-extras-head">
+              <span class="top-extras-kicker">★ Top 3 Extras</span>
+              <span class="top-extras-badge">PAI-DI</span>
+            </div>
+            <div id="loginTopPaidi" class="top-lista"></div>
+          </div>
+        </div>
       </div>
 
       <form id="formLogin" onsubmit="event.preventDefault(); iniciarSesion();" style="display:flex; flex-direction:column; gap:14px;">
         <div>
-          <label for="loginMatricula">ID de Integrante (Ej. CX2 o PAIDI-40)</label>
-          <input
-            type="text"
-            id="loginMatricula"
-            name="username"
-            placeholder="EJ. CX2"
-            autocomplete="username"
-            style="text-transform: uppercase;"
-            oninput="this.value = this.value.toUpperCase()"
-            onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('loginPin').focus(); }"
-          >
+          <label for="loginMatricula">ID (Ej. CX2 o PAIDI-40)</label>
+          <input type="text" id="loginMatricula" name="username" placeholder="EJ. CX2" autocomplete="username" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="alDarEnter(event, 'loginPin')">
         </div>
         <div>
           <label for="loginPin">PIN personal (4 dígitos)</label>
           <div class="pin-wrapper">
-            <input
-              type="password"
-              id="loginPin"
-              name="password"
-              placeholder="••••"
-              inputmode="numeric"
-              maxlength="6"
-              autocomplete="current-password"
-            >
-            <button type="button" class="btn-ojo" onclick="togglePin()" aria-label="Mostrar u ocultar PIN">
+            <input type="password" id="loginPin" name="password" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="current-password" onkeydown="alDarEnter(event, null, iniciarSesion)">
+            <button type="button" class="btn-ojo" onclick="togglePinCampo('loginPin', 'iconoOjo')" aria-label="Mostrar u ocultar PIN">
               <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             </button>
           </div>
         </div>
-        <button type="submit" class="btn-generar" id="btnLogin">Ingresar a mis boletos</button>
+        <button type="submit" class="btn-generar" id="btnLogin">Ingresar a SORTEK</button>
       </form>
     </section>
 
-    <!-- 2. PANEL DEL EMISOR + ADMIN -->
+    <!-- 2. PANEL PRINCIPAL -->
     <section class="panel oculto" id="panelEmisor">
       <div class="barra-sesion">
         <div class="info-vendedor">
@@ -765,46 +338,148 @@
         </div>
       </div>
 
-      <!-- META GLOBAL 300 ESTILO SISEI -->
-      <div class="bloque-meta">
-        <div class="meta-titulo">Meta Global CEFIX · 300 Boletos</div>
+      <!-- MÓDULO GLOBAL -->
+      <div class="modulo-global">
+        <div class="global-header">
+          <span class="global-tag">Avance Global · Meta 300</span>
+          <span class="global-fecha-pill" id="mainFechaRifaTxt">Fecha por definir</span>
+        </div>
+        <div class="split-flap-row">
+          <span class="flap-prefix">T-</span>
+          <div class="flap-unit"><div class="flap-card" id="mainDD">--</div><small>DÍAS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="mainHH">--</div><small>HRS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="mainMM">--</div><small>MIN</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card azul" id="mainSS">--</div><small>SEG</small></div>
+        </div>
         <div class="resumen-kpis">
-          <div class="dato-kpi"><strong id="mainMetaPct" class="azul">0%</strong><span>Avance</span></div>
+          <div class="dato-kpi"><strong id="mainMetaPct" class="azul">0%</strong><span>Meta 300</span></div>
           <div class="dato-kpi"><strong id="mainMetaVendidos">0/300</strong><span>Vendidos</span></div>
           <div class="dato-kpi"><strong id="mainMetaFaltan" class="pend">300</strong><span>Faltan</span></div>
         </div>
         <div class="barra-meta-track"><div id="mainBarraMeta" class="barra-meta-fill"></div></div>
-      </div>
-
-      <!-- PESTAÑAS (SOLO VISIBLES PARA ADMIN) -->
-      <nav class="nav-tabs oculto" id="navTabsAdmin">
-        <button type="button" class="tab-btn activo" id="tabBoletos" onclick="cambiarVista('boletos')">Mis Boletos</button>
-        <button type="button" class="tab-btn" id="tabAdmin" onclick="cambiarVista('admin')">Admin FiDEICO</button>
-      </nav>
-
-      <!-- VISTA 1: MIS BOLETOS -->
-      <div id="vistaBoletos" style="display:flex; flex-direction:column; gap:15px;">
-        <!-- RESUMEN PERSONAL -->
-        <div class="resumen-vendedor">
-          <div class="dato-resumen">
-            <strong id="statVendidos">0/0</strong>
-            <span>Obligatorios</span>
+        <div class="corte-diario-grid">
+          <div class="corte-pill"><span>Ayer</span><strong id="mainAyer">0</strong></div>
+          <div class="corte-pill"><span>Hoy</span><strong id="mainHoy" class="azul">0</strong></div>
+        </div>
+        <div class="top-doble-wrap">
+          <div class="top-extras-box">
+            <div class="top-extras-head">
+              <span class="top-extras-kicker">★ Top 3 Extras</span>
+              <span class="top-extras-badge">CEFIX</span>
+            </div>
+            <div id="mainTopCefix" class="top-lista"></div>
           </div>
-          <div class="dato-resumen">
-            <strong id="statExtras">0</strong>
-            <span>Extras</span>
-          </div>
-          <div class="dato-resumen">
-            <strong id="statDinero">$0</strong>
-            <span>Acumulado</span>
+          <div class="top-extras-box paidi-box">
+            <div class="top-extras-head">
+              <span class="top-extras-kicker">★ Top 3 Extras</span>
+              <span class="top-extras-badge">PAI-DI</span>
+            </div>
+            <div id="mainTopPaidi" class="top-lista"></div>
           </div>
         </div>
+      </div>
 
-        <!-- CHIPS DE BOLETOS -->
+      <!-- VISTA 0 (VENDEDOR BLOQUEADO): FIRMA CONSTANCIA CEGB -->
+      <div id="vistaFirmaCEGB" class="modulo-personal oculto">
+        <div class="personal-header">
+          <span class="personal-tag">Paso Obligatorio · Constancia CEGB</span>
+          <span class="serie-badge" id="badgeSerieFirma">SERIE A</span>
+        </div>
+
+        <div id="bloqueFirmarCEGB" style="display:flex; flex-direction:column; gap:12px;">
+          <p style="margin:0; font-size:12.5px; color:#1e293b; font-weight:600; line-height:1.45;">
+            Para desbloquear tus boletos asignados debes revisar y firmar electrónicamente tu <strong>Constancia de Entrega y Recepción de Boletaje (CEGB)</strong> ante FiDEICO.
+          </p>
+
+          <div class="resumen-paquete-grid" id="resumenPaqueteCEGB"></div>
+
+          <div class="caja-contrato">
+            <h5>I. Identificación y Asignación</h5>
+            <p>La Subdirección Financiera (FiDEICO) hace constar la entrega formal del paquete de recaudación correspondiente a tu Serie para su comercialización en la Actividad Recaudatoria AR°8 (Rifa Juárez a las Alturas).</p>
+            <h5>II. Responsabilidad del Receptor</h5>
+            <p>1) Dar seguimiento y control al boletaje asignado. 2) Entregar el 100% de los recursos económicos obtenidos por los boletos vendidos. 3) Devolver o registrar cancelación de boletos no comercializados cuando corresponda. 4) Entregar comprobantes de liquidación (SPEI) y atender la conciliación ante FiDEICO.</p>
+            <h5>III. Disposiciones Administrativas</h5>
+            <p>Mientras existan boletos pendientes de comprobar, recursos sin liquidar o documentación de cierre sin formalizar, tu expediente permanecerá abierto ante FiDEICO. El incumplimiento podrá derivar en suspensión de actividades/proyectos de CEFIX y medidas administrativas, incluida la baja en procesos de incorporación PAI-DI cuando aplique.</p>
+            <h5>IV. Formalización Electrónica</h5>
+            <p>Esta constancia se formaliza mediante firma electrónica, re-confirmación con PIN personal, estampa de tiempo oficial, código QR y huella SHA-256 generada por el sistema SORTEK.</p>
+          </div>
+
+          <div>
+            <label for="telFirmaVendedor">Tu Teléfono WhatsApp (10 dígitos)</label>
+            <input type="tel" id="telFirmaVendedor" placeholder="Ej. 6561234567" maxlength="16" onkeydown="alDarEnter(event, 'pinFirmaVendedor')">
+          </div>
+
+          <label class="check-tyc">
+            <input type="checkbox" id="chkAceptoCEGB1">
+            <span>Confirmo haber recibido la asignación de mi serie, cantidad de boletos y valor total del paquete.</span>
+          </label>
+          <label class="check-tyc">
+            <input type="checkbox" id="chkAceptoCEGB2">
+            <span>He leído y acepto las responsabilidades administrativas, reglas de liquidación y consecuencias ante FiDEICO.</span>
+          </label>
+
+          <div>
+            <label>Traza tu firma electrónica en el recuadro:</label>
+            <div class="pad-firma-wrap">
+              <canvas id="padFirmaVendedor" class="pad-canvas" width="640" height="240"></canvas>
+              <div class="pad-footer">
+                <span>Firma con tu dedo o mouse</span>
+                <button type="button" class="btn-actualizar btn-mini" style="padding:5px 10px; font-size:11px;" onclick="limpiarPad('vendedor')">Limpiar firma</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="pinFirmaVendedor">Confirma tu PIN personal para sellar la firma</label>
+            <div class="pin-wrapper">
+              <input type="password" id="pinFirmaVendedor" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="alDarEnter(event, null, enviarFirmaVendedor)">
+              <button type="button" class="btn-ojo" onclick="togglePinCampo('pinFirmaVendedor', 'iconoOjoFirma')" aria-label="Ver PIN">
+                <svg id="iconoOjoFirma" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-generar" id="btnEnviarFirmaCEGB" onclick="enviarFirmaVendedor()">Firmar y solicitar liberación de boletos</button>
+        </div>
+
+        <div id="bloqueEsperandoAval" class="banner-espera-aval oculto">
+          <h4>⏳ Firma Enviada · Esperando Aval de FiDEICO</h4>
+          <p id="textoFechaFirmaEnviada">Tu firma electrónica fue registrada correctamente.</p>
+          <p>En cuanto FiDEICO avale y genere tu Constancia CEGB, tus boletos se desbloquearán automáticamente aquí.</p>
+          <button type="button" class="btn-whatsapp btn-mini" onclick="avisarFideicoFirmaLista()">Avisar a FiDEICO por WhatsApp</button>
+          <button type="button" class="btn-actualizar btn-mini" onclick="actualizarEstado()">↻ Verificar si ya se desbloquearon</button>
+        </div>
+      </div>
+
+      <!-- VISTA 1: CONTROL PERSONAL -->
+      <div id="vistaBoletos" class="modulo-personal oculto">
+        <div class="personal-header">
+          <span class="personal-tag" id="etiquetaPanelPersonal">Control Personal</span>
+          <span class="serie-badge" id="badgeSeriePersonal">SERIE A</span>
+        </div>
+
+        <button type="button" id="btnVerMiCEGB" class="btn-actualizar btn-mini oculto" onclick="abrirMiCEGB()" style="width:100%;">
+          📄 Descargar mi Constancia CEGB Avalada (PDF)
+        </button>
+
+        <div id="panelClubBanner" class="panel-club-banner oculto">
+          <strong>VENTA INSTITUCIONAL CEFIX · SOLO EXTRAS</strong>
+          <span>Esta cuenta emite únicamente boletos extraordinarios directos del club.</span>
+          <button type="button" class="btn-extra btn-mini" id="btnAgregarExtraClub" onclick="agregarBoletoExtra()">+ Habilitar boleto extraordinario</button>
+        </div>
+
+        <div class="resumen-vendedor">
+          <div class="dato-resumen"><strong id="statVendidos" class="azul">0/0</strong><span>Obligatorios</span></div>
+          <div class="dato-resumen"><strong id="statExtras">0</strong><span>Extras</span></div>
+          <div class="dato-resumen"><strong id="statDinero" class="ok">$0</strong><span>Acumulado</span></div>
+        </div>
+
         <div id="estadoBoletos" class="estado-boletos"></div>
-        <p class="ayuda-chips">Toca un boleto verde o amarillo para consultar o reenviar su comprobante.</p>
+        <p class="ayuda-chips">Toca un boleto verde o naranja para consultar o reenviar su comprobante.</p>
 
-        <!-- TARJETA CONSULTA / REENVÍO -->
         <div id="panelReenvio" class="panel-reenvio oculto">
           <div class="reenvio-header">
             <strong id="reenvioFolio">Boleto</strong>
@@ -818,27 +493,24 @@
           </div>
         </div>
 
-        <!-- AVISO DE META PERSONAL COMPLETA + BOLETOS EXTRAORDINARIOS -->
         <div id="panelCompletado" class="panel-completado oculto">
-          <p id="textoCompletado">¡Completaste el 100% de tus boletos obligatorios!</p>
-          <small id="subtextoCompletado">Ya puedes habilitar boletos extraordinarios uno por uno o enviar tu corte a FiDEICO.</small>
-          <button type="button" class="btn-extra" id="btnAgregarExtra" onclick="agregarBoletoExtra()">+ Agregar boleto extraordinario</button>
+          <p id="textoCompletado"></p>
+          <small id="subtextoCompletado"></small>
+          <button type="button" class="btn-extra oculto" id="btnAgregarExtra" onclick="agregarBoletoExtra()">+ Agregar boleto extraordinario</button>
           <button type="button" class="btn-completado" onclick="notificarCorteCompleto()">Enviar resumen y notificar a FiDEICO</button>
         </div>
 
         <div>
           <label for="numero">Selecciona tu Boleto #</label>
-          <select id="numero"></select>
+          <select id="numero" onkeydown="alDarEnter(event, 'nombre')"></select>
         </div>
-
         <div>
           <label for="nombre">Titular del Boleto (Comprador)</label>
-          <input type="text" id="nombre" placeholder="EJ. IAN PABLO REYES RAMÍREZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('telefono').focus(); }">
+          <input type="text" id="nombre" placeholder="EJ. IAN PABLO REYES RAMÍREZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="alDarEnter(event, 'telefono')">
         </div>
-
         <div>
           <label for="telefono">Teléfono (10 dígitos)</label>
-          <input type="tel" id="telefono" placeholder="Ej. 6562784337" maxlength="16" onblur="limpiarCampoTelefono()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); generarBoleto(); }">
+          <input type="tel" id="telefono" placeholder="Ej. 6562784337" maxlength="16" onblur="limpiarCampoTelefono()" onkeydown="alDarEnter(event, null, abrirModalPinEmision)">
         </div>
 
         <details class="caja-tyc">
@@ -854,34 +526,64 @@
           <span>El titular acepta los Términos y Condiciones.</span>
         </label>
 
-        <button type="button" class="btn-generar" id="btnGenerar" onclick="generarBoleto()">Generar Boleto ($100.00 MXN)</button>
-        <button type="button" class="btn-ayuda" onclick="solicitarAyuda()">¿Error al llenar un boleto? Solicitar ayuda</button>
+        <button type="button" class="btn-generar" id="btnGenerar" onclick="abrirModalPinEmision()">Generar Boleto ($100.00 MXN)</button>
+        <button type="button" class="btn-ayuda" onclick="solicitarAyuda()">⚠ ¿Error al llenar un boleto? Solicitar revisión</button>
       </div>
 
-      <!-- VISTA 2: PANEL ADMINISTRADOR FiDEICO -->
+      <!-- VISTA 2: PANEL ADMINISTRADOR FiDEICO (EXCLUSIVO ADMIN, SIN VENTA) -->
       <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="resumen-vendedor">
-          <div class="dato-resumen">
-            <strong id="adminTotalDinero">$0</strong>
-            <span>Recaudado</span>
-          </div>
-          <div class="dato-resumen">
-            <strong id="adminTotalExtras">0</strong>
-            <span>Extras vend.</span>
-          </div>
-          <div class="dato-resumen">
-            <strong id="adminTotalRev">0</strong>
-            <span>En revisión</span>
-          </div>
+          <div class="dato-resumen"><strong id="adminTotalDinero" class="ok">$0</strong><span>Recaudado</span></div>
+          <div class="dato-resumen"><strong id="adminTotalExtras" class="azul">0</strong><span>Extras</span></div>
+          <div class="dato-resumen"><strong id="adminTotalRev" class="naranja">0</strong><span>Revisión</span></div>
         </div>
 
-        <!-- BANDEJA DE REVISIÓN Y CORRECCIÓN DIRECTA -->
+        <!-- 1. BANDEJA ENTREGAS CEGB -->
+        <div class="bloque-info" style="border-color:rgba(5,0,255,0.35);">
+          <h4>✍ Entregas CEGB por Avalar y Emitidas</h4>
+          <div id="adminListaCEGB" class="lista-scroll"></div>
+        </div>
+
+        <!-- 2. FIRMA OFICIAL AZUL DE FiDEICO -->
         <div class="bloque-info">
-          <h4>Boletos en Revisión / Corrección</h4>
+          <h4>Firma Oficial FiDEICO (Color Azul)</h4>
+          <div id="previewFirmaAdminWrap" class="firma-preview-box oculto">
+            <img id="previewFirmaAdminImg" src="" alt="Firma Oficial FiDEICO">
+            <span style="display:block; margin-top:4px; font-size:10.5px; font-weight:700; color:#15803d;">✓ Firma azul oficial guardada y lista para avalar con PIN</span>
+          </div>
+          <details id="detailsPadAdmin">
+            <summary style="cursor:pointer; font-size:12px; font-weight:800; color:#0500ff;">Dibujar o actualizar Firma Oficial Azul</summary>
+            <div style="display:flex; flex-direction:column; gap:9px; margin-top:10px;">
+              <div class="pad-firma-wrap">
+                <canvas id="padFirmaAdmin" class="pad-canvas" width="640" height="240"></canvas>
+                <div class="pad-footer">
+                  <span style="color:#0500ff;">Tinta azul oficial (#0500ff)</span>
+                  <button type="button" class="btn-actualizar btn-mini" style="padding:5px 10px; font-size:11px;" onclick="limpiarPad('admin')">Limpiar</button>
+                </div>
+              </div>
+              <div>
+                <label for="pinGuardarFirmaAdmin">Confirma tu PIN de Admin para guardar</label>
+                <input type="password" id="pinGuardarFirmaAdmin" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="alDarEnter(event, null, guardarFirmaOficialAdmin)">
+              </div>
+              <button type="button" class="btn-generar btn-mini" id="btnGuardarFirmaAdmin" onclick="guardarFirmaOficialAdmin()">Guardar Firma Oficial Azul</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- 3. BANDEJA NARANJA ASTRONAUTA -->
+        <div class="bloque-alerta">
+          <h4>⚠ Boletos en Revisión / Corrección</h4>
           <div id="adminListaRevision" class="lista-scroll"></div>
         </div>
 
-        <!-- CONTROL DE VENDEDORES -->
+        <!-- 4. FECHA OFICIAL DE LA RIFA -->
+        <div class="bloque-info">
+          <h4>Fecha y Hora Oficial de la Rifa</h4>
+          <input type="datetime-local" id="inputFechaRifaAdmin" onkeydown="alDarEnter(event, null, guardarFechaRifaAdmin)">
+          <button type="button" class="btn-generar btn-mini" onclick="guardarFechaRifaAdmin()">Guardar fecha del sorteo</button>
+        </div>
+
+        <!-- 5. CONTROL DE VENDEDORES -->
         <div class="bloque-info">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <h4>Avance por Vendedor (Series)</h4>
@@ -891,49 +593,118 @@
           <button type="button" class="btn-actualizar btn-mini" onclick="copiarPendientesWhatsApp()">Copiar lista de pendientes (WhatsApp)</button>
         </div>
 
-        <!-- BUSCADOR GLOBAL DE BOLETOS -->
+        <!-- 6. AGREGAR NUEVO VENDEDOR -->
+        <div class="bloque-info">
+          <h4>+ Agregar Nuevo Vendedor</h4>
+          <div class="grid-2">
+            <div><label for="nuevoVendSerie">Serie (Ej. AK)</label><input type="text" id="nuevoVendSerie" placeholder="AK" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()" onkeydown="alDarEnter(event, 'nuevoVendId')"></div>
+            <div><label for="nuevoVendId">ID (Ej. CX36)</label><input type="text" id="nuevoVendId" placeholder="CX36" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()" onkeydown="alDarEnter(event, 'nuevoVendNombre')"></div>
+          </div>
+          <div><label for="nuevoVendNombre">Nombre completo</label><input type="text" id="nuevoVendNombre" placeholder="NOMBRE APELLIDOS" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()" onkeydown="alDarEnter(event, 'nuevoVendTel')"></div>
+          <div><label for="nuevoVendTel">Teléfono WhatsApp (10 dígitos)</label><input type="tel" id="nuevoVendTel" placeholder="6561234567" maxlength="16" onkeydown="alDarEnter(event, 'nuevoVendOblig')"></div>
+          <div class="grid-2">
+            <div>
+              <label for="nuevoVendOblig">Boletos Oblig.</label>
+              <select id="nuevoVendOblig" onkeydown="alDarEnter(event, 'nuevoVendPin')">
+                <option value="4">4 (CEFIX)</option>
+                <option value="7">7 (PAI-DI)</option>
+                <option value="0">0 (Solo Extras / Club)</option>
+              </select>
+            </div>
+            <div><label for="nuevoVendPin">PIN (4 dígitos)</label><input type="text" id="nuevoVendPin" placeholder="Ej. 4821" maxlength="6" inputmode="numeric" onkeydown="alDarEnter(event, null, agregarVendedorAdmin)"></div>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn-actualizar btn-mini" onclick="generarPinAleatorio()">Generar PIN</button>
+            <button type="button" class="btn-completado btn-mini" id="btnGuardarNuevoVend" onclick="agregarVendedorAdmin()">Agregar vendedor</button>
+          </div>
+        </div>
+
+        <!-- 7. BUSCADOR GLOBAL DE BOLETOS -->
         <div class="bloque-info">
           <h4>Buscar cualquier boleto vendido</h4>
-          <input type="text" id="adminBuscadorBoleto" placeholder="Buscar por folio (A1), comprador o vendedor..." oninput="renderAdminBuscador()">
+          <input type="text" id="adminBuscadorBoleto" placeholder="Buscar por folio (A1), comprador o vendedor..." oninput="renderAdminBuscador()" onkeydown="alDarEnter(event, null, renderAdminBuscador)">
           <div id="adminListaBuscador" class="lista-scroll"></div>
         </div>
       </div>
     </section>
 
-    <!-- MARCO TRANSPARENTE PARA EL BOLETO -->
+    <!-- MARCO TRANSPARENTE VISTA PREVIA BOLETO -->
     <div id="marcoBoleto" class="marco-boleto-glass oculto">
       <canvas id="lienzoBoleto" width="898" height="1920"></canvas>
     </div>
 
-    <!-- BOTONES DE ENTREGA -->
+    <!-- BOTONES DE ENTREGA BOLETO -->
     <div class="acciones" id="panelAcciones">
+      <p class="acciones-titulo" id="tituloUltimoBoleto">✓ Boleto emitido y listo para entregar</p>
       <button type="button" class="btn-whatsapp" onclick="abrirWhatsApp()">1. Enviar por WhatsApp</button>
       <button type="button" class="btn-otro" id="btnCopiarMensaje" onclick="copiarMensajeActual()">2. Copiar mensaje de WhatsApp</button>
       <button type="button" class="btn-descargar" onclick="descargarPDF()">3. Descargar copia en PDF</button>
     </div>
   </main>
 
-  <!-- PIE INSTITUCIONAL -->
   <footer class="pie-institucional">
     <img src="fideico-logo.png" alt="FiDEICO" class="logo-fideico">
     <img src="cefix-logo.png" alt="CEFIX" class="logo-cefix">
     <p class="leyenda-cargo">Sistema administrado y operado a cargo de <strong>FiDEICO</strong>.</p>
   </footer>
 
+  <!-- MODAL CONFIRMAR EMISIÓN DE BOLETO CON PIN -->
+  <div id="modalPinEmision" class="modal-overlay oculto">
+    <div class="modal-card">
+      <h3>Autorizar emisión de boleto</h3>
+      <div class="modal-resumen-box" id="resumenEmisionModal"></div>
+      <div>
+        <label for="inputPinEmision">Confirma tu PIN de vendedor para emitir</label>
+        <div class="pin-wrapper">
+          <input type="password" id="inputPinEmision" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="alDarEnter(event, null, confirmarYGenerarBoleto)">
+          <button type="button" class="btn-ojo" onclick="togglePinCampo('inputPinEmision', 'iconoOjoModal')" aria-label="Ver PIN">
+            <svg id="iconoOjoModal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="btn-generar" onclick="confirmarYGenerarBoleto()">Confirmar y generar boleto</button>
+      <button type="button" class="btn-actualizar" onclick="cerrarModalPinEmision()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN: AVALAR CEGB CON PIN -->
+  <div id="modalAvalarCEGB" class="modal-overlay oculto">
+    <div class="modal-card">
+      <h3>Avalar Entrega CEGB</h3>
+      <div class="modal-resumen-box" id="resumenAvalCEGB"></div>
+      <div>
+        <label for="inputPinAvalAdmin">Confirma tu PIN de Admin para estampar tu firma azul y liberar boletos</label>
+        <div class="pin-wrapper">
+          <input type="password" id="inputPinAvalAdmin" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="alDarEnter(event, null, ejecutarAvalYGenerarCEGB)">
+          <button type="button" class="btn-ojo" onclick="togglePinCampo('inputPinAvalAdmin', 'iconoOjoAval')" aria-label="Ver PIN">
+            <svg id="iconoOjoAval" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="btn-completado" onclick="ejecutarAvalYGenerarCEGB()">Avalar, generar PDF y liberar</button>
+      <button type="button" class="btn-actualizar" onclick="cerrarModalAvalCEGB()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN: CEGB LISTO PARA WHATSAPP -->
+  <div id="modalCegbListo" class="modal-overlay oculto">
+    <div class="modal-card">
+      <h3 style="color:#15803d;">✓ Constancia CEGB Emitida</h3>
+      <div class="modal-resumen-box" id="resumenCegbListo"></div>
+      <button type="button" class="btn-whatsapp" onclick="enviarCegbListoWhatsApp()">Enviar constancia por WhatsApp</button>
+      <button type="button" class="btn-descargar" onclick="abrirCegbListoPdf()">Abrir PDF en Drive</button>
+      <button type="button" class="btn-actualizar" onclick="document.getElementById('modalCegbListo').classList.add('oculto')">Cerrar</button>
+    </div>
+  </div>
+
   <!-- MODAL ADMIN: CORREGIR Y REGENERAR BOLETO -->
   <div id="modalCorregir" class="modal-overlay oculto">
     <div class="modal-card">
-      <h3 id="modalCorregirTitulo">Corregir Folio</h3>
+      <h3 id="modalCorregirTitulo" style="color:#FF4800;">⚠ Corregir Folio</h3>
       <p id="modalCorregirMeta" style="margin:0; font-size:12px; color:#475569; font-weight:600;"></p>
-      <div>
-        <label for="editNombre">Nombre del Titular</label>
-        <input type="text" id="editNombre" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
-      </div>
-      <div>
-        <label for="editTelefono">Teléfono (10 dígitos)</label>
-        <input type="tel" id="editTelefono" maxlength="16">
-      </div>
-      <button type="button" class="btn-generar" onclick="guardarCorreccionAdmin()">Guardar y regenerar PDF</button>
+      <div><label for="editNombre">Nombre del Titular</label><input type="text" id="editNombre" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="alDarEnter(event, 'editTelefono')"></div>
+      <div><label for="editTelefono">Teléfono (10 dígitos)</label><input type="tel" id="editTelefono" maxlength="16" onkeydown="alDarEnter(event, null, guardarCorreccionAdmin)"></div>
+      <button type="button" class="btn-naranja" onclick="guardarCorreccionAdmin()">⚠ Guardar y regenerar PDF</button>
       <button type="button" class="btn-actualizar" onclick="cerrarModalCorregir()">Cancelar</button>
     </div>
   </div>
@@ -942,40 +713,32 @@
   <div id="overlayMaquinando" class="overlay-maquinando oculto">
     <div class="tarjeta-maquinando">
       <div class="boleto-scan">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span><span></span>
         <div class="laser-dorado"></div>
       </div>
-      <h3 class="titulo-oro" id="textoEstadoOro">MAQUINANDO BOLETO</h3>
-      <p class="subtitulo-oro" id="subtextoEstadoOro">Grabando folio y datos oficiales...</p>
-      <div class="barra-oro-fondo">
-        <div class="barra-oro-flujo"></div>
-      </div>
+      <h3 class="titulo-oro" id="textoEstadoOro">MAQUINANDO DOCUMENTO</h3>
+      <p class="subtitulo-oro" id="subtextoEstadoOro">Grabando folio y sellando datos oficiales...</p>
+      <div class="barra-oro-fondo"><div class="barra-oro-flujo"></div></div>
     </div>
   </div>
 
   <script>
     const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxOClEE1I9yY0j85tLwD3RGacstcO1VC5P2GaetNKi5uSubHpwSPYADjmWo5_kQI7Wa/exec";
     const TELEFONO_ADMIN = "6562784337";
+    const NOMBRE_RESPONSABLE_FIDEICO = "Ian Pablo Reyes Ramírez";
     const URL_TYC = "https://drive.google.com/file/d/1I38z-LxOnhz3AKTxoKuvpfa_a-Qpqv5u/view?usp=drive_link";
 
     const canvas = document.getElementById('lienzoBoleto');
     const ctx = canvas.getContext('2d');
     const selectNumero = document.getElementById('numero');
 
-    let vendedorActivo = null;
-    let pinActivo = "";
-    let metaGlobal = 300;
-    let totalVendidosGlobal = 0;
-    let foliosVendidos = [];
-    let foliosEnRevision = [];
-    let detallesVentas = {};
-    let adminData = null;
-    let boletoConsultaActual = null;
-    let boletoEditandoAdmin = null;
-    let soloIncompletos = false;
+    let vendedorActivo = null, miCEGB = { estatus: "SIN_FIRMAR" }, pinActivo = "";
+    let metaGlobal = 300, totalVendidosGlobal = 0, vendidosHoy = 0, vendidosAyer = 0, fechaRifaIso = "";
+    let topExtras = { cefix: [], paidi: [] };
+    let foliosVendidos = [], foliosEnRevision = [], detallesVentas = {}, adminData = null;
+    let boletoConsultaActual = null, boletoEditandoAdmin = null, emisionPendiente = null;
+    let cegbPendienteAval = null, ultimoCegbEmitido = null, soloIncompletos = false;
+    let ultimoFolio = "", ultimoNombre = "", ultimoTelefonoLimpio = "", ultimoUrlPdf = "";
 
     let plantillaCargada = false;
     const imagenFondo = new Image();
@@ -983,11 +746,44 @@
     imagenFondo.src = "plantilla.png";
     imagenFondo.onload = () => { plantillaCargada = true; };
 
-    let ultimoFolio = "";
-    let ultimoNombre = "";
-    let ultimoTelefonoLimpio = "";
-    let ultimoUrlPdf = "";
-    let boletoListoParaOtro = false;
+    let plantillaCegbImg = null;
+    function cargarPlantillaCEGB() {
+      if (plantillaCegbImg) return Promise.resolve(plantillaCegbImg);
+      const rutas = ["cegb-plantilla.jpg", "4.jpg", "cegb-plantilla.png"];
+      return new Promise(resolve => {
+        let i = 0;
+        const probar = () => {
+          if (i >= rutas.length) return resolve(null);
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => { plantillaCegbImg = img; resolve(img); };
+          img.onerror = () => { i++; probar(); };
+          img.src = rutas[i];
+        };
+        probar();
+      });
+    }
+
+    function cargarDataUrlComoImagen(dataUrl) {
+      return new Promise(resolve => {
+        if (!dataUrl) return resolve(null);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    function alDarEnter(ev, siguienteId, accionFn) {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      if (siguienteId) {
+        const el = document.getElementById(siguienteId);
+        if (el) el.focus();
+      } else if (typeof accionFn === 'function') {
+        accionFn();
+      }
+    }
 
     function toast(mensaje, tipo = "") {
       const cont = document.getElementById('toastContainer');
@@ -995,97 +791,200 @@
       div.className = `toast ${tipo}`;
       div.textContent = mensaje;
       cont.appendChild(div);
-      setTimeout(() => div.remove(), 3200);
+      setTimeout(() => div.remove(), 3800);
     }
 
-    function animarPop(el) {
-      el.classList.remove('pop-num');
-      void el.offsetWidth;
-      el.classList.add('pop-num');
-    }
+    function animarPop(el) { el.classList.remove('pop-num'); void el.offsetWidth; el.classList.add('pop-num'); }
 
-    function togglePin() {
-      const inp = document.getElementById('loginPin');
+    function togglePinCampo(inputId, iconoId) {
+      const inp = document.getElementById(inputId);
       const esPass = inp.type === 'password';
       inp.type = esPass ? 'text' : 'password';
-      document.getElementById('iconoOjo').innerHTML = esPass
+      document.getElementById(iconoId).innerHTML = esPass
         ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
         : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
     }
 
+    /* ================= PADS DE FIRMA ================= */
+    const padsEstado = {
+      vendedor: { canvasId: "padFirmaVendedor", color: "#0f172a", grosor: 4.5, dibujando: false, tieneTrazo: false },
+      admin:    { canvasId: "padFirmaAdmin",    color: "#0500ff", grosor: 4.5, dibujando: false, tieneTrazo: false }
+    };
+
+    function inicializarPad(clave) {
+      const cfg = padsEstado[clave];
+      const c = document.getElementById(cfg.canvasId);
+      if (!c || c.dataset.init) return;
+      c.dataset.init = "1";
+      const pCtx = c.getContext('2d');
+      const pos = (e) => {
+        const r = c.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (c.width / r.width), y: (e.clientY - r.top) * (c.height / r.height) };
+      };
+      c.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        c.setPointerCapture(e.pointerId);
+        cfg.dibujando = true;
+        cfg.tieneTrazo = true;
+        const p = pos(e);
+        pCtx.beginPath();
+        pCtx.moveTo(p.x, p.y);
+      });
+      c.addEventListener('pointermove', (e) => {
+        if (!cfg.dibujando) return;
+        e.preventDefault();
+        const p = pos(e);
+        pCtx.lineWidth = cfg.grosor;
+        pCtx.lineCap = "round";
+        pCtx.lineJoin = "round";
+        pCtx.strokeStyle = cfg.color;
+        pCtx.lineTo(p.x, p.y);
+        pCtx.stroke();
+      });
+      const fin = () => { cfg.dibujando = false; };
+      c.addEventListener('pointerup', fin);
+      c.addEventListener('pointercancel', fin);
+    }
+
+    function limpiarPad(clave) {
+      const cfg = padsEstado[clave];
+      const c = document.getElementById(cfg.canvasId);
+      if (!c) return;
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+      cfg.tieneTrazo = false;
+    }
+
     function contarVendidosPropios() {
-      if (!vendedorActivo) return 0;
+      if (!vendedorActivo || !vendedorActivo.serie) return 0;
       const regex = new RegExp("^" + vendedorActivo.serie + "\\d+$", "i");
       return foliosVendidos.filter(f => regex.test(f)).length;
     }
 
-    function renderMetaGlobal() {
-      const meta = metaGlobal || 300;
-      const vendidos = totalVendidosGlobal || 0;
-      const faltan = Math.max(0, meta - vendidos);
-      const pct = Math.min(100, Math.round((vendidos / meta) * 100));
+    /* ================= TELEMETRÍA GLOBAL + TOP 3 VERTICAL ================= */
+    function actualizarRelojRifa() {
+      if (!fechaRifaIso) {
+        ['login', 'main'].forEach(p => {
+          document.getElementById(`${p}DD`).textContent = "--";
+          document.getElementById(`${p}HH`).textContent = "--";
+          document.getElementById(`${p}MM`).textContent = "--";
+          document.getElementById(`${p}SS`).textContent = "--";
+          document.getElementById(`${p}FechaRifaTxt`).textContent = "Fecha por definir";
+        });
+        return;
+      }
+      const objetivo = new Date(fechaRifaIso);
+      if (isNaN(objetivo.getTime())) return;
+      const diffSeg = Math.max(0, Math.floor((objetivo.getTime() - Date.now()) / 1000));
+      const d = String(Math.floor(diffSeg / 86400)).padStart(2, '0');
+      const h = String(Math.floor((diffSeg % 86400) / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diffSeg % 3600) / 60)).padStart(2, '0');
+      const s = String(diffSeg % 60).padStart(2, '0');
+      const txtFecha = diffSeg === 0
+        ? "¡Día del sorteo!"
+        : objetivo.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) + " · " +
+          objetivo.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false }) + " h";
 
+      ['login', 'main'].forEach(p => {
+        document.getElementById(`${p}DD`).textContent = d;
+        document.getElementById(`${p}HH`).textContent = h;
+        document.getElementById(`${p}MM`).textContent = m;
+        document.getElementById(`${p}SS`).textContent = s;
+        document.getElementById(`${p}FechaRifaTxt`).textContent = txtFecha;
+      });
+    }
+    setInterval(actualizarRelojRifa, 1000);
+
+    function nombreCortoPodio(nombreCompleto) {
+      const partes = String(nombreCompleto || "").trim().split(/\s+/);
+      if (partes.length <= 2) return partes.join(" ");
+      return `${partes[0]} ${partes[partes.length - 2]}`;
+    }
+
+    function renderListaPodio(lista, vacio) {
+      if (!lista || !lista.length) return `<div class="top-vacio">${vacio}</div>`;
+      return lista.map((item, idx) => `
+        <div class="top-fila">
+          <div class="top-izq"><span class="medalla p${idx + 1}">#${idx + 1}</span><span class="top-nombre">${nombreCortoPodio(item.nombre)}</span></div>
+          <span class="top-cant">+${item.extrasVendidos}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderTopExtras() {
+      const hC = renderListaPodio(topExtras?.cefix, "Sin extras aún");
+      const hP = renderListaPodio(topExtras?.paidi, "Sin extras aún");
+      ['loginTopCefix', 'mainTopCefix'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = hC; });
+      ['loginTopPaidi', 'mainTopPaidi'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = hP; });
+    }
+
+    function renderMetaGlobal() {
+      const meta = metaGlobal || 300, vendidos = totalVendidosGlobal || 0;
+      const faltan = Math.max(0, meta - vendidos), pct = Math.min(100, Math.round((vendidos / meta) * 100));
       ['login', 'main'].forEach(pref => {
         const elPct = document.getElementById(`${pref}MetaPct`);
         const elVen = document.getElementById(`${pref}MetaVendidos`);
         const elFal = document.getElementById(`${pref}MetaFaltan`);
-        const elBar = document.getElementById(`${pref}BarraMeta`);
         if (!elPct) return;
-
         elPct.textContent = `${pct}%`;
         elVen.textContent = `${vendidos}/${meta}`;
         elFal.textContent = faltan === 0 ? "¡META!" : `${faltan}`;
         elFal.className = faltan === 0 ? "ok" : "pend";
-        elBar.style.width = `${pct}%`;
-
-        animarPop(elPct);
-        animarPop(elVen);
-        animarPop(elFal);
+        document.getElementById(`${pref}BarraMeta`).style.width = `${pct}%`;
+        document.getElementById(`${pref}Ayer`).textContent = `${vendidosAyer}`;
+        document.getElementById(`${pref}Hoy`).textContent = `${vendidosHoy}`;
+        animarPop(elPct); animarPop(elVen); animarPop(elFal);
       });
+      actualizarRelojRifa();
+      renderTopExtras();
     }
 
     async function cargarMetaInicial() {
       try {
-        const cache = JSON.parse(localStorage.getItem('sortek_meta_cache') || 'null');
-        if (cache) {
-          metaGlobal = cache.metaGlobal || 300;
-          totalVendidosGlobal = cache.totalVendidosGlobal || 0;
+        const c = JSON.parse(localStorage.getItem('sortek_meta_cache_v2') || 'null');
+        if (c) {
+          metaGlobal = c.metaGlobal || 300; totalVendidosGlobal = c.totalVendidosGlobal || 0;
+          vendidosHoy = c.vendidosHoy || 0; vendidosAyer = c.vendidosAyer || 0;
+          fechaRifaIso = c.fechaRifaIso || ""; topExtras = c.topExtras || { cefix: [], paidi: [] };
           renderMetaGlobal();
         }
       } catch (e) {}
-
       try {
-        const res = await fetch(URL_SCRIPT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ accion: "estadoPublico" })
-        });
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "estadoPublico" }) });
         const data = await res.json();
         if (data.ok) {
-          metaGlobal = data.metaGlobal || 300;
-          totalVendidosGlobal = data.totalVendidosGlobal || 0;
-          localStorage.setItem('sortek_meta_cache', JSON.stringify({ metaGlobal, totalVendidosGlobal }));
+          metaGlobal = data.metaGlobal || 300; totalVendidosGlobal = data.totalVendidosGlobal || 0;
+          vendidosHoy = data.vendidosHoy || 0; vendidosAyer = data.vendidosAyer || 0;
+          fechaRifaIso = data.fechaRifaIso || ""; topExtras = data.topExtras || { cefix: [], paidi: [] };
+          localStorage.setItem('sortek_meta_cache_v2', JSON.stringify({ metaGlobal, totalVendidosGlobal, vendidosHoy, vendidosAyer, fechaRifaIso, topExtras }));
           renderMetaGlobal();
         }
       } catch (e) {}
     }
 
     function limpiarTelefono10(valor) {
-      let digitos = String(valor || "").replace(/\D/g, '');
-      if (digitos.length === 13 && digitos.startsWith("521")) digitos = digitos.slice(3);
-      else if (digitos.length === 12 && digitos.startsWith("52")) digitos = digitos.slice(2);
-      else if (digitos.length === 11 && digitos.startsWith("1")) digitos = digitos.slice(1);
-      return digitos;
+      let d = String(valor || "").replace(/\D/g, '');
+      if (d.length === 13 && d.startsWith("521")) d = d.slice(3);
+      else if (d.length === 12 && d.startsWith("52")) d = d.slice(2);
+      else if (d.length === 11 && d.startsWith("1")) d = d.slice(1);
+      return d;
     }
-
     function limpiarCampoTelefono() {
-      const input = document.getElementById('telefono');
-      const limpio = limpiarTelefono10(input.value);
-      if (limpio.length === 10) input.value = limpio;
+      const inp = document.getElementById('telefono');
+      const l = limpiarTelefono10(inp.value);
+      if (l.length === 10) inp.value = l;
     }
+    function formatearTelefono(n) { return n.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3'); }
 
-    function formatearTelefono(numeroLimpio) {
-      return numeroLimpio.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+    function numeroALetrasMXN(monto) {
+      const n = Math.round(Number(monto) || 0);
+      const exactos = {
+        100: "CIEN", 200: "DOSCIENTOS", 300: "TRESCIENTOS", 400: "CUATROCIENTOS",
+        500: "QUINIENTOS", 600: "SEISCIENTOS", 700: "SETECIENTOS", 800: "OCHOCIENTOS",
+        900: "NOVECIENTOS", 1000: "UN MIL", 1100: "UN MIL CIEN", 1200: "UN MIL DOSCIENTOS",
+        1300: "UN MIL TRESCIENTOS", 1400: "UN MIL CUATROCIENTOS", 1500: "UN MIL QUINIENTOS"
+      };
+      if (exactos[n]) return `${exactos[n]} PESOS 00/100 M.N.`;
+      return `${n.toLocaleString('es-MX')} PESOS 00/100 M.N.`;
     }
 
     function construirMensajeWhatsApp(nombre, folio, urlPdf) {
@@ -1110,134 +1009,74 @@ ${URL_TYC}`;
     async function copiarTexto(texto, idBoton, textoOriginal) {
       try {
         await navigator.clipboard.writeText(texto);
-        toast("Mensaje copiado al portapapeles", "ok");
+        toast("Copiado al portapapeles", "ok");
         if (idBoton) {
           const btn = document.getElementById(idBoton);
-          if (btn) {
-            btn.textContent = "✓ ¡Mensaje copiado!";
-            setTimeout(() => { btn.textContent = textoOriginal; }, 2200);
-          }
+          if (btn) { btn.textContent = "✓ ¡Copiado!"; setTimeout(() => { btn.textContent = textoOriginal; }, 2200); }
         }
-      } catch (e) {
-        toast("No se pudo copiar automáticamente", "err");
-      }
+      } catch (e) { toast("No se pudo copiar automáticamente", "err"); }
     }
 
-    function activarModoOtroBoleto(activo) {
-      const boton = document.getElementById('btnGenerar');
-      boletoListoParaOtro = activo;
-      if (activo) {
-        boton.textContent = "Vender otro boleto";
-        boton.classList.remove('btn-generar');
-        boton.classList.add('btn-otro');
-      } else {
-        boton.textContent = "Generar Boleto ($100.00 MXN)";
-        boton.classList.remove('btn-otro');
-        boton.classList.add('btn-generar');
-      }
-    }
-
-    selectNumero.addEventListener('change', () => {
-      if (boletoListoParaOtro) activarModoOtroBoleto(false);
-    });
-
+    /* ================= DIBUJO DE BOLETO 898x1920 ================= */
     function dibujarNombreEnCaja(ctx, texto, centroX, centroY, anchoMax, altoMax, tamInicial) {
-      let tam = tamInicial;
-      let lineas = [];
-
+      let tam = tamInicial, lineas = [];
       while (tam > 14) {
         ctx.font = `800 ${tam}px 'Blinker', sans-serif`;
         const palabras = texto.split(/\s+/);
         lineas = [];
-        let lineaActual = palabras[0] || "";
-
+        let actual = palabras[0] || "";
         for (let i = 1; i < palabras.length; i++) {
-          const prueba = lineaActual + " " + palabras[i];
-          if (ctx.measureText(prueba).width <= anchoMax) {
-            lineaActual = prueba;
-          } else {
-            lineas.push(lineaActual);
-            lineaActual = palabras[i];
-          }
+          const prueba = actual + " " + palabras[i];
+          if (ctx.measureText(prueba).width <= anchoMax) actual = prueba;
+          else { lineas.push(actual); actual = palabras[i]; }
         }
-        lineas.push(lineaActual);
-
-        const interlineado = tam * 0.73;
-        const altoTotal = lineas.length * interlineado;
-        const cabeAncho = lineas.every(l => ctx.measureText(l).width <= anchoMax);
-
-        if (lineas.length <= 2 && cabeAncho && altoTotal <= altoMax) break;
+        lineas.push(actual);
+        const inter = tam * 0.73;
+        if (lineas.length <= 2 && lineas.every(l => ctx.measureText(l).width <= anchoMax) && lineas.length * inter <= altoMax) break;
         tam -= 2;
       }
-
-      const interlineado = tam * 0.73;
-      const inicioY = centroY - ((lineas.length - 1) * interlineado) / 2;
-
+      const inter = tam * 0.73, inicioY = centroY - ((lineas.length - 1) * inter) / 2;
       ctx.font = `800 ${tam}px 'Blinker', sans-serif`;
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      lineas.forEach((linea, i) => {
-        ctx.fillText(linea, centroX, inicioY + i * interlineado);
-      });
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      lineas.forEach((l, i) => ctx.fillText(l, centroX, inicioY + i * inter));
     }
 
-    function dibujarTextoAjustado(ctx, texto, x, y, anchoMax, tamInicial, fuenteEstilo, fuenteFamilia, color, alineacion) {
+    function dibujarTextoAjustado(ctx, texto, x, y, anchoMax, tamInicial, estilo, familia, color, alin) {
       let tam = tamInicial;
       while (tam > 10) {
-        ctx.font = `${fuenteEstilo} ${tam}px ${fuenteFamilia}`;
+        ctx.font = `${estilo} ${tam}px ${familia}`;
         if (ctx.measureText(texto).width <= anchoMax) break;
         tam -= 1;
       }
-      ctx.fillStyle = color;
-      ctx.textAlign = alineacion;
-      ctx.textBaseline = "middle";
+      ctx.fillStyle = color; ctx.textAlign = alin; ctx.textBaseline = "middle";
       ctx.fillText(texto, x, y);
     }
 
     function esperarPlantilla() {
       return new Promise(resolve => {
         if (plantillaCargada) return resolve();
-        const check = setInterval(() => {
-          if (plantillaCargada) { clearInterval(check); resolve(); }
-        }, 100);
+        const check = setInterval(() => { if (plantillaCargada) { clearInterval(check); resolve(); } }, 100);
         setTimeout(() => { clearInterval(check); resolve(); }, 4000);
       });
     }
 
     async function dibujarBoletoYGenerarBase64(folio, nombre, telefonoFormateado, nombreVendedorParam) {
       await Promise.all([
-        document.fonts.load("800 82px 'Blinker'"),
-        document.fonts.load("800 88px 'Blinker'"),
-        document.fonts.load("500 20px 'Inter'"),
-        document.fonts.load("italic 500 19px 'Inter'"),
+        document.fonts.load("800 82px 'Blinker'"), document.fonts.load("800 88px 'Blinker'"),
+        document.fonts.load("500 20px 'Inter'"), document.fonts.load("italic 500 19px 'Inter'"),
         esperarPlantilla()
       ]);
       await document.fonts.ready;
-
-      canvas.width = 898;
-      canvas.height = 1920;
-      const W = canvas.width;
-      const H = canvas.height;
-
+      canvas.width = 898; canvas.height = 1920;
+      const W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
-      if (plantillaCargada) {
-        ctx.drawImage(imagenFondo, 0, 0, W, H);
-      } else {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, W, H);
-      }
+      if (plantillaCargada) ctx.drawImage(imagenFondo, 0, 0, W, H);
+      else { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); }
 
       dibujarNombreEnCaja(ctx, nombre.toUpperCase(), W * 0.410, H * 0.231, W * 0.55, H * 0.076, 82);
       dibujarTextoAjustado(ctx, folio, W * 0.8045, H * 0.231, W * 0.132, 88, "800", "'Blinker', sans-serif", "#ffffff", "center");
-
-      ctx.font = "500 20px 'Inter', sans-serif";
-      ctx.fillStyle = "#000000";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
+      ctx.font = "500 20px 'Inter', sans-serif"; ctx.fillStyle = "#000000"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
       ctx.fillText("TEL. " + telefonoFormateado, W * 0.095, H * 0.298);
-
       const vendNombre = (nombreVendedorParam || vendedorActivo.nombre).toUpperCase();
       dibujarTextoAjustado(ctx, `VENDEDOR: ${vendNombre}`, W * 0.905, H * 0.298, W * 0.50, 19, "italic 500", "'Inter', sans-serif", "#000000", "right");
 
@@ -1247,161 +1086,461 @@ ${URL_TYC}`;
       return pdf.output('datauristring').split(',')[1];
     }
 
+    /* ================= GENERADOR MULTIPÁGINA PDF CEGB ================= */
+    function dibujarCajaRedondeada(c, x, y, w, h, r, fill, stroke, lineWidth = 2) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+      if (fill) { c.fillStyle = fill; c.fill(); }
+      if (stroke) { c.strokeStyle = stroke; c.lineWidth = lineWidth; c.stroke(); }
+    }
+
+    function partirLineas(c, texto, maxAncho) {
+      const palabras = String(texto || "").split(/\s+/), lineas = [];
+      let actual = "";
+      for (const pal of palabras) {
+        const prueba = actual ? `${actual} ${pal}` : pal;
+        if (c.measureText(prueba).width <= maxAncho) actual = prueba;
+        else { if (actual) lineas.push(actual); actual = pal; }
+      }
+      if (actual) lineas.push(actual);
+      return lineas;
+    }
+
+    function dibujarBloqueFirmasCEGB(c, W, yTop, d, imgAdmin, imgVend) {
+      const margen = W * 0.065, gap = 26, boxW = (W - margen * 2 - gap) / 2, boxH = 225;
+
+      // IZQUIERDA: AVALA (FiDEICO - Firma Azul)
+      dibujarCajaRedondeada(c, margen, yTop, boxW, boxH, 16, "rgba(255,255,255,0.88)", "#0f172a", 2);
+      c.fillStyle = "#0500ff"; c.font = "800 17px 'Inter', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("AVALA", margen + boxW / 2, yTop + 22);
+      if (imgAdmin) {
+        const esc = Math.min((boxW - 44) / imgAdmin.width, 94 / imgAdmin.height);
+        const dw = imgAdmin.width * esc, dh = imgAdmin.height * esc;
+        c.drawImage(imgAdmin, margen + (boxW - dw) / 2, yTop + 36 + (94 - dh) / 2, dw, dh);
+      }
+      c.strokeStyle = "#0f172a"; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(margen + 32, yTop + 136); c.lineTo(margen + boxW - 32, yTop + 136); c.stroke();
+      c.fillStyle = "#000000"; c.font = "800 16px 'Inter', sans-serif";
+      c.fillText(NOMBRE_RESPONSABLE_FIDEICO, margen + boxW / 2, yTop + 157);
+      c.fillStyle = "#334155"; c.font = "italic 600 13.5px 'Inter', sans-serif";
+      c.fillText("Subdirección Financiera (FiDEICO)", margen + boxW / 2, yTop + 178);
+      c.fillStyle = "#475569"; c.font = "500 12px 'Inter', sans-serif";
+      c.fillText(`Aval electrónico: ${d.fechaHoraAval}`, margen + boxW / 2, yTop + 201);
+
+      // DERECHA: RECEPTOR
+      const xDer = margen + boxW + gap;
+      dibujarCajaRedondeada(c, xDer, yTop, boxW, boxH, 16, "rgba(255,255,255,0.88)", "#0f172a", 2);
+      c.fillStyle = "#0f172a"; c.font = "800 17px 'Inter', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("RECEPTOR", xDer + boxW / 2, yTop + 22);
+      if (imgVend) {
+        const esc = Math.min((boxW - 44) / imgVend.width, 94 / imgVend.height);
+        const dw = imgVend.width * esc, dh = imgVend.height * esc;
+        c.drawImage(imgVend, xDer + (boxW - dw) / 2, yTop + 36 + (94 - dh) / 2, dw, dh);
+      }
+      c.strokeStyle = "#0f172a"; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(xDer + 32, yTop + 136); c.lineTo(xDer + boxW - 32, yTop + 136); c.stroke();
+      dibujarTextoAjustado(c, d.nombre.toUpperCase(), xDer + boxW / 2, yTop + 157, boxW - 28, 16, "800", "'Inter', sans-serif", "#000000", "center");
+      c.fillStyle = "#334155"; c.font = "italic 600 13.5px 'Inter', sans-serif"; c.textAlign = "center";
+      c.fillText(`ID ${d.matricula} · ${d.programa}`, xDer + boxW / 2, yTop + 178);
+      c.fillStyle = "#475569"; c.font = "500 12px 'Inter', sans-serif";
+      c.fillText(`Firma electrónica: ${d.fechaFirmaVend}`, xDer + boxW / 2, yTop + 201);
+    }
+
+    async function construirPdfCEGBBase64(d) {
+      await Promise.all([
+        document.fonts.load("800 44px 'Blinker'"), document.fonts.load("800 22px 'Inter'"),
+        document.fonts.load("600 18px 'Inter'"), document.fonts.load("400 17px 'Inter'")
+      ]);
+      await document.fonts.ready;
+
+      const [imgBase, imgAdmin, imgVend] = await Promise.all([
+        cargarPlantillaCEGB(),
+        cargarDataUrlComoImagen(d.firmaAdminDataUrl),
+        cargarDataUrlComoImagen(d.firmaVendedorDataUrl)
+      ]);
+
+      const W = 1275, H = 1650, margen = W * 0.065, anchoUtil = W - margen * 2;
+      const paginasCanvas = [];
+
+      const crearHojaBase = () => {
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const c = cv.getContext('2d');
+        c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+        if (imgBase) {
+          c.drawImage(imgBase, 0, 0, W, H);
+        } else {
+          c.strokeStyle = "#000000"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(0, H * 0.148); c.lineTo(W, H * 0.148); c.stroke();
+          c.beginPath(); c.moveTo(W * 0.65, 0); c.lineTo(W * 0.65, H * 0.148); c.stroke();
+          c.fillStyle = "#000000"; c.font = "900 72px 'Inter', sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+          c.fillText("FiDEiCO", W * 0.12, H * 0.068);
+          c.font = "italic 500 26px 'Inter', sans-serif"; c.fillText("Unidad Financiera", W * 0.36, H * 0.115);
+          c.font = "italic 500 17px 'Inter', sans-serif";
+          c.fillText("A fecha del", W * 0.684, H * 0.036);
+          c.fillText("se expide la Constancia de Entrega de", W * 0.684, H * 0.081);
+          c.fillText("Grupo de Boletaje con folio", W * 0.684, H * 0.095);
+        }
+        c.fillStyle = "#000000"; c.font = "500 34px 'Inter', sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+        c.fillText(d.fechaEmision, W * 0.684, H * 0.060);
+        dibujarTextoAjustado(c, d.folioCEGB, W * 0.684, H * 0.114, W * 0.295, 22, "800", "'Inter', sans-serif", "#000000", "left");
+        return { cv, c };
+      };
+
+      const folioIni = `${d.serie}1`, folioFin = `${d.serie}${d.bolObl}`;
+      const importeLetra = numeroALetrasMXN(d.monto);
+      const telMostrar = d.telefono ? formatearTelefono(limpiarTelefono10(d.telefono) || d.telefono) : "NO REGISTRADO";
+
+      // HOJA 1: RECUADROS + FIRMAS + QR + SHA-256
+      const h1 = crearHojaBase(), c1 = h1.c;
+      let y = H * 0.172;
+
+      c1.fillStyle = "#0500ff"; c1.font = "800 17px 'Inter', sans-serif"; c1.textAlign = "center"; c1.textBaseline = "middle";
+      c1.fillText("SUBDIRECCIÓN FINANCIERA · FIDEICO", W / 2, y); y += 32;
+      c1.fillStyle = "#000000"; c1.font = "900 30px 'Inter', sans-serif";
+      c1.fillText("CONSTANCIA DE ENTREGA Y RECEPCIÓN DE BOLETAJE", W / 2, y); y += 28;
+      c1.fillStyle = "#334155"; c1.font = "600 16px 'Inter', sans-serif";
+      c1.fillText(`Actividad Recaudatoria AR°8 · Rifa JUÁREZ A LAS ALTURAS  |  Emitido vía SORTEK (${d.fechaEmision} · ${d.horaEmision} h)`, W / 2, y); y += 26;
+
+      const boxNomH = 128;
+      dibujarCajaRedondeada(c1, margen, y, anchoUtil, boxNomH, 20, "#000000", null);
+      c1.fillStyle = "#93c5fd"; c1.font = "800 14px 'Inter', sans-serif"; c1.textAlign = "center";
+      c1.fillText("INTEGRANTE RESPONSABLE / RECEPTOR DEL PAQUETE", W / 2, y + 24);
+      dibujarTextoAjustado(c1, d.nombre.toUpperCase(), W / 2, y + 70, anchoUtil - 48, 46, "800", "'Blinker', sans-serif", "#ffffff", "center");
+      c1.fillStyle = "#cbd5e1"; c1.font = "600 15px 'Inter', sans-serif";
+      c1.fillText(`PROGRAMA / ADSCRIPCIÓN: ${d.programa.toUpperCase()}`, W / 2, y + 108);
+      y += boxNomH + 18;
+
+      const colGap = 18, cellW = (anchoUtil - colGap) / 2, cellH = 86;
+      const celdas = [
+        { lbl: "IDENTIFICADOR INSTITUCIONAL (ID)", val: d.matricula, azul: false },
+        { lbl: "TELÉFONO DE CONTACTO", val: telMostrar, azul: false },
+        { lbl: "GRUPO / SERIE DE BOLETOS", val: `SERIE ${d.serie}`, azul: true },
+        { lbl: "BOLETOS ORDINARIOS ASIGNADOS", val: `${d.bolObl} BOLETOS`, azul: true },
+        { lbl: "RANGO DE FOLIOS ASIGNADOS", val: `${folioIni}  AL  ${folioFin}`, azul: false },
+        { lbl: "VALOR TOTAL DEL PAQUETE ($100 c/u)", val: `$${d.monto}.00 MXN`, azul: true }
+      ];
+      for (let i = 0; i < celdas.length; i++) {
+        const col = i % 2, row = Math.floor(i / 2);
+        const cx = margen + col * (cellW + colGap), cy = y + row * (cellH + 14);
+        dibujarCajaRedondeada(c1, cx, cy, cellW, cellH, 16, celdas[i].azul ? "#0500ff" : "#0b0f19", null);
+        c1.fillStyle = celdas[i].azul ? "#dbeafe" : "#94a3b8";
+        c1.font = "700 13px 'Inter', sans-serif"; c1.textAlign = "center"; c1.textBaseline = "middle";
+        c1.fillText(celdas[i].lbl, cx + cellW / 2, cy + 25);
+        dibujarTextoAjustado(c1, celdas[i].val, cx + cellW / 2, cy + 56, cellW - 26, 30, "800", "'Blinker', sans-serif", "#ffffff", "center");
+      }
+      y += 3 * (cellH + 14) + 6;
+
+      dibujarCajaRedondeada(c1, margen, y, anchoUtil, 44, 12, "rgba(241, 245, 249, 0.92)", "#cbd5e1", 1.5);
+      c1.fillStyle = "#0f172a"; c1.font = "700 15px 'Inter', sans-serif"; c1.textAlign = "center"; c1.textBaseline = "middle";
+      c1.fillText(`IMPORTE EN LETRA: ${importeLetra}  ·  VALOR UNITARIO: $100.00 MXN`, W / 2, y + 22);
+      y += 62;
+
+      dibujarBloqueFirmasCEGB(c1, W, y, d, imgAdmin, imgVend);
+      y += 242;
+
+      const secH = 172;
+      dibujarCajaRedondeada(c1, margen, y, anchoUtil, secH, 18, "rgba(248, 250, 252, 0.94)", "#0500ff", 2);
+      const qrSize = 144, qrCanvas = document.createElement('canvas');
+      if (typeof QRious !== "undefined") {
+        new QRious({ element: qrCanvas, value: `SORTEK|${d.folioCEGB}|${d.matricula}|SERIE:${d.serie}|SHA256:${d.sha256.slice(0, 24)}|${d.urlCarpetaControl}`, size: qrSize, level: 'M' });
+        c1.drawImage(qrCanvas, margen + 16, y + 14, qrSize, qrSize);
+      }
+      const txX = margen + qrSize + 34;
+      c1.textAlign = "left"; c1.textBaseline = "middle";
+      c1.fillStyle = "#0500ff"; c1.font = "900 16px 'Inter', sans-serif";
+      c1.fillText("SELLO DE INTEGRIDAD ELECTRÓNICA · SISTEMA SORTEK", txX, y + 28);
+      c1.fillStyle = "#0f172a"; c1.font = "700 14px 'Inter', sans-serif";
+      c1.fillText(`Folio Oficial: ${d.folioCEGB}   |   Expedición: ${d.fechaHoraAval} (Chihuahua, MX)`, txX, y + 54);
+      c1.fillStyle = "#334155"; c1.font = "700 13px 'Inter', sans-serif";
+      c1.fillText("Código Verificador SHA-256:", txX, y + 80);
+      c1.fillStyle = "#000000"; c1.font = "600 12.5px monospace";
+      c1.fillText(d.sha256.slice(0, 32), txX, y + 100);
+      c1.fillText(d.sha256.slice(32), txX, y + 118);
+      c1.fillStyle = "#475569"; c1.font = "italic 500 12px 'Inter', sans-serif";
+      c1.fillText("Generado y validado electrónicamente por SORTEK (FiDEICO | CEFIX). El texto formal continúa en la Hoja 2.", txX, y + 146);
+      paginasCanvas.push(h1);
+
+      // HOJA 2+: TEXTO FORMAL EN INTER
+      const secciones = [
+        { titulo: "I. IDENTIFICACIÓN DEL RECEPTOR", parrafos: [
+          `Por medio de la presente, la SUBDIRECCIÓN FINANCIERA (FiDEICO) del Club de Cohetería Experimental CEFIX hace constar la entrega formal del paquete de recaudación identificado como GRUPO DE BOLETOS SERIE ${d.serie}, asignado para su gestión y comercialización dentro de la Actividad Recaudatoria AR°8 (Rifa Juárez a las Alturas) a:`,
+          `• INTEGRANTE RESPONSABLE: ${d.nombre.toUpperCase()}`,
+          `• IDENTIFICADOR INSTITUCIONAL: ${d.matricula}`,
+          `• PROGRAMA / ADSCRIPCIÓN: ${d.programa.toUpperCase()}`,
+          `• TELÉFONO REGISTRADO: ${telMostrar}`
+        ]},
+        { titulo: "II. DESCRIPCIÓN DEL PAQUETE DE RECAUDACIÓN", parrafos: [
+          "El paquete asignado comprende los siguientes elementos:",
+          `• BOLETAJE ASIGNADO: ${d.bolObl} boletos ordinarios, identificados mediante los folios comprendidos entre ${folioIni} y ${folioFin} (Serie ${d.serie}).`,
+          "• VALOR NOMINAL UNITARIO: $100.00 MXN (cien pesos 00/100 M.N.).",
+          `• VALOR TOTAL DEL PAQUETE: $${d.monto}.00 MXN (${importeLetra}).`,
+          "• ELEMENTOS ADICIONALES: Acceso habilitado a la plataforma electrónica SORTEK para emisión de comprobantes oficiales en PDF, registro en base de datos de FiDEICO y trazabilidad digital.",
+          "La asignación queda registrada bajo el folio de constancia señalado en el encabezado, permitiendo su identificación, seguimiento y conciliación dentro de los registros administrativos de FiDEICO."
+        ]},
+        { titulo: "III. RESPONSABILIDAD DEL RECEPTOR", parrafos: [
+          "Mediante la aceptación de la presente constancia, el receptor reconoce haber recibido el boletaje y los elementos descritos, y asume la responsabilidad administrativa de gestionar su comercialización y posterior liquidación. El receptor deberá cumplir con las siguientes obligaciones:",
+          "1. Dar seguimiento al boletaje que le fue asignado y mantener un control puntual sobre su comercialización.",
+          "2. Entregar la totalidad de los recursos económicos obtenidos por los boletos vendidos en tiempo y forma.",
+          "3. Devolver o reportar la cancelación del boletaje no comercializado, cuando corresponda.",
+          "4. Proporcionar los comprobantes y documentos necesarios (incluyendo el comprobante PDF de transferencia SPEI) para acreditar la liquidación correspondiente.",
+          "5. Atender los procedimientos de conciliación y cierre ordinario establecidos por FiDEICO."
+        ]},
+        { titulo: "IV. DISPOSICIONES ADMINISTRATIVAS", parrafos: [
+          "La entrega de la totalidad de los recursos económicos correspondientes al boletaje comercializado, así como la devolución o cancelación debidamente registrada de los boletos no vendidos, constituye un requisito indispensable para concluir el procedimiento administrativo de la actividad recaudatoria y, en su caso, habilitar la venta de boletos extraordinarios.",
+          "Mientras existan boletos pendientes de comprobar, recursos económicos sin liquidar o documentación de cierre sin formalizar, el expediente del receptor permanecerá abierto ante FiDEICO.",
+          "El incumplimiento de estas obligaciones podrá dar lugar a la suspensión de su participación en proyectos, actividades y procesos institucionales de CEFIX, así como a las medidas administrativas correspondientes, incluida la baja de los procesos de incorporación (PAI-DI) cuando resulte aplicable."
+        ]},
+        { titulo: "V. ACEPTACIÓN, AVAL Y CONSTANCIA ELECTRÓNICA", parrafos: [
+          "El receptor manifiesta haber leído y comprendido íntegramente el contenido de esta constancia, reconoce la asignación del paquete descrito y acepta las responsabilidades administrativas derivadas de su recepción.",
+          `La presente constancia se formaliza mediante firma electrónica avalada con confirmación de PIN personal y huella criptográfica SHA-256 a través del sistema SORTEK, quedando registrada como evidencia oficial de la entrega y recepción del boletaje. Fecha y hora de aceptación del receptor: ${d.fechaFirmaVend}. Fecha y hora de aval de FiDEICO: ${d.fechaHoraAval}.`
+        ]}
+      ];
+
+      let hojaActual = crearHojaBase(), curY = H * 0.175;
+      const limiteY = H * 0.865;
+      const nuevaPaginaSiHaceFalta = (esp) => {
+        if (curY + esp > limiteY) { paginasCanvas.push(hojaActual); hojaActual = crearHojaBase(); curY = H * 0.175; }
+      };
+
+      for (const sec of secciones) {
+        nuevaPaginaSiHaceFalta(64);
+        const c = hojaActual.c;
+        c.fillStyle = "#0500ff"; c.font = "800 20px 'Inter', sans-serif"; c.textAlign = "left"; c.textBaseline = "top";
+        c.fillText(sec.titulo, margen, curY); curY += 30;
+        for (const parrafo of sec.parrafos) {
+          hojaActual.c.font = "400 17.5px 'Inter', sans-serif";
+          for (const linea of partirLineas(hojaActual.c, parrafo, anchoUtil)) {
+            nuevaPaginaSiHaceFalta(26);
+            const ca = hojaActual.c;
+            ca.fillStyle = "#111111"; ca.font = "400 17.5px 'Inter', sans-serif"; ca.textAlign = "left"; ca.textBaseline = "top";
+            ca.fillText(linea, margen, curY); curY += 24;
+          }
+          curY += 9;
+        }
+        curY += 8;
+      }
+
+      nuevaPaginaSiHaceFalta(255);
+      dibujarBloqueFirmasCEGB(hojaActual.c, W, curY + 6, d, imgAdmin, imgVend);
+      paginasCanvas.push(hojaActual);
+
+      const totalPags = paginasCanvas.length, { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [W, H] });
+      paginasCanvas.forEach((pag, idx) => {
+        const c = pag.c;
+        c.fillStyle = "#475569"; c.font = "600 13px 'Inter', sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+        c.fillText(`SORTEK · FiDEICO | ${d.folioCEGB} · SHA: ${d.sha256.slice(0, 16)}`, margen, H * 0.892);
+        c.textAlign = "right"; c.fillText(`Página ${idx + 1} de ${totalPags}`, W - margen, H * 0.892);
+        if (idx > 0) pdf.addPage([W, H], 'portrait');
+        pdf.addImage(pag.cv.toDataURL('image/jpeg', 0.84), 'JPEG', 0, 0, W, H);
+      });
+      return pdf.output('datauristring').split(',')[1];
+    }
+
+    /* ================= SESIÓN Y ENRUTAMIENTO ================= */
     function aplicarDatosServidor(data) {
       vendedorActivo = data.vendedor;
+      miCEGB = data.miCEGB || { estatus: "SIN_FIRMAR" };
       metaGlobal = data.metaGlobal || 300;
       totalVendidosGlobal = data.totalVendidosGlobal || 0;
+      vendidosHoy = data.vendidosHoy || 0;
+      vendidosAyer = data.vendidosAyer || 0;
+      fechaRifaIso = data.fechaRifaIso || "";
+      topExtras = data.topExtras || { cefix: [], paidi: [] };
       foliosVendidos = data.vendidos || [];
       foliosEnRevision = data.enRevision || [];
       detallesVentas = data.detallesVentas || {};
       adminData = data.adminData || null;
 
-      localStorage.setItem('sortek_meta_cache', JSON.stringify({ metaGlobal, totalVendidosGlobal }));
+      localStorage.setItem('sortek_meta_cache_v2', JSON.stringify({ metaGlobal, totalVendidosGlobal, vendidosHoy, vendidosAyer, fechaRifaIso, topExtras }));
 
-      const esAdmin = vendedorActivo.rol === "ADMIN";
+      const esAdmin = vendedorActivo.rol === "ADMIN", esClub = Boolean(vendedorActivo.esCuentaClub);
       document.getElementById('nombreVendedorActivo').textContent = vendedorActivo.nombre.toUpperCase();
-      document.getElementById('metaVendedorActivo').textContent = `SERIE ${vendedorActivo.serie}  |  ${vendedorActivo.matricula}${esAdmin ? ' · ADMIN' : ''}`;
-      document.getElementById('navTabsAdmin').classList.toggle('oculto', !esAdmin);
+      document.getElementById('metaVendedorActivo').textContent = esAdmin
+        ? `ADMINISTRACIÓN FiDEICO · ${vendedorActivo.matricula}`
+        : `SERIE ${vendedorActivo.serie} · ${vendedorActivo.matricula} · ${vendedorActivo.programa}`;
 
       renderMetaGlobal();
+
+      if (esAdmin) {
+        document.getElementById('vistaFirmaCEGB').classList.add('oculto');
+        document.getElementById('vistaBoletos').classList.add('oculto');
+        document.getElementById('marcoBoleto').classList.add('oculto');
+        document.getElementById('panelAcciones').style.display = "none";
+        document.getElementById('vistaAdmin').classList.remove('oculto');
+        inicializarPad('admin');
+        renderAdmin();
+        return;
+      }
+
+      document.getElementById('vistaAdmin').classList.add('oculto');
+
+      if (vendedorActivo.requiereCEGB && miCEGB.estatus !== "AVALADA") {
+        document.getElementById('vistaBoletos').classList.add('oculto');
+        document.getElementById('marcoBoleto').classList.add('oculto');
+        document.getElementById('panelAcciones').style.display = "none";
+        document.getElementById('vistaFirmaCEGB').classList.remove('oculto');
+        renderVistaFirmaCEGB();
+        return;
+      }
+
+      document.getElementById('vistaFirmaCEGB').classList.add('oculto');
+      document.getElementById('vistaBoletos').classList.remove('oculto');
+      document.getElementById('etiquetaPanelPersonal').textContent = esClub ? "Venta Institucional CEFIX" : "Control Personal";
+      const badgeSerie = document.getElementById('badgeSeriePersonal');
+      badgeSerie.textContent = esClub ? `SERIE ${vendedorActivo.serie} · CLUB` : `SERIE ${vendedorActivo.serie}`;
+      badgeSerie.classList.toggle('club', esClub);
+      document.getElementById('panelClubBanner').classList.toggle('oculto', !esClub);
+
+      const btnMiCegb = document.getElementById('btnVerMiCEGB');
+      btnMiCegb.classList.toggle('oculto', !(miCEGB && miCEGB.urlPdf));
+      if (miCEGB && miCEGB.folioCEGB) btnMiCegb.textContent = `📄 Descargar mi Constancia ${miCEGB.folioCEGB} (PDF)`;
       actualizarNumeros();
-      if (esAdmin) renderAdmin();
     }
 
-    async function procesarRegeneracionesPendientes() {
-      const pendientes = Object.values(detallesVentas).filter(v => v.estatus === "REGENERAR");
-      if (pendientes.length === 0) return;
+    function renderVistaFirmaCEGB() {
+      document.getElementById('badgeSerieFirma').textContent = `SERIE ${vendedorActivo.serie}`;
+      const esperando = miCEGB.estatus === "PENDIENTE_AVAL";
+      document.getElementById('bloqueFirmarCEGB').classList.toggle('oculto', esperando);
+      document.getElementById('bloqueEsperandoAval').classList.toggle('oculto', !esperando);
+
+      if (esperando) {
+        document.getElementById('textoFechaFirmaEnviada').textContent =
+          `Tu firma electrónica fue registrada el ${miCEGB.fechaFirmaVend || 'hoy'} para la Serie ${vendedorActivo.serie} (${vendedorActivo.obligatorios} boletos).`;
+        return;
+      }
+
+      const monto = vendedorActivo.obligatorios * 100;
+      document.getElementById('resumenPaqueteCEGB').innerHTML = `
+        <div class="paquete-cell"><span>Serie / Folios</span><strong>${vendedorActivo.serie}1 — ${vendedorActivo.serie}${vendedorActivo.obligatorios}</strong></div>
+        <div class="paquete-cell"><span>Boletos Ordinarios</span><strong>${vendedorActivo.obligatorios}</strong></div>
+        <div class="paquete-cell"><span>Programa</span><strong>${vendedorActivo.programa}</strong></div>
+        <div class="paquete-cell"><span>Monto Total</span><strong>$${monto} MXN</strong></div>
+      `;
+      if (vendedorActivo.telefono) {
+        document.getElementById('telFirmaVendedor').value = limpiarTelefono10(vendedorActivo.telefono) || vendedorActivo.telefono;
+      }
+      inicializarPad('vendedor');
+    }
+
+    async function enviarFirmaVendedor() {
+      const tel = limpiarTelefono10(document.getElementById('telFirmaVendedor').value);
+      const chk1 = document.getElementById('chkAceptoCEGB1').checked;
+      const chk2 = document.getElementById('chkAceptoCEGB2').checked;
+      const pinConf = document.getElementById('pinFirmaVendedor').value.trim();
+
+      if (tel.length !== 10) { toast("Ingresa tu teléfono WhatsApp a 10 dígitos", "err"); return; }
+      if (!chk1 || !chk2) { toast("Debes marcar ambas casillas de aceptación", "err"); return; }
+      if (!padsEstado.vendedor.tieneTrazo) { toast("Traza tu firma en el recuadro antes de enviar", "err"); return; }
+      if (pinConf.padStart(4, "0") !== pinActivo.padStart(4, "0")) { toast("PIN de confirmación incorrecto", "err"); return; }
 
       const overlay = document.getElementById('overlayMaquinando');
-      const textoOro = document.getElementById('textoEstadoOro');
-      const subtextoOro = document.getElementById('subtextoEstadoOro');
+      document.getElementById('textoEstadoOro').textContent = "SELLANDO FIRMA";
+      document.getElementById('subtextoEstadoOro').textContent = "Enviando firma electrónica a FiDEICO...";
       overlay.classList.remove('oculto');
 
       try {
-        for (const boleto of pendientes) {
-          textoOro.textContent = `CORRIGIENDO ${boleto.folio}`;
-          subtextoOro.textContent = "Actualizando PDF oficial con los datos corregidos...";
-
-          const telLimpio = limpiarTelefono10(boleto.telefono);
-          const telFormateado = telLimpio.length === 10 ? formatearTelefono(telLimpio) : boleto.telefono;
-          const pdfBase64 = await dibujarBoletoYGenerarBase64(boleto.folio, boleto.nombre, telFormateado, boleto.vendedorNombre);
-
-          const res = await fetch(URL_SCRIPT, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              accion: "regenerar",
-              matricula: vendedorActivo.matricula,
-              pin: pinActivo,
-              folio: boleto.folio,
-              pdfBase64: pdfBase64
-            })
-          });
-          const data = await res.json();
-          if (data.ok) {
-            aplicarDatosServidor(data);
-            toast(`Boleto ${boleto.folio} actualizado`, "ok");
-          }
-        }
+        const firmaBase64 = document.getElementById('padFirmaVendedor').toDataURL('image/png');
+        const res = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "firmarEntregaVendedor",
+            matricula: vendedorActivo.matricula,
+            pin: pinActivo,
+            pinConfirmacion: pinConf,
+            telefono: tel,
+            firmaBase64: firmaBase64,
+            dispositivo: navigator.userAgent.slice(0, 110)
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
+        document.getElementById('pinFirmaVendedor').value = "";
+        limpiarPad('vendedor');
+        aplicarDatosServidor(data);
+        toast("¡Firma enviada! Esperando aval de FiDEICO.", "ok");
       } catch (e) {
-        console.error("Error al regenerar:", e);
+        toast("Error al enviar firma: " + e.message, "err");
       } finally {
         overlay.classList.add('oculto');
       }
     }
 
+    function avisarFideicoFirmaLista() {
+      const msg = `*FIRMA CEGB ENVIADA — SORTEK (FiDEICO | CEFIX)*\n\n*Integrante:* ${vendedorActivo.nombre.toUpperCase()}\n*ID:* ${vendedorActivo.matricula} (${vendedorActivo.programa})\n*Serie:* ${vendedorActivo.serie} (${vendedorActivo.obligatorios} boletos)\n\nHola, ya firmé electrónicamente mi Constancia de Entrega (CEGB) en SORTEK para que puedan avalarla y desbloquear mis boletos.`;
+      window.open(`https://wa.me/52${TELEFONO_ADMIN}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    function abrirMiCEGB() { if (miCEGB && miCEGB.urlPdf) window.open(miCEGB.urlPdf, '_blank'); }
+
+    async function procesarRegeneracionesPendientes() {
+      if (!vendedorActivo || vendedorActivo.rol === "ADMIN") return;
+      const pendientes = Object.values(detallesVentas).filter(v => v.estatus === "REGENERAR");
+      if (!pendientes.length) return;
+      const overlay = document.getElementById('overlayMaquinando');
+      overlay.classList.remove('oculto');
+      try {
+        for (const b of pendientes) {
+          document.getElementById('textoEstadoOro').textContent = `CORRIGIENDO ${b.folio}`;
+          document.getElementById('subtextoEstadoOro').textContent = "Actualizando PDF con datos corregidos...";
+          const telL = limpiarTelefono10(b.telefono);
+          const telF = telL.length === 10 ? formatearTelefono(telL) : b.telefono;
+          const pdfBase64 = await dibujarBoletoYGenerarBase64(b.folio, b.nombre, telF, b.vendedorNombre);
+          const res = await fetch(URL_SCRIPT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ accion: "regenerar", matricula: vendedorActivo.matricula, pin: pinActivo, folio: b.folio, pdfBase64 })
+          });
+          const data = await res.json();
+          if (data.ok) { aplicarDatosServidor(data); toast(`Boleto ${b.folio} actualizado`, "ok"); }
+        }
+      } catch (e) { console.error(e); } finally { overlay.classList.add('oculto'); }
+    }
+
     async function iniciarSesion() {
       const matricula = document.getElementById('loginMatricula').value.trim().toUpperCase();
       const pin = document.getElementById('loginPin').value.trim();
-
-      if (!matricula || !pin) {
-        toast("Ingresa tu ID de integrante y tu PIN", "err");
-        return;
-      }
-
+      if (!matricula || !pin) { toast("Ingresa tu ID y tu PIN", "err"); return; }
       const btn = document.getElementById('btnLogin');
-      btn.disabled = true;
-      btn.textContent = "Verificando acceso...";
-
+      btn.disabled = true; btn.textContent = "Verificando acceso...";
       try {
-        const res = await fetch(URL_SCRIPT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ accion: "login", matricula: matricula, pin: pin })
-        });
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "login", matricula, pin }) });
         const data = await res.json();
-
-        if (!data.ok) {
-          toast(data.mensaje, "err");
-          return;
-        }
-
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
         pinActivo = pin;
         document.getElementById('panelLogin').classList.add('oculto');
         document.getElementById('panelEmisor').classList.remove('oculto');
-
         aplicarDatosServidor(data);
-        const esAdminSoloGestion = vendedorActivo.rol === "ADMIN" && vendedorActivo.obligatorios === 0;
-        cambiarVista(esAdminSoloGestion ? 'admin' : 'boletos');
         await procesarRegeneracionesPendientes();
-      } catch (err) {
-        toast("Error de conexión: " + err.message, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Ingresar a mis boletos";
-      }
+      } catch (err) { toast("Error de conexión: " + err.message, "err"); }
+      finally { btn.disabled = false; btn.textContent = "Ingresar a SORTEK"; }
     }
 
     async function actualizarEstado() {
       if (!vendedorActivo) return;
       const btn = document.getElementById('btnActualizar');
-      btn.disabled = true;
-      btn.textContent = "...";
-
+      btn.disabled = true; btn.textContent = "...";
       try {
-        const res = await fetch(URL_SCRIPT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ accion: "login", matricula: vendedorActivo.matricula, pin: pinActivo })
-        });
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "login", matricula: vendedorActivo.matricula, pin: pinActivo }) });
         const data = await res.json();
         if (data.ok) {
           aplicarDatosServidor(data);
           toast("Información sincronizada", "ok");
           await procesarRegeneracionesPendientes();
         }
-      } catch (err) {
-        toast("No se pudo actualizar", "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "↻";
-      }
-    }
-
-    function cambiarVista(vista) {
-      const esBoletos = vista === 'boletos';
-      document.getElementById('vistaBoletos').classList.toggle('oculto', !esBoletos);
-      document.getElementById('vistaAdmin').classList.toggle('oculto', esBoletos);
-      document.getElementById('marcoBoleto').classList.toggle('oculto', !esBoletos);
-      document.getElementById('tabBoletos').classList.toggle('activo', esBoletos);
-      document.getElementById('tabAdmin').classList.toggle('activo', !esBoletos);
-      if (!esBoletos) {
-        document.getElementById('panelAcciones').style.display = "none";
-        renderAdmin();
-      }
+      } catch (err) { toast("No se pudo actualizar", "err"); }
+      finally { btn.disabled = false; btn.textContent = "↻"; }
     }
 
     function cerrarSesion() {
-      vendedorActivo = null;
-      pinActivo = "";
-      foliosVendidos = [];
-      foliosEnRevision = [];
-      detallesVentas = {};
-      adminData = null;
+      vendedorActivo = null; miCEGB = { estatus: "SIN_FIRMAR" }; pinActivo = "";
+      foliosVendidos = []; foliosEnRevision = []; detallesVentas = {}; adminData = null;
       cerrarPanelReenvio();
-      activarModoOtroBoleto(false);
-      document.getElementById('nombre').value = "";
-      document.getElementById('telefono').value = "";
+      document.getElementById('nombre').value = ""; document.getElementById('telefono').value = "";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       document.getElementById('panelEmisor').classList.add('oculto');
       document.getElementById('marcoBoleto').classList.add('oculto');
@@ -1410,331 +1549,170 @@ ${URL_TYC}`;
       cargarMetaInicial();
     }
 
+    /* ================= OPERACIÓN DE BOLETOS ================= */
     async function agregarBoletoExtra() {
       if (!vendedorActivo) return;
-      const btn = document.getElementById('btnAgregarExtra');
-      btn.disabled = true;
-      btn.textContent = "Habilitando boleto extra...";
-
+      const btn = vendedorActivo.esCuentaClub ? document.getElementById('btnAgregarExtraClub') : document.getElementById('btnAgregarExtra');
+      const txtOrig = btn.textContent;
+      btn.disabled = true; btn.textContent = "Habilitando...";
       try {
-        const res = await fetch(URL_SCRIPT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: "agregarExtra",
-            matricula: vendedorActivo.matricula,
-            pin: pinActivo
-          })
-        });
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "agregarExtra", matricula: vendedorActivo.matricula, pin: pinActivo }) });
         const data = await res.json();
-        if (!data.ok) {
-          toast(data.mensaje, "err");
-          return;
-        }
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
         aplicarDatosServidor(data);
-        const nuevoFolio = `${vendedorActivo.serie}${vendedorActivo.maxBoletos}`;
-        activarModoOtroBoleto(false);
-        document.getElementById('nombre').value = "";
-        document.getElementById('telefono').value = "";
-        document.getElementById('panelAcciones').style.display = "none";
-        toast(`¡Boleto extraordinario ${nuevoFolio} habilitado!`, "ok");
+        toast(`¡Boleto extraordinario ${vendedorActivo.serie}${vendedorActivo.maxBoletos} habilitado!`, "ok");
         document.getElementById('nombre').focus();
-      } catch (e) {
-        toast("Error al habilitar boleto extra", "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "+ Agregar boleto extraordinario";
-      }
+      } catch (e) { toast("Error al habilitar boleto extra", "err"); }
+      finally { btn.disabled = false; btn.textContent = txtOrig; }
     }
 
     function abrirPanelReenvio(folio) {
       const info = detallesVentas[folio];
-      if (!info) {
-        toast(`Sin detalles para ${folio}. Pulsa ↻ para actualizar.`, "err");
-        return;
-      }
+      if (!info) { toast(`Sin detalles para ${folio}. Pulsa ↻.`, "err"); return; }
       boletoConsultaActual = info;
-      const etiquetaTipo = info.tipo === "EXTRAORDINARIO" ? " · Extra" : "";
-      document.getElementById('reenvioFolio').textContent = `Boleto ${info.folio}${etiquetaTipo} (${info.estatus === "REVISION" ? "En revisión" : "Vendido"})`;
-      document.getElementById('reenvioDatos').innerHTML =
-        `<strong>Titular:</strong> ${info.nombre}<br><strong>Teléfono:</strong> ${info.telefono}`;
+      document.getElementById('reenvioFolio').textContent = `Boleto ${info.folio}${info.tipo === "EXTRAORDINARIO" ? " · Extra" : ""} (${info.estatus === "REVISION" ? "⚠ En revisión" : "Vendido"})`;
+      document.getElementById('reenvioDatos').innerHTML = `<strong>Titular:</strong> ${info.nombre}<br><strong>Teléfono:</strong> ${info.telefono}`;
       document.getElementById('panelReenvio').classList.remove('oculto');
     }
-
-    function cerrarPanelReenvio() {
-      boletoConsultaActual = null;
-      document.getElementById('panelReenvio').classList.add('oculto');
-    }
-
+    function cerrarPanelReenvio() { boletoConsultaActual = null; document.getElementById('panelReenvio').classList.add('oculto'); }
     function reenviarWhatsApp() {
       if (!boletoConsultaActual) return;
       const tel = limpiarTelefono10(boletoConsultaActual.telefono);
-      const mensaje = construirMensajeWhatsApp(boletoConsultaActual.nombre, boletoConsultaActual.folio, boletoConsultaActual.urlPdf);
-      window.open(`https://wa.me/52${tel}?text=${encodeURIComponent(mensaje)}`, '_blank');
+      window.open(`https://wa.me/52${tel}?text=${encodeURIComponent(construirMensajeWhatsApp(boletoConsultaActual.nombre, boletoConsultaActual.folio, boletoConsultaActual.urlPdf))}`, '_blank');
     }
-
     function copiarMensajeReenvio() {
       if (!boletoConsultaActual) return;
-      const mensaje = construirMensajeWhatsApp(boletoConsultaActual.nombre, boletoConsultaActual.folio, boletoConsultaActual.urlPdf);
-      copiarTexto(mensaje, 'btnCopiarReenvio', 'Copiar mensaje');
+      copiarTexto(construirMensajeWhatsApp(boletoConsultaActual.nombre, boletoConsultaActual.folio, boletoConsultaActual.urlPdf), 'btnCopiarReenvio', 'Copiar mensaje');
     }
-
-    function abrirPdfReenvio() {
-      if (!boletoConsultaActual || !boletoConsultaActual.urlPdf) return;
-      window.open(boletoConsultaActual.urlPdf, '_blank');
-    }
+    function abrirPdfReenvio() { if (boletoConsultaActual?.urlPdf) window.open(boletoConsultaActual.urlPdf, '_blank'); }
 
     function actualizarNumeros() {
-      const contenedor = document.getElementById('estadoBoletos');
-      const panelCompletado = document.getElementById('panelCompletado');
-      const btnGenerar = document.getElementById('btnGenerar');
-
-      selectNumero.innerHTML = "";
-      contenedor.innerHTML = "";
-
-      let vendidosObligatorios = 0;
-      let vendidosExtras = 0;
-      let primerDisponible = null;
+      const cont = document.getElementById('estadoBoletos'), panelComp = document.getElementById('panelCompletado');
+      const btnGen = document.getElementById('btnGenerar'), btnExt = document.getElementById('btnAgregarExtra'), btnClub = document.getElementById('btnAgregarExtraClub');
+      selectNumero.innerHTML = ""; cont.innerHTML = "";
+      let vendObl = 0, vendExt = 0, primerDisp = null;
 
       for (let i = 1; i <= vendedorActivo.maxBoletos; i++) {
-        const esExtra = i > vendedorActivo.obligatorios;
-        const folioActual = vendedorActivo.serie + i;
-        const estaVendido = foliosVendidos.includes(folioActual);
-        const estaEnRevision = foliosEnRevision.includes(folioActual);
-        const bloqueado = estaVendido || estaEnRevision;
+        const esExtra = i > vendedorActivo.obligatorios, folio = vendedorActivo.serie + i;
+        const vend = foliosVendidos.includes(folio), rev = foliosEnRevision.includes(folio), bloq = vend || rev;
+        if (vend) { if (esExtra) vendExt++; else vendObl++; }
+        if (!bloq && primerDisp === null) primerDisp = i;
 
-        if (estaVendido) {
-          if (esExtra) vendidosExtras++;
-          else vendidosObligatorios++;
-        }
-        if (!bloqueado && primerDisponible === null) primerDisponible = i;
-
-        const opcion = document.createElement('option');
-        opcion.value = i;
-        const sufijoExtra = esExtra ? " ★ Extra" : "";
-        opcion.textContent = estaEnRevision
-          ? `${folioActual}${sufijoExtra} (En revisión)`
-          : (estaVendido ? `${folioActual}${sufijoExtra} (Vendido)` : `${folioActual}${sufijoExtra}`);
-        opcion.disabled = bloqueado;
-        selectNumero.appendChild(opcion);
+        const op = document.createElement('option');
+        op.value = i;
+        op.textContent = `${folio}${esExtra ? " ★ Extra" : ""}${rev ? " (⚠ En revisión)" : (vend ? " (Vendido)" : "")}`;
+        op.disabled = bloq;
+        selectNumero.appendChild(op);
 
         const chip = document.createElement('div');
-        if (estaEnRevision) {
-          chip.className = 'chip revision';
-          chip.textContent = `⚠ ${folioActual}`;
-          chip.onclick = () => abrirPanelReenvio(folioActual);
-        } else if (estaVendido) {
-          chip.className = 'chip vendido';
-          chip.textContent = esExtra ? `★ ✓ ${folioActual}` : `✓ ${folioActual}`;
-          chip.onclick = () => abrirPanelReenvio(folioActual);
-        } else {
-          chip.className = esExtra ? 'chip extra-disp' : 'chip';
-          chip.textContent = esExtra ? `★ ${folioActual}` : folioActual;
-        }
-        contenedor.appendChild(chip);
+        if (rev) { chip.className = 'chip revision'; chip.textContent = `⚠ ${folio}`; chip.onclick = () => abrirPanelReenvio(folio); }
+        else if (vend) { chip.className = 'chip vendido'; chip.textContent = esExtra ? `★ ✓ ${folio}` : `✓ ${folio}`; chip.onclick = () => abrirPanelReenvio(folio); }
+        else { chip.className = esExtra ? 'chip extra-disp' : 'chip'; chip.textContent = esExtra ? `★ ${folio}` : folio; }
+        cont.appendChild(chip);
       }
 
-      const vendidosTotalesPropios = vendidosObligatorios + vendidosExtras;
-      document.getElementById('statVendidos').textContent = vendedorActivo.obligatorios > 0
-        ? `${vendidosObligatorios}/${vendedorActivo.obligatorios}`
-        : "—";
-      document.getElementById('statExtras').textContent = `${vendidosExtras}`;
-      document.getElementById('statDinero').textContent = `$${vendidosTotalesPropios * 100}`;
+      const tot = vendObl + vendExt;
+      document.getElementById('statVendidos').textContent = vendedorActivo.obligatorios > 0 ? `${vendObl}/${vendedorActivo.obligatorios}` : "CLUB";
+      document.getElementById('statExtras').textContent = `${vendExt}`;
+      document.getElementById('statDinero').textContent = `$${tot * 100}`;
+      if (primerDisp !== null) selectNumero.value = primerDisp;
 
-      if (primerDisponible !== null) {
-        selectNumero.value = primerDisponible;
-      }
+      const sinDisp = tot >= vendedorActivo.maxBoletos;
+      if (vendedorActivo.esCuentaClub) {
+        panelComp.classList.add('oculto');
+        btnClub.disabled = !sinDisp;
+        btnClub.textContent = sinDisp ? `+ Habilitar boleto ${vendedorActivo.serie}${vendedorActivo.maxBoletos + 1}` : `Tienes ${vendedorActivo.serie}${primerDisp} listo para emitir`;
+      } else if (sinDisp) {
+        panelComp.classList.remove('oculto');
+        const cierreOk = Boolean(vendedorActivo.cierreOrdinarioValidado);
+        panelComp.classList.toggle('espera-cierre', !cierreOk);
+        btnExt.classList.toggle('oculto', !cierreOk);
+        document.getElementById('textoCompletado').textContent = !cierreOk
+          ? `¡Completaste tus ${vendedorActivo.obligatorios} boletos obligatorios!`
+          : (vendExt > 0 ? `Cierre Ordinario validado · ${vendExt} extra(s)` : "¡Cierre Ordinario validado por FiDEICO!");
+        document.getElementById('subtextoCompletado').textContent = !cierreOk
+          ? "Para desbloquear boletos extraordinarios, envía tu resumen y espera la validación de tu Cierre Ordinario por FiDEICO."
+          : "Ya puedes habilitar boletos extraordinarios uno por uno.";
+      } else panelComp.classList.add('oculto');
 
-      if (vendidosTotalesPropios >= vendedorActivo.maxBoletos) {
-        panelCompletado.classList.remove('oculto');
-        if (vendedorActivo.obligatorios === 0) {
-          document.getElementById('textoCompletado').textContent = vendidosExtras > 0
-            ? `Llevas ${vendidosExtras} boleto(s) extraordinario(s) emitido(s).`
-            : `Cuenta sin cuota obligatoria · Serie ${vendedorActivo.serie}`;
-          document.getElementById('subtextoCompletado').textContent = "Pulsa el botón azul para habilitar un boleto extraordinario.";
-        } else {
-          document.getElementById('textoCompletado').textContent = vendidosExtras > 0
-            ? `¡Completaste tus ${vendedorActivo.obligatorios} obligatorios + ${vendidosExtras} extraordinario(s)!`
-            : `¡Completaste el 100% de tus ${vendedorActivo.obligatorios} boletos obligatorios!`;
-          document.getElementById('subtextoCompletado').textContent = "Ya puedes habilitar boletos extraordinarios uno por uno o enviar tu corte a FiDEICO.";
-        }
-        boletoListoParaOtro = false;
-        btnGenerar.disabled = true;
-        btnGenerar.classList.remove('btn-otro');
-        btnGenerar.classList.add('btn-generar');
-        btnGenerar.textContent = "Habilita un boleto extra arriba para continuar";
-      } else {
-        panelCompletado.classList.add('oculto');
-        btnGenerar.disabled = false;
-        if (!boletoListoParaOtro) {
-          btnGenerar.textContent = "Generar Boleto ($100.00 MXN)";
-        }
-      }
-    }
-
-    function venderOtroBoleto() {
-      document.getElementById('nombre').value = "";
-      document.getElementById('telefono').value = "";
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      document.getElementById('panelAcciones').style.display = "none";
-      activarModoOtroBoleto(false);
-      document.getElementById('panelEmisor').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('nombre').focus();
+      btnGen.disabled = sinDisp;
+      btnGen.textContent = sinDisp ? (vendedorActivo.esCuentaClub ? "Habilita un boleto arriba para continuar" : "Sin boletos disponibles para emitir") : "Generar Boleto ($100.00 MXN)";
     }
 
     function notificarCorteCompleto() {
-      const vendidosPropios = contarVendidosPropios();
-      const extrasVendidos = Math.max(0, vendidosPropios - vendedorActivo.obligatorios);
-      const totalDinero = vendidosPropios * 100;
-      const mensaje =
-`*CORTE DE VENTAS — RIFA AR°8 (FiDEICO | CEFIX)*
-
-*Vendedor:* ${vendedorActivo.nombre.toUpperCase()}
-*ID:* ${vendedorActivo.matricula} (Serie ${vendedorActivo.serie})
-*Boletos obligatorios:* ${Math.min(vendidosPropios, vendedorActivo.obligatorios)} / ${vendedorActivo.obligatorios}
-*Boletos extraordinarios:* ${extrasVendidos}
-*Total de boletos:* ${vendidosPropios}
-*Total a entregar:* $${totalDinero}.00 MXN
-
-Listo, envío mi resumen de ventas para corte con FiDEICO.`;
-
-      window.open(`https://wa.me/52${TELEFONO_ADMIN}?text=${encodeURIComponent(mensaje)}`, '_blank');
+      const vp = contarVendidosPropios(), ex = Math.max(0, vp - vendedorActivo.obligatorios);
+      const msg = `*CORTE DE VENTAS — RIFA AR°8 (FiDEICO | CEFIX)*\n\n*Vendedor:* ${vendedorActivo.nombre.toUpperCase()}\n*ID:* ${vendedorActivo.matricula} (Serie ${vendedorActivo.serie})\n*Obligatorios:* ${Math.min(vp, vendedorActivo.obligatorios)}/${vendedorActivo.obligatorios}\n*Extraordinarios:* ${ex}\n*Total boletos:* ${vp}\n*Total a entregar:* $${vp * 100}.00 MXN\n\nListo, envío mi resumen para Cierre Ordinario / corte con FiDEICO.`;
+      window.open(`https://wa.me/52${TELEFONO_ADMIN}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     async function solicitarAyuda() {
-      const folioError = prompt(
-        `¿Qué boleto tuvo el error? (Ej. ${vendedorActivo.serie}1)`,
-        ultimoFolio || `${vendedorActivo.serie}1`
-      );
-      if (!folioError) return;
-
-      const folioLimpio = folioError.trim().toUpperCase();
-
+      const folioErr = prompt(`¿Qué boleto tuvo el error? (Ej. ${vendedorActivo.serie}1)`, ultimoFolio || `${vendedorActivo.serie}1`);
+      if (!folioErr) return;
+      const fl = folioErr.trim().toUpperCase();
       try {
-        await fetch(URL_SCRIPT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: "reportar",
-            matricula: vendedorActivo.matricula,
-            pin: pinActivo,
-            folio: folioLimpio
-          })
-        });
-        if (!foliosEnRevision.includes(folioLimpio)) {
-          foliosEnRevision.push(folioLimpio);
-          if (detallesVentas[folioLimpio]) detallesVentas[folioLimpio].estatus = "REVISION";
-          actualizarNumeros();
-        }
-        toast(`Folio ${folioLimpio} marcado en revisión`, "ok");
-      } catch (e) {
-        toast("Error al reportar folio", "err");
-      }
-
-      const mensaje =
-`*SOLICITUD DE AYUDA — SORTEK (FiDEICO | CEFIX)*
-
-*Vendedor:* ${vendedorActivo.nombre.toUpperCase()}
-*ID:* ${vendedorActivo.matricula} (Serie ${vendedorActivo.serie})
-*Boleto con error:* ${folioLimpio}
-
-Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión.`;
-
-      window.open(`https://wa.me/52${TELEFONO_ADMIN}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "reportar", matricula: vendedorActivo.matricula, pin: pinActivo, folio: fl }) });
+        if (!foliosEnRevision.includes(fl)) { foliosEnRevision.push(fl); if (detallesVentas[fl]) detallesVentas[fl].estatus = "REVISION"; actualizarNumeros(); }
+        toast(`⚠ Folio ${fl} marcado en revisión`, "ok");
+      } catch (e) { toast("Error al reportar folio", "err"); }
+      const msg = `*SOLICITUD DE REVISIÓN — SORTEK*\n\n*Vendedor:* ${vendedorActivo.nombre.toUpperCase()}\n*ID:* ${vendedorActivo.matricula} (Serie ${vendedorActivo.serie})\n*Boleto con error:* ${fl}\n\nHola, tuve un error al emitir este boleto y quedó marcado en revisión.`;
+      window.open(`https://wa.me/52${TELEFONO_ADMIN}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    async function generarBoleto() {
-      if (boletoListoParaOtro) {
-        venderOtroBoleto();
-        return;
-      }
-
-      if (!document.getElementById('aceptoTyc').checked) {
-        toast("Es necesario aceptar los Términos y Condiciones", "err");
-        return;
-      }
-
+    function abrirModalPinEmision() {
+      if (!document.getElementById('aceptoTyc').checked) { toast("Acepta los Términos y Condiciones", "err"); return; }
       const numero = selectNumero.value;
-      if (!numero) {
-        toast("Habilita un boleto disponible antes de generar", "err");
-        return;
-      }
-
+      if (!numero) { toast("No hay un folio disponible seleccionado", "err"); return; }
       const nombre = document.getElementById('nombre').value.trim().toUpperCase();
-      const telefonoLimpio = limpiarTelefono10(document.getElementById('telefono').value);
-
-      if (!nombre || telefonoLimpio.length !== 10) {
-        toast("Ingresa el nombre del titular y teléfono de 10 dígitos", "err");
-        return;
-      }
-
+      const telL = limpiarTelefono10(document.getElementById('telefono').value);
+      if (!nombre || telL.length !== 10) { toast("Ingresa el nombre y teléfono de 10 dígitos", "err"); return; }
       const folio = vendedorActivo.serie + numero;
-      if (foliosVendidos.includes(folio) || foliosEnRevision.includes(folio)) {
-        toast(`El boleto ${folio} ya fue vendido o está en revisión`, "err");
-        return;
-      }
+      if (foliosVendidos.includes(folio) || foliosEnRevision.includes(folio)) { toast(`El boleto ${folio} ya está emitido o en revisión`, "err"); return; }
 
-      const boton = document.getElementById('btnGenerar');
+      emisionPendiente = { numero, folio, nombre, telefonoLimpio: telL, telefonoFormateado: formatearTelefono(telL) };
+      document.getElementById('resumenEmisionModal').innerHTML = `<strong>Folio:</strong> ${folio} (${Number(numero) > vendedorActivo.obligatorios ? 'Extraordinario' : 'Obligatorio'})<br><strong>Titular:</strong> ${nombre}<br><strong>Teléfono:</strong> ${emisionPendiente.telefonoFormateado}`;
+      const inp = document.getElementById('inputPinEmision');
+      inp.value = ""; inp.type = "password";
+      document.getElementById('modalPinEmision').classList.remove('oculto');
+      setTimeout(() => inp.focus(), 60);
+    }
+    function cerrarModalPinEmision() { emisionPendiente = null; document.getElementById('modalPinEmision').classList.add('oculto'); }
+
+    async function confirmarYGenerarBoleto() {
+      if (!emisionPendiente) return;
+      const pinIng = document.getElementById('inputPinEmision').value.trim();
+      if (!pinIng || pinIng.padStart(4, "0") !== pinActivo.padStart(4, "0")) { toast("PIN incorrecto", "err"); return; }
+      const d = emisionPendiente; cerrarModalPinEmision();
+
       const overlay = document.getElementById('overlayMaquinando');
-      const textoOro = document.getElementById('textoEstadoOro');
-      const subtextoOro = document.getElementById('subtextoEstadoOro');
-
-      boton.disabled = true;
-      boton.textContent = "Generando PDF y subiendo a FiDEICO...";
-      textoOro.textContent = `MAQUINANDO ${folio}`;
-      subtextoOro.textContent = "Grabando folio y generando PDF...";
+      document.getElementById('textoEstadoOro').textContent = `MAQUINANDO ${d.folio}`;
+      document.getElementById('subtextoEstadoOro').textContent = "Grabando folio y generando PDF...";
       overlay.classList.remove('oculto');
 
-      const telefonoFormateado = formatearTelefono(telefonoLimpio);
-
       try {
-        ultimoFolio = folio;
-        ultimoNombre = nombre;
-        ultimoTelefonoLimpio = telefonoLimpio;
+        ultimoFolio = d.folio; ultimoNombre = d.nombre; ultimoTelefonoLimpio = d.telefonoLimpio;
+        const pdfBase64 = await dibujarBoletoYGenerarBase64(d.folio, d.nombre, d.telefonoFormateado, vendedorActivo.nombre);
+        document.getElementById('textoEstadoOro').textContent = "SUBIENDO A LA NUBE";
+        document.getElementById('subtextoEstadoOro').textContent = "Registrando en FiDEICO y guardando PDF...";
 
-        const pdfBase64 = await dibujarBoletoYGenerarBase64(ultimoFolio, ultimoNombre, telefonoFormateado, vendedorActivo.nombre);
-
-        textoOro.textContent = "SUBIENDO A LA NUBE";
-        subtextoOro.textContent = "Registrando en FiDEICO y guardando PDF...";
-
-        const respuesta = await fetch(URL_SCRIPT, {
+        const res = await fetch(URL_SCRIPT, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: "emitir",
-            matricula: vendedorActivo.matricula,
-            pin: pinActivo,
-            numero: numero,
-            nombre: ultimoNombre,
-            telefono: telefonoFormateado,
-            pdfBase64: pdfBase64
-          })
+          body: JSON.stringify({ accion: "emitir", matricula: vendedorActivo.matricula, pin: pinActivo, pinConfirmacion: pinIng, numero: d.numero, nombre: d.nombre, telefono: d.telefonoFormateado, pdfBase64 })
         });
-
-        const resultado = await respuesta.json();
-        if (!resultado.ok) {
-          toast(resultado.mensaje, "err");
-          return;
-        }
+        const resultado = await res.json();
+        if (!resultado.ok) { toast(resultado.mensaje, "err"); return; }
 
         ultimoUrlPdf = resultado.urlPdf;
         aplicarDatosServidor(resultado);
-        if (contarVendidosPropios() < vendedorActivo.maxBoletos) {
-          activarModoOtroBoleto(true);
-        }
+        document.getElementById('nombre').value = "";
+        document.getElementById('telefono').value = "";
+        document.getElementById('marcoBoleto').classList.remove('oculto');
+        document.getElementById('tituloUltimoBoleto').textContent = `✓ Boleto ${ultimoFolio} (${ultimoNombre}) listo para entregar`;
         document.getElementById('panelAcciones').style.display = "flex";
-        toast(`¡Boleto ${folio} emitido con éxito!`, "ok");
-
-      } catch (error) {
-        toast("Detalle del error: " + error.message, "err");
-      } finally {
-        overlay.classList.add('oculto');
-        const agotados = contarVendidosPropios() >= vendedorActivo.maxBoletos;
-        boton.disabled = agotados;
-        if (!boletoListoParaOtro && !agotados) {
-          boton.textContent = "Generar Boleto ($100.00 MXN)";
-        }
-      }
+        document.getElementById('panelAcciones').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast(`¡Boleto ${ultimoFolio} emitido!`, "ok");
+      } catch (e) { toast("Error: " + e.message, "err"); }
+      finally { overlay.classList.add('oculto'); actualizarNumeros(); }
     }
 
     function descargarPDF() {
@@ -1743,20 +1721,10 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, canvas.width, canvas.height);
       pdf.save(`Boleto_FiDEICO_${ultimoFolio}.pdf`);
     }
+    function abrirWhatsApp() { window.open(`https://wa.me/52${ultimoTelefonoLimpio}?text=${encodeURIComponent(construirMensajeWhatsApp(ultimoNombre, ultimoFolio, ultimoUrlPdf))}`, '_blank'); }
+    function copiarMensajeActual() { copiarTexto(construirMensajeWhatsApp(ultimoNombre, ultimoFolio, ultimoUrlPdf), 'btnCopiarMensaje', '2. Copiar mensaje de WhatsApp'); }
 
-    function abrirWhatsApp() {
-      const mensaje = construirMensajeWhatsApp(ultimoNombre, ultimoFolio, ultimoUrlPdf);
-      window.open(`https://wa.me/52${ultimoTelefonoLimpio}?text=${encodeURIComponent(mensaje)}`, '_blank');
-    }
-
-    function copiarMensajeActual() {
-      const mensaje = construirMensajeWhatsApp(ultimoNombre, ultimoFolio, ultimoUrlPdf);
-      copiarTexto(mensaje, 'btnCopiarMensaje', '2. Copiar mensaje de WhatsApp');
-    }
-
-    /* =========================================================
-       PANEL ADMIN FiDEICO
-       ========================================================= */
+    /* ================= PANEL ADMIN FiDEICO ================= */
     function toggleSoloIncompletos() {
       soloIncompletos = !soloIncompletos;
       document.getElementById('btnFiltroIncompletos').classList.toggle('activo', soloIncompletos);
@@ -1766,24 +1734,49 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
     function renderAdmin() {
       if (!adminData) return;
       const ventas = adminData.todasLasVentas || [];
-      const totalDinero = ventas.length * 100;
-      const totalExtras = ventas.filter(v => v.tipo === "EXTRAORDINARIO").length;
+      document.getElementById('adminTotalDinero').textContent = `$${(ventas.length * 100).toLocaleString('es-MX')}`;
+      document.getElementById('adminTotalExtras').textContent = ventas.filter(v => v.tipo === "EXTRAORDINARIO").length;
       const enRev = ventas.filter(v => v.estatus === "REVISION" || v.estatus === "REGENERAR");
-
-      document.getElementById('adminTotalDinero').textContent = `$${totalDinero.toLocaleString('es-MX')}`;
-      document.getElementById('adminTotalExtras').textContent = totalExtras;
       document.getElementById('adminTotalRev').textContent = enRev.length;
 
-      const contRev = document.getElementById('adminListaRevision');
-      contRev.innerHTML = enRev.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin boletos pendientes de revisión.</p>`
-        : enRev.map(v => `
-          <div class="fila-admin">
-            <div style="min-width:0;">
-              <strong>${v.folio}</strong> · ${v.nombre}<br>
-              <span style="font-size:11px; color:#555;">${v.telefono} · Vende: ${v.vendedorNombre}</span>
+      const wrapFirma = document.getElementById('previewFirmaAdminWrap'), detPad = document.getElementById('detailsPadAdmin');
+      if (adminData.firmaAdminGuardada && adminData.firmaAdminDataUrl) {
+        document.getElementById('previewFirmaAdminImg').src = adminData.firmaAdminDataUrl;
+        wrapFirma.classList.remove('oculto'); detPad.open = false;
+      } else { wrapFirma.classList.add('oculto'); detPad.open = true; }
+
+      const entregas = (adminData.entregasCEGB || []).slice().sort((a, b) => (a.estatus === "PENDIENTE_AVAL" ? -1 : 1));
+      document.getElementById('adminListaCEGB').innerHTML = !entregas.length
+        ? `<p style="margin:0; font-size:12px; color:#475569; text-align:center;">Aún no hay constancias firmadas por vendedores.</p>`
+        : entregas.map(c => {
+          const pend = c.estatus === "PENDIENTE_AVAL";
+          return `
+            <div class="fila-admin" style="${pend ? 'border-color:rgba(5,0,255,0.40);' : ''}">
+              <div style="min-width:0;"><strong>Serie ${c.serie}</strong> · ${c.nombre}<br><span style="font-size:11px; color:#475569;">${c.matricula} (${c.programa}) · ${c.bolObl} bol · ${pend ? 'Firma lista' : c.folioCEGB}</span></div>
+              <div style="display:flex; gap:5px; flex-shrink:0;">
+                ${pend
+                  ? `<button type="button" class="btn-generar btn-mini" style="padding:7px 11px;" onclick="abrirModalAvalCEGB('${c.matricula}')">Avalar</button>`
+                  : `<button type="button" class="btn-actualizar btn-mini" style="padding:6px 9px;" onclick="window.open('${c.urlPdf}','_blank')">PDF</button>
+                     <button type="button" class="btn-whatsapp btn-mini" style="padding:6px 9px;" onclick="reenviarCEGBWhatsApp('${c.matricula}')">WA</button>`}
+              </div>
             </div>
-            <button type="button" class="btn-generar btn-mini" onclick="abrirModalCorregir('${v.folio}')">Corregir</button>
+          `;
+        }).join('');
+
+      if (fechaRifaIso) {
+        const d = new Date(fechaRifaIso);
+        if (!isNaN(d.getTime())) {
+          const pad = n => String(n).padStart(2, '0');
+          document.getElementById('inputFechaRifaAdmin').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+      }
+
+      document.getElementById('adminListaRevision').innerHTML = !enRev.length
+        ? `<p style="margin:0; font-size:12px; color:#FF4800; text-align:center; font-weight:700;">Sin boletos pendientes de revisión.</p>`
+        : enRev.map(v => `
+          <div class="fila-admin" style="border-color:rgba(255, 85, 0, 0.45);">
+            <div style="min-width:0;"><strong style="color:#FF4800;">⚠ ${v.folio}</strong> · ${v.nombre}<br><span style="font-size:11px; color:#475569;">${v.telefono} · Vende: ${v.vendedorNombre}</span></div>
+            <button type="button" class="btn-naranja btn-mini" onclick="abrirModalCorregir('${v.folio}')">⚠ Corregir</button>
           </div>
         `).join('');
 
@@ -1791,29 +1784,150 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
       renderAdminBuscador();
     }
 
+    async function guardarFirmaOficialAdmin() {
+      if (!padsEstado.admin.tieneTrazo) { toast("Traza tu firma azul antes de guardar", "err"); return; }
+      const pinConf = document.getElementById('pinGuardarFirmaAdmin').value.trim();
+      if (!pinConf || pinConf.padStart(4, "0") !== pinActivo.padStart(4, "0")) { toast("PIN de Administrador incorrecto", "err"); return; }
+
+      const btn = document.getElementById('btnGuardarFirmaAdmin');
+      btn.disabled = true; btn.textContent = "Guardando firma...";
+      try {
+        const firmaBase64 = document.getElementById('padFirmaAdmin').toDataURL('image/png');
+        const res = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ accion: "adminGuardarFirmaOficial", matricula: vendedorActivo.matricula, pin: pinActivo, pinConfirmacion: pinConf, firmaBase64 })
+        });
+        const data = await res.json();
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
+        document.getElementById('pinGuardarFirmaAdmin').value = "";
+        limpiarPad('admin');
+        aplicarDatosServidor(data);
+        toast("✓ Firma Oficial Azul guardada", "ok");
+      } catch (e) { toast("Error al guardar firma", "err"); }
+      finally { btn.disabled = false; btn.textContent = "Guardar Firma Oficial Azul"; }
+    }
+
+    function abrirModalAvalCEGB(matriculaObj) {
+      if (!adminData?.firmaAdminGuardada) {
+        toast("Primero dibuja y guarda tu Firma Oficial Azul de FiDEICO", "err");
+        document.getElementById('detailsPadAdmin').open = true;
+        return;
+      }
+      const reg = (adminData.entregasCEGB || []).find(c => c.matricula === matriculaObj);
+      if (!reg) return;
+      cegbPendienteAval = reg;
+      document.getElementById('resumenAvalCEGB').innerHTML = `
+        <strong>Receptor:</strong> ${reg.nombre}<br>
+        <strong>ID / Programa:</strong> ${reg.matricula} (${reg.programa})<br>
+        <strong>Paquete:</strong> Serie ${reg.serie} · ${reg.bolObl} boletos ($${reg.monto} MXN)<br>
+        <strong>Firma del receptor:</strong> ${reg.fechaFirmaVend}
+      `;
+      const inp = document.getElementById('inputPinAvalAdmin');
+      inp.value = ""; inp.type = "password";
+      document.getElementById('modalAvalarCEGB').classList.remove('oculto');
+      setTimeout(() => inp.focus(), 60);
+    }
+    function cerrarModalAvalCEGB() { cegbPendienteAval = null; document.getElementById('modalAvalarCEGB').classList.add('oculto'); }
+
+    async function ejecutarAvalYGenerarCEGB() {
+      if (!cegbPendienteAval) return;
+      const pinConf = document.getElementById('inputPinAvalAdmin').value.trim();
+      if (!pinConf || pinConf.padStart(4, "0") !== pinActivo.padStart(4, "0")) { toast("PIN de Admin incorrecto", "err"); return; }
+      const objetivo = cegbPendienteAval; cerrarModalAvalCEGB();
+
+      const overlay = document.getElementById('overlayMaquinando');
+      document.getElementById('textoEstadoOro').textContent = "RESERVANDO FOLIO CEGB";
+      document.getElementById('subtextoEstadoOro').textContent = "Generando consecutivo único y huella SHA-256...";
+      overlay.classList.remove('oculto');
+
+      try {
+        const res1 = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ accion: "adminReservarCEGB", matricula: vendedorActivo.matricula, pin: pinActivo, pinConfirmacion: pinConf, matriculaObjetivo: objetivo.matricula })
+        });
+        const data1 = await res1.json();
+        if (!data1.ok) { toast(data1.mensaje, "err"); return; }
+
+        const d = data1.datosDoc;
+        document.getElementById('textoEstadoOro').textContent = `MAQUINANDO ${d.folioCEGB}`;
+        document.getElementById('subtextoEstadoOro').textContent = "Construyendo PDF multipágina con firmas, QR y SHA-256...";
+
+        const pdfBase64 = await construirPdfCEGBBase64(d);
+
+        document.getElementById('textoEstadoOro').textContent = "SUBIENDO A CONTROL FiDEICO";
+        document.getElementById('subtextoEstadoOro').textContent = "Guardando PDF en Drive y liberando boletos...";
+
+        const res2 = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ accion: "adminFinalizarCEGB", matricula: vendedorActivo.matricula, pin: pinActivo, matriculaObjetivo: d.matricula, folioCEGB: d.folioCEGB, pdfBase64 })
+        });
+        const data2 = await res2.json();
+        if (!data2.ok) { toast(data2.mensaje, "err"); return; }
+
+        aplicarDatosServidor(data2);
+        ultimoCegbEmitido = data2.cegbFinalizado;
+        document.getElementById('resumenCegbListo').innerHTML = `
+          <strong>Folio:</strong> ${ultimoCegbEmitido.folioCEGB}<br>
+          <strong>Receptor:</strong> ${ultimoCegbEmitido.nombre} (${ultimoCegbEmitido.matricula})<br>
+          <strong>Boletos liberados:</strong> Serie ${ultimoCegbEmitido.serie} (${ultimoCegbEmitido.bolObl} ordinarios)
+        `;
+        document.getElementById('modalCegbListo').classList.remove('oculto');
+        toast(`✓ ${ultimoCegbEmitido.folioCEGB} avalada y boletos liberados`, "ok");
+      } catch (e) {
+        toast("Error al generar CEGB: " + e.message, "err");
+      } finally {
+        overlay.classList.add('oculto');
+      }
+    }
+
+    function construirMensajeCEGB(item) {
+      return `*CONSTANCIA OFICIAL CEGB — FiDEICO | CEFIX*\n\nHola *${item.nombre.toUpperCase()}*,\n\nTu *Constancia de Entrega y Recepción de Boletaje* ha sido avalada por la Subdirección Financiera (FiDEICO) y tus boletos de la *Serie ${item.serie}* ya están desbloqueados en SORTEK.\n\n*Folio del documento:* ${item.folioCEGB}\n*Paquete asignado:* ${item.bolObl} boletos ordinarios (Serie ${item.serie})\n*Descarga tu constancia oficial en PDF aquí:*\n${item.urlPdf}\n\n¡Mucho éxito con tus ventas!`;
+    }
+
+    function enviarCegbListoWhatsApp() {
+      if (!ultimoCegbEmitido) return;
+      const tel = limpiarTelefono10(ultimoCegbEmitido.telefono), msg = construirMensajeCEGB(ultimoCegbEmitido);
+      if (tel.length === 10) window.open(`https://wa.me/52${tel}?text=${encodeURIComponent(msg)}`, '_blank');
+      else { copiarTexto(msg); toast("Sin teléfono registrado; mensaje copiado", "ok"); }
+    }
+    function abrirCegbListoPdf() { if (ultimoCegbEmitido?.urlPdf) window.open(ultimoCegbEmitido.urlPdf, '_blank'); }
+
+    function reenviarCEGBWhatsApp(matriculaObj) {
+      const reg = (adminData?.entregasCEGB || []).find(c => c.matricula === matriculaObj);
+      if (!reg || !reg.urlPdf) return;
+      const tel = limpiarTelefono10(reg.telefono), msg = construirMensajeCEGB(reg);
+      if (tel.length === 10) window.open(`https://wa.me/52${tel}?text=${encodeURIComponent(msg)}`, '_blank');
+      else { copiarTexto(msg); toast("Sin teléfono registrado; mensaje copiado", "ok"); }
+    }
+
     function renderAdminVendedores() {
       if (!adminData) return;
       const lista = adminData.vendedores || [];
-      const filtrados = soloIncompletos ? lista.filter(v => v.vendidos < v.obligatorios) : lista;
-      const cont = document.getElementById('adminListaVendedores');
-
-      cont.innerHTML = filtrados.length === 0
-        ? `<p style="margin:0; font-size:12px; color:#15803d; text-align:center; font-weight:700;">¡Todos los vendedores completaron sus obligatorios!</p>`
+      const filtrados = soloIncompletos ? lista.filter(v => !v.esCuentaClub && v.vendidos < v.obligatorios) : lista;
+      document.getElementById('adminListaVendedores').innerHTML = !filtrados.length
+        ? `<p style="margin:0; font-size:12px; color:#15803d; text-align:center; font-weight:700;">¡Todos completaron sus obligatorios!</p>`
         : filtrados.map(v => {
-          const completo = v.vendidos >= v.obligatorios;
-          const badgeExtra = v.extrasVendidos > 0 ? `<span class="badge-pill ext">+${v.extrasVendidos} ext</span>` : '';
-          const textoCuota = v.obligatorios > 0
-            ? `${Math.min(v.vendidos, v.obligatorios)}/${v.obligatorios}`
-            : `Club`;
+          const comp = v.vendidos >= v.obligatorios;
+          const bExt = v.extrasVendidos > 0 ? `<span class="badge-pill ext">+${v.extrasVendidos} ext</span>` : '';
+          const bCegb = v.esCuentaClub ? '' : (v.cegbEstatus === 'AVALADA' ? '<span class="badge-pill ok">CEGB ✓</span>' : (v.cegbEstatus === 'PENDIENTE_AVAL' ? '<span class="badge-pill warn">Por avalar</span>' : '<span class="badge-pill pend">Sin firmar</span>'));
+          let btnCierre = "";
+          if (!v.esCuentaClub && comp) {
+            btnCierre = v.cierreOrdinarioValidado
+              ? `<button type="button" class="filtro-pill activo" style="font-size:10px; padding:4px 8px;" onclick="toggleCierreOrdAdmin('${v.matricula}', false)">✓ Cierre OK</button>`
+              : `<button type="button" class="btn-naranja btn-mini" style="padding:5px 10px; font-size:10.5px;" onclick="toggleCierreOrdAdmin('${v.matricula}', true)">Validar Cierre</button>`;
+          }
           return `
             <div class="fila-admin">
-              <div style="min-width:0;">
-                <strong>Serie ${v.serie}</strong> · ${v.nombre}<br>
-                <span style="font-size:11px; color:#555;">${v.matricula} · $${v.vendidos * 100} MXN</span>
-              </div>
-              <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
-                ${badgeExtra}
-                <span class="badge-pill ${completo ? 'ok' : 'pend'}">${textoCuota}</span>
+              <div style="min-width:0;"><strong>Serie ${v.serie}</strong> · ${v.nombre}<br><span style="font-size:11px; color:#475569;">${v.matricula} · ${v.programa} · $${v.vendidos * 100}</span></div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+                <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+                  ${bCegb}${bExt}
+                  <span class="badge-pill ${comp ? 'ok' : 'pend'}">${v.esCuentaClub ? 'Club' : `${Math.min(v.vendidos, v.obligatorios)}/${v.obligatorios}`}</span>
+                </div>
+                ${btnCierre}
               </div>
             </div>
           `;
@@ -1824,112 +1938,124 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
       if (!adminData) return;
       const q = (document.getElementById('adminBuscadorBoleto')?.value || "").trim().toUpperCase();
       const ventas = adminData.todasLasVentas || [];
-      const filtrados = q
-        ? ventas.filter(v => v.folio.includes(q) || v.nombre.toUpperCase().includes(q) || v.vendedorNombre.toUpperCase().includes(q) || v.telefono.includes(q))
-        : ventas.slice(-10).reverse();
-
-      const cont = document.getElementById('adminListaBuscador');
-      cont.innerHTML = filtrados.length === 0
+      const filtrados = q ? ventas.filter(v => v.folio.includes(q) || v.nombre.toUpperCase().includes(q) || v.vendedorNombre.toUpperCase().includes(q) || v.telefono.includes(q)) : ventas.slice(-10).reverse();
+      document.getElementById('adminListaBuscador').innerHTML = !filtrados.length
         ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin coincidencias.</p>`
         : filtrados.slice(0, 25).map(v => `
           <div class="fila-admin">
-            <div style="min-width:0;">
-              <strong>${v.folio}</strong> · ${v.nombre}<br>
-              <span style="font-size:11px; color:#555;">${v.telefono} · ${v.tipo === 'EXTRAORDINARIO' ? '★ Extra' : 'Oblig.'}</span>
-            </div>
+            <div style="min-width:0;"><strong>${v.folio}</strong> · ${v.nombre}<br><span style="font-size:11px; color:#475569;">${v.telefono} · ${v.tipo === 'EXTRAORDINARIO' ? '★ Extra' : 'Oblig.'}</span></div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
               <button type="button" class="btn-actualizar btn-mini" style="padding:6px 10px;" onclick="window.open('${v.urlPdf}','_blank')">PDF</button>
-              <button type="button" class="btn-generar btn-mini" style="padding:6px 10px;" onclick="abrirModalCorregir('${v.folio}')">Editar</button>
+              <button type="button" class="btn-naranja btn-mini" style="padding:6px 10px;" onclick="abrirModalCorregir('${v.folio}')">⚠ Editar</button>
             </div>
           </div>
         `).join('');
     }
 
+    async function guardarFechaRifaAdmin() {
+      const val = document.getElementById('inputFechaRifaAdmin').value;
+      if (!val) { toast("Selecciona fecha y hora de la rifa", "err"); return; }
+      const d = new Date(val);
+      if (isNaN(d.getTime())) { toast("Fecha inválida", "err"); return; }
+      try {
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "adminFijarFechaRifa", matricula: vendedorActivo.matricula, pin: pinActivo, fechaRifaIso: d.toISOString() }) });
+        const data = await res.json();
+        if (data.ok) { aplicarDatosServidor(data); toast("Fecha oficial de la rifa actualizada", "ok"); }
+      } catch (e) { toast("Error al guardar la fecha", "err"); }
+    }
+
+    async function toggleCierreOrdAdmin(matObj, validado) {
+      if (!confirm(`¿${validado ? 'Validar Cierre Ordinario y liberar extras' : 'Revocar validación de Cierre Ordinario'} para ${matObj}?`)) return;
+      try {
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "adminToggleCierreOrd", matricula: vendedorActivo.matricula, pin: pinActivo, matriculaObjetivo: matObj, validado }) });
+        const data = await res.json();
+        if (data.ok) { aplicarDatosServidor(data); toast(validado ? `Cierre validado para ${matObj}` : `Cierre revocado para ${matObj}`, "ok"); }
+      } catch (e) { toast("Error al actualizar cierre", "err"); }
+    }
+
+    function generarPinAleatorio() { document.getElementById('nuevoVendPin').value = String(Math.floor(1000 + Math.random() * 9000)); }
+
+    async function agregarVendedorAdmin() {
+      const nuevaSerie = document.getElementById('nuevoVendSerie').value.trim().toUpperCase();
+      const nuevoId = document.getElementById('nuevoVendId').value.trim().toUpperCase();
+      const nuevoNombre = document.getElementById('nuevoVendNombre').value.trim().toUpperCase();
+      const nuevoTel = limpiarTelefono10(document.getElementById('nuevoVendTel').value);
+      const nuevosOblig = Number(document.getElementById('nuevoVendOblig').value);
+      const nuevoPin = document.getElementById('nuevoVendPin').value.trim();
+
+      if (!nuevaSerie || !nuevoId || !nuevoNombre || nuevoPin.length < 4) { toast("Completa Serie, ID, Nombre y PIN", "err"); return; }
+      const btn = document.getElementById('btnGuardarNuevoVend');
+      btn.disabled = true; btn.textContent = "Guardando...";
+      try {
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "adminAgregarVendedor", matricula: vendedorActivo.matricula, pin: pinActivo, nuevaSerie, nuevoId, nuevoNombre, nuevoTel, nuevosOblig, nuevoPin }) });
+        const data = await res.json();
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
+        ['nuevoVendSerie', 'nuevoVendId', 'nuevoVendNombre', 'nuevoVendTel', 'nuevoVendPin'].forEach(id => document.getElementById(id).value = "");
+        aplicarDatosServidor(data);
+        toast(`¡${nuevoNombre} (Serie ${nuevaSerie}) agregado!`, "ok");
+      } catch (e) { toast("Error al agregar vendedor", "err"); }
+      finally { btn.disabled = false; btn.textContent = "Agregar vendedor"; }
+    }
+
     function copiarPendientesWhatsApp() {
       if (!adminData) return;
-      const pendientes = (adminData.vendedores || []).filter(v => v.vendidos < v.obligatorios);
-      if (!pendientes.length) {
-        toast("Todos los vendedores ya completaron su cuota", "ok");
-        return;
-      }
-      const texto = `*CORTE SORTEK — JUÁREZ A LAS ALTURAS (Meta ${totalVendidosGlobal}/${metaGlobal})*\n\nIntegrantes con boletos obligatorios pendientes:\n` +
-        pendientes.map(v => `- Serie ${v.serie} · ${v.nombre}: ${v.vendidos}/${v.obligatorios} (faltan ${v.obligatorios - v.vendidos})`).join('\n');
-      copiarTexto(texto);
+      const pend = (adminData.vendedores || []).filter(v => !v.esCuentaClub && v.vendidos < v.obligatorios);
+      if (!pend.length) { toast("Todos ya completaron su cuota", "ok"); return; }
+      const txt = `*CORTE SORTEK — JUÁREZ A LAS ALTURAS*\nMeta Global: ${totalVendidosGlobal}/${metaGlobal} | Ayer: ${vendidosAyer} | Hoy: ${vendidosHoy}\n\nPendientes de completar obligatorios:\n` + pend.map(v => `- Serie ${v.serie} · ${v.nombre}: ${v.vendidos}/${v.obligatorios} (faltan ${v.obligatorios - v.vendidos})`).join('\n');
+      copiarTexto(txt);
     }
 
     function abrirModalCorregir(folio) {
-      if (!adminData) return;
-      const reg = (adminData.todasLasVentas || []).find(v => v.folio === folio);
+      const reg = (adminData?.todasLasVentas || []).find(v => v.folio === folio);
       if (!reg) return;
       boletoEditandoAdmin = reg;
-      document.getElementById('modalCorregirTitulo').textContent = `Corregir Folio ${reg.folio}`;
+      document.getElementById('modalCorregirTitulo').textContent = `⚠ Corregir Folio ${reg.folio}`;
       document.getElementById('modalCorregirMeta').textContent = `Vendedor: ${reg.vendedorNombre} (${reg.matricula})`;
       document.getElementById('editNombre').value = reg.nombre;
       document.getElementById('editTelefono').value = limpiarTelefono10(reg.telefono) || reg.telefono;
       document.getElementById('modalCorregir').classList.remove('oculto');
+      setTimeout(() => document.getElementById('editNombre').focus(), 60);
     }
-
-    function cerrarModalCorregir() {
-      boletoEditandoAdmin = null;
-      document.getElementById('modalCorregir').classList.add('oculto');
-    }
+    function cerrarModalCorregir() { boletoEditandoAdmin = null; document.getElementById('modalCorregir').classList.add('oculto'); }
 
     async function guardarCorreccionAdmin() {
       if (!boletoEditandoAdmin) return;
       const nuevoNombre = document.getElementById('editNombre').value.trim().toUpperCase();
-      const telLimpio = limpiarTelefono10(document.getElementById('editTelefono').value);
+      const telL = limpiarTelefono10(document.getElementById('editTelefono').value);
+      if (!nuevoNombre || telL.length !== 10) { toast("Ingresa nombre válido y teléfono de 10 dígitos", "err"); return; }
 
-      if (!nuevoNombre || telLimpio.length !== 10) {
-        toast("Ingresa nombre válido y teléfono de 10 dígitos", "err");
-        return;
-      }
-
-      const telFormateado = formatearTelefono(telLimpio);
-      const folio = boletoEditandoAdmin.folio;
-      const vendNombre = boletoEditandoAdmin.vendedorNombre;
+      const telF = formatearTelefono(telL), folio = boletoEditandoAdmin.folio, vendNom = boletoEditandoAdmin.vendedorNombre;
       cerrarModalCorregir();
-
       const overlay = document.getElementById('overlayMaquinando');
       document.getElementById('textoEstadoOro').textContent = `REGENERANDO ${folio}`;
-      document.getElementById('subtextoEstadoOro').textContent = "Reemplazando PDF oficial en Drive y Sheets...";
+      document.getElementById('subtextoEstadoOro').textContent = "Reemplazando PDF en Drive y Sheets...";
       overlay.classList.remove('oculto');
 
       try {
-        const pdfBase64 = await dibujarBoletoYGenerarBase64(folio, nuevoNombre, telFormateado, vendNombre);
-        const res = await fetch(URL_SCRIPT, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: "regenerar",
-            matricula: vendedorActivo.matricula,
-            pin: pinActivo,
-            folio: folio,
-            nombreCorregido: nuevoNombre,
-            telefonoCorregido: telFormateado,
-            pdfBase64: pdfBase64
-          })
-        });
+        const pdfBase64 = await dibujarBoletoYGenerarBase64(folio, nuevoNombre, telF, vendNom);
+        const res = await fetch(URL_SCRIPT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "regenerar", matricula: vendedorActivo.matricula, pin: pinActivo, folio, nombreCorregido: nuevoNombre, telefonoCorregido: telF, pdfBase64 }) });
         const data = await res.json();
-        if (!data.ok) {
-          toast(data.mensaje, "err");
-          return;
-        }
+        if (!data.ok) { toast(data.mensaje, "err"); return; }
         aplicarDatosServidor(data);
-        toast(`¡Folio ${folio} corregido y PDF actualizado!`, "ok");
-      } catch (e) {
-        toast("Error al regenerar el boleto", "err");
-      } finally {
-        overlay.classList.add('oculto');
-      }
+        toast(`¡Folio ${folio} corregido!`, "ok");
+      } catch (e) { toast("Error al regenerar el boleto", "err"); }
+      finally { overlay.classList.add('oculto'); }
     }
 
-    // Rebote slime global (excepto ojito del PIN)
+    // Cerrar modales con Escape
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      cerrarModalPinEmision();
+      cerrarModalAvalCEGB();
+      cerrarModalCorregir();
+      document.getElementById('modalCegbListo').classList.add('oculto');
+    });
+
+    // Efecto rebote slime
     document.addEventListener('pointerup', e => {
       const btn = e.target.closest('button');
       if (!btn || btn.disabled || btn.classList.contains('btn-ojo')) return;
-      btn.classList.remove('slime-bounce');
-      void btn.offsetWidth;
-      btn.classList.add('slime-bounce');
+      btn.classList.remove('slime-bounce'); void btn.offsetWidth; btn.classList.add('slime-bounce');
     });
 
     cargarMetaInicial();
