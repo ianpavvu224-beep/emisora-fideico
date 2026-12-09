@@ -35,23 +35,53 @@
     @media (max-width: 600px) {
       body {
         background-size: cover;
-        padding: 28px 16px 32px 16px;
+        padding: 24px 14px 32px 14px;
       }
     }
 
-    /* ENCABEZADO CON LOGO SORTEK */
-    .encabezado-logos {
+    .oculto { display: none !important; }
+    .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 800; }
+
+    /* TOASTS ESTILO SISEI */
+    #toastContainer {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 380px);
+      pointer-events: none;
+    }
+    .toast {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      text-align: center;
+      animation: toastIn 0.28s ease-out;
+    }
+    .toast.ok { background: rgba(21, 128, 61, 0.94); }
+    .toast.err { background: rgba(220, 38, 38, 0.94); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* TARJETAS LIQUID GLASS */
+    .encabezado-logos, .panel, .marco-boleto-glass, .pie-institucional {
       width: 100%;
       max-width: 440px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 18px 24px;
-      border-radius: 28px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
       backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
       -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
       border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 28px;
       box-shadow:
         0 20px 40px rgba(0, 0, 0, 0.08),
         inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
@@ -59,16 +89,35 @@
         inset 0 0 24px rgba(255, 255, 255, 0.25);
     }
 
+    .encabezado-logos {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 24px;
+    }
     .logo-sortek {
       display: block;
       width: auto;
       height: auto;
       max-width: 240px;
-      max-height: 90px;
+      max-height: 86px;
       object-fit: contain;
     }
+    .badge-rifa {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0500ff;
+      background: rgba(5, 0, 255, 0.1);
+      border: 1px solid rgba(5, 0, 255, 0.22);
+    }
 
-    /* CONTENEDOR CENTRAL */
     .contenido-central {
       width: 100%;
       display: flex;
@@ -77,26 +126,103 @@
       gap: 20px;
     }
 
-    /* PANEL PRINCIPAL LIQUID GLASS */
     .panel {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
-      backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      padding: 26px;
-      border-radius: 28px;
-      width: 100%;
-      max-width: 440px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 15px;
-      box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.08),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
-        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45),
-        inset 0 0 24px rgba(255, 255, 255, 0.25);
     }
 
+    /* KPIS ESTILO SISEI (META 300 BOLETOS) */
+    @keyframes brilloNumeros { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes popNumero { 0% { transform: scale(0.88); opacity: 0.6; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+    .bloque-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .meta-titulo {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #334155;
+      text-align: center;
+    }
+    .resumen-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .dato-kpi {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 16px;
+      padding: 12px 6px 10px 6px;
+      text-align: center;
+      box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
+    }
+    .dato-kpi strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dato-kpi strong.azul {
+      background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloNumeros 4s ease infinite;
+    }
+    .dato-kpi strong.ok {
+      background: linear-gradient(135deg, #16a34a, #059669, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloNumeros 4s ease infinite;
+    }
+    .dato-kpi strong.pend {
+      background: linear-gradient(135deg, #dc2626, #ef4444, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dato-kpi strong.pop-num { animation: popNumero 0.35s ease-out; }
+    .dato-kpi span {
+      display: block;
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #333333;
+      text-transform: uppercase;
+    }
+
+    .barra-meta-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(5, 0, 255, 0.12);
+      overflow: hidden;
+    }
+    .barra-meta-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0500ff, #00c6ff, #16a34a);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* BARRA DE SESIÓN Y TABS */
     .barra-sesion {
       display: flex;
       justify-content: space-between;
@@ -111,20 +237,46 @@
       flex-shrink: 0;
     }
     .info-vendedor strong {
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       display: block;
       color: #000000;
       text-transform: uppercase;
+      line-height: 1.2;
     }
     .info-vendedor span {
       font-size: 11.5px;
       color: #333333;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* RESUMEN RÁPIDO DEL VENDEDOR */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .tab-btn {
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #222222;
+      box-shadow: none;
+    }
+    .tab-btn.activo {
+      background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25);
+    }
+
+    /* RESUMEN PERSONAL DEL VENDEDOR */
     .resumen-vendedor {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -138,33 +290,14 @@
       text-align: center;
       box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85);
     }
-    .dato-resumen strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: #000000;
-    }
-    .dato-resumen span {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #444444;
-      text-transform: uppercase;
-    }
+    .dato-resumen strong { display: block; font-size: 15px; font-weight: 800; color: #000000; }
+    .dato-resumen span { font-size: 10px; font-weight: 700; color: #444444; text-transform: uppercase; }
 
-    /* CHIPS DE BOLETOS PÍLDORA */
-    .estado-boletos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .ayuda-chips {
-      margin: -6px 0 0 0;
-      font-size: 11px;
-      color: #333333;
-      font-weight: 500;
-    }
+    /* CHIPS DE BOLETOS */
+    .estado-boletos { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ayuda-chips { margin: -6px 0 0 0; font-size: 11px; color: #333333; font-weight: 500; }
     .chip {
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -173,17 +306,16 @@
       background: rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.05),
-        inset 1px 1px 1.5px rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), inset 1px 1px 1.5px rgba(255, 255, 255, 0.9);
       transition: transform 0.15s ease;
     }
-    .chip.vendido, .chip.revision {
-      cursor: pointer;
+    .chip.extra-disp {
+      background: rgba(5, 0, 255, 0.12);
+      border-color: rgba(5, 0, 255, 0.35);
+      color: #0500ff;
     }
-    .chip.vendido:hover, .chip.revision:hover {
-      transform: scale(1.06);
-    }
+    .chip.vendido, .chip.revision { cursor: pointer; }
+    .chip.vendido:hover, .chip.revision:hover { transform: scale(1.06); }
     .chip.revision {
       position: relative;
       overflow: hidden;
@@ -192,14 +324,12 @@
       animation: flujoLiquido 5s ease infinite;
       border: 1px solid rgba(254, 243, 199, 0.85);
       color: #451a03;
-      box-shadow:
-        0 6px 14px rgba(245, 158, 11, 0.32),
-        inset 1px 1px 2px rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.32), inset 1px 1px 2px rgba(255, 255, 255, 0.7);
     }
 
-    /* PANEL DE CONSULTA / REENVÍO DE BOLETO YA EMITIDO */
+    /* PANEL CONSULTA / REENVÍO */
     .panel-reenvio {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.74);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid rgba(5, 0, 255, 0.25);
@@ -210,33 +340,15 @@
       gap: 10px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
     }
-    .reenvio-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .reenvio-header strong {
-      font-size: 14px;
-      color: #0500ff;
-    }
-    .reenvio-datos {
-      font-size: 12.5px;
-      color: #222222;
-      line-height: 1.45;
-    }
-    .reenvio-botones {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .reenvio-botones button {
-      padding: 10px 14px;
-      font-size: 13px;
-    }
+    .reenvio-header { display: flex; justify-content: space-between; align-items: center; }
+    .reenvio-header strong { font-size: 14px; color: #0500ff; }
+    .reenvio-datos { font-size: 12.5px; color: #222222; line-height: 1.45; }
+    .reenvio-botones { display: flex; flex-direction: column; gap: 7px; }
+    .reenvio-botones button { padding: 10px 14px; font-size: 13px; }
 
-    /* AVISO DE CORTE COMPLETO CRISTAL VERDE */
+    /* PANEL CORTE COMPLETO + BOLETOS EXTRAORDINARIOS */
     .panel-completado {
-      background: rgba(240, 253, 244, 0.65);
+      background: rgba(240, 253, 244, 0.70);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid rgba(22, 163, 74, 0.6);
@@ -246,95 +358,67 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
     }
-    .panel-completado p {
-      margin: 0;
-      font-size: 14px;
-      color: #166534;
-      font-weight: 700;
-    }
+    .panel-completado p { margin: 0; font-size: 13.5px; color: #166534; font-weight: 800; line-height: 1.35; }
+    .panel-completado small { font-size: 11.5px; color: #15803d; font-weight: 600; }
 
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #111111;
-    }
-
-    /* INPUTS Y SELECTS ESMERILADOS */
+    /* INPUTS Y PIN CON OJITO */
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
     input[type="text"], input[type="tel"], input[type="password"], select {
       width: 100%;
       padding: 12px 16px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.56);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #000000;
       font-family: 'Inter', sans-serif;
       font-size: 15px;
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.04),
-        inset 1px 1px 2px rgba(255, 255, 255, 0.9),
-        inset -1px -1px 2px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
       transition: all 0.2s ease;
     }
     input:focus, select:focus {
       outline: none;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       border-color: rgba(5, 0, 255, 0.55);
-      box-shadow:
-        0 0 0 4px rgba(5, 0, 255, 0.12),
-        inset 1px 1px 2px rgba(255, 255, 255, 1);
+      box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12);
+    }
+    .pin-wrapper { position: relative; display: flex; align-items: center; }
+    .pin-wrapper input { padding-right: 46px; }
+    .btn-ojo {
+      position: absolute;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #333333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      backdrop-filter: none;
     }
 
-    /* CAJA DE TÉRMINOS Y CONDICIONES */
     .caja-tyc {
       border: 1px solid rgba(0, 0, 0, 0.12);
       border-radius: 14px;
       padding: 10px 14px;
       background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       font-size: 12px;
     }
-    .caja-tyc summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: #000000;
-      user-select: none;
-    }
-    .texto-tyc {
-      margin-top: 8px;
-      color: #222222;
-      line-height: 1.5;
-    }
-    .check-tyc {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      cursor: pointer;
-      font-weight: 600;
-    }
+    .caja-tyc summary { cursor: pointer; font-weight: 700; color: #000000; user-select: none; }
+    .texto-tyc { margin-top: 8px; color: #222222; line-height: 1.5; }
+    .check-tyc { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; font-weight: 600; }
     .check-tyc input { width: 16px; height: 16px; accent-color: #0500ff; }
 
-    /* =========================================================
-       BOTONES LIQUID GLASS + EFECTO PUSH SQUISH HACIA ADENTRO
-       ========================================================= */
-    @keyframes flujoLiquido {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes destelloCristal {
-      0% { left: -120%; }
-      35%, 100% { left: 140%; }
-    }
-
+    /* BOTONES LIQUID GLASS + PUSH SQUISH */
+    @keyframes flujoLiquido { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes destelloCristal { 0% { left: -120%; } 35%, 100% { left: 140%; } }
     @keyframes reboteSlime {
       0%   { transform: scale(0.85, 0.82) translateY(3px); }
       35%  { transform: scale(1.06, 1.05) translateY(-1px); }
@@ -346,10 +430,10 @@
     button {
       position: relative;
       overflow: hidden;
-      padding: 14px 20px;
+      padding: 13px 18px;
       border-radius: 999px;
       font-family: 'Inter', sans-serif;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(16px) saturate(160%);
@@ -357,53 +441,21 @@
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
       user-select: none;
-      transition:
-        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 0.2s ease,
-        filter 0.2s ease;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
     }
+    button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.04); }
+    button.slime-bounce { animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
+    button:active { animation: none; transform: scale(0.85, 0.82) translateY(3px); transition: transform 0.08s ease-out; filter: brightness(0.94); }
+    button:disabled, button:disabled::after { opacity: 0.45; cursor: not-allowed; transform: none; animation: none; }
 
-    button::before { content: none; }
-
-    button:hover {
-      transform: scale(1.02) translateY(-1px);
-      filter: brightness(1.04);
-    }
-
-    button.slime-bounce {
-      animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    button:active {
-      animation: none;
-      transform: scale(0.85, 0.82) translateY(3px);
-      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
-      filter: brightness(0.94);
-      box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.14),
-        inset 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    button:disabled,
-    button:disabled::after {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-      animation: none;
-    }
-
-    .btn-generar, .btn-whatsapp {
+    .btn-generar, .btn-whatsapp, .btn-extra {
       background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88));
       background-size: 250% 250%;
       animation: flujoLiquido 6s ease infinite;
       border: 1px solid rgba(255, 255, 255, 0.48);
       color: #ffffff;
-      box-shadow:
-        0 10px 24px rgba(5, 0, 255, 0.28),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55),
-        inset -1px -1px 2px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55);
     }
-
     .btn-completado, .chip.vendido {
       position: relative;
       overflow: hidden;
@@ -412,46 +464,29 @@
       animation: flujoLiquido 6s ease infinite;
       border: 1px solid rgba(255, 255, 255, 0.55);
       color: #ffffff;
-      box-shadow:
-        0 8px 18px rgba(22, 163, 74, 0.28),
-        inset 1px 1px 2px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55);
     }
-
+    .btn-critico {
+      background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125);
+      background-size: 250% 250%;
+      animation: flujoLiquido 6s ease infinite;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(231, 33, 37, 0.28);
+    }
     .btn-descargar {
       background: linear-gradient(135deg, rgba(20, 20, 20, 0.84), rgba(0, 0, 0, 0.72));
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: #ffffff;
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.18),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.35);
     }
-    .btn-salir, .btn-actualizar {
-      padding: 8px 13px;
-      font-size: 12px;
-      border-radius: 999px;
-    }
-    .btn-salir {
-      background: rgba(0, 0, 0, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    }
-    .btn-actualizar {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(0, 0, 0, 0.14);
-      color: #000000;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-    }
-
-    .btn-otro {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.38));
+    .btn-mini { padding: 8px 13px; font-size: 12px; }
+    .btn-actualizar, .btn-otro {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
       border: 1px solid rgba(255, 255, 255, 0.85);
       color: #000000;
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.06),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95);
     }
-
     .btn-ayuda {
       background: rgba(255, 255, 255, 0.45);
       border: 1px solid rgba(0, 0, 0, 0.14);
@@ -459,14 +494,9 @@
       font-size: 13px;
       font-weight: 600;
       padding: 11px 18px;
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.04),
-        inset 1px 1px 2px rgba(255, 255, 255, 0.85);
     }
 
-    .btn-generar::after,
-    .btn-whatsapp::after,
-    .btn-completado::after {
+    .btn-generar::after, .btn-whatsapp::after, .btn-completado::after, .btn-extra::after {
       content: "";
       position: absolute;
       top: 0;
@@ -479,36 +509,94 @@
       pointer-events: none;
     }
 
-    .oculto { display: none !important; }
-
-    .acciones {
-      display: none;
+    /* BLOQUES ADMIN ESTILO SISEI */
+    .bloque-info {
+      background: rgba(255, 255, 255, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
       flex-direction: column;
       gap: 10px;
-      width: 100%;
-      max-width: 440px;
     }
-
-    /* MARCO LIQUID GLASS TRANSPARENTE PARA EL BOLETO */
-    .marco-boleto-glass {
-      width: 100%;
-      max-width: 440px;
-      padding: 18px;
-      border-radius: 28px;
+    .bloque-info h4 {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0500ff;
+      text-transform: uppercase;
+    }
+    .lista-scroll {
+      max-height: 260px;
+      overflow-y: auto;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
-      backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.08),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
-        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45),
-        inset 0 0 24px rgba(255, 255, 255, 0.25);
+      flex-direction: column;
+      gap: 7px;
     }
+    .fila-admin {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      gap: 8px;
+    }
+    .badge-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .badge-pill.ok { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .badge-pill.pend { background: rgba(0, 0, 0, 0.08); color: #444444; }
+    .badge-pill.rev { background: rgba(245, 158, 11, 0.24); color: #92400e; }
+    .badge-pill.ext { background: rgba(5, 0, 255, 0.12); color: #0500ff; }
+    .filtro-pill {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid rgba(5, 0, 255, 0.2);
+      background: rgba(255, 255, 255, 0.65);
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .filtro-pill.activo { background: #0500ff; color: #ffffff; border-color: #0500ff; }
 
+    /* MODAL ADMIN CORRECCIÓN */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 14, 28, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      padding: 24px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(242, 246, 255, 0.90));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-card h3 { margin: 0; font-size: 17px; font-weight: 900; color: #0500ff; }
+
+    /* BOLETO Y ACCIONES */
+    .acciones { display: none; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; }
+    .marco-boleto-glass { padding: 18px; display: flex; justify-content: center; align-items: center; }
     canvas {
       max-width: 100%;
       width: 360px;
@@ -520,52 +608,17 @@
     }
 
     /* PIE INSTITUCIONAL */
-    .pie-institucional {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 20px 24px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
-      backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.08),
-        inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95),
-        inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45),
-        inset 0 0 24px rgba(255, 255, 255, 0.25);
-      text-align: center;
-    }
+    .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 24px; text-align: center; }
     .logo-fideico { width: 165px; max-width: 100%; height: auto; object-fit: contain; }
     .logo-cefix { width: 180px; max-width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
     .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
     .leyenda-cargo strong { font-style: normal; font-weight: 700; color: #000000; }
 
-    /* =========================================================
-       ANIMACIÓN DORADA DE MAQUINADO Y SUBIDA A LA NUBE
-       ========================================================= */
-    @keyframes brilloDorado {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes escanerLaser {
-      0%   { top: 6%; opacity: 0.4; }
-      50%  { top: 88%; opacity: 1; }
-      100% { top: 6%; opacity: 0.4; }
-    }
-    @keyframes pulsoOro {
-      0%, 100% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.25), inset 0 0 18px rgba(255, 215, 0, 0.15); }
-      50%      { box-shadow: 0 0 42px rgba(255, 215, 0, 0.55), inset 0 0 28px rgba(255, 235, 150, 0.3); }
-    }
-    @keyframes barraCargaOro {
-      0%   { transform: translateX(-100%); }
-      100% { transform: translateX(250%); }
-    }
+    /* ANIMACIÓN DORADA DE MAQUINADO */
+    @keyframes brilloDorado { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes escanerLaser { 0% { top: 6%; opacity: 0.4; } 50% { top: 88%; opacity: 1; } 100% { top: 6%; opacity: 0.4; } }
+    @keyframes pulsoOro { 0%, 100% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.25), inset 0 0 18px rgba(255, 215, 0, 0.15); } 50% { box-shadow: 0 0 42px rgba(255, 215, 0, 0.55), inset 0 0 28px rgba(255, 235, 150, 0.3); } }
+    @keyframes barraCargaOro { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 
     .overlay-maquinando {
       position: fixed;
@@ -642,110 +695,210 @@
   </style>
 </head>
 <body>
+  <div id="toastContainer"></div>
+  <span class="precarga-fuente" aria-hidden="true">SORTEK CEFIX</span>
 
   <!-- LOGO SUPERIOR: SORTEK -->
   <header class="encabezado-logos">
     <img src="sortek-logo.png" alt="SORTEK" class="logo-sortek">
+    <span class="badge-rifa">Juárez a las Alturas · AR°8</span>
   </header>
 
   <main class="contenido-central">
-    <!-- 1. PANTALLA DE ACCESO (LOGIN) -->
-    <div class="panel" id="panelLogin">
-      <div>
-        <label for="loginCodigo">Código de Vendedor (Ej. A, B, AA)</label>
-        <input type="text" id="loginCodigo" placeholder="EJ. A" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
+    <!-- 1. PANTALLA DE ACCESO (LOGIN CON ID + META 300) -->
+    <section class="panel" id="panelLogin">
+      <div class="bloque-meta">
+        <div class="meta-titulo">Avance Global · Meta 300 Boletos</div>
+        <div class="resumen-kpis">
+          <div class="dato-kpi"><strong id="loginMetaPct" class="azul">0%</strong><span>Avance</span></div>
+          <div class="dato-kpi"><strong id="loginMetaVendidos">0/300</strong><span>Vendidos</span></div>
+          <div class="dato-kpi"><strong id="loginMetaFaltan" class="pend">300</strong><span>Faltan</span></div>
+        </div>
+        <div class="barra-meta-track"><div id="loginBarraMeta" class="barra-meta-fill"></div></div>
       </div>
-      <div>
-        <label for="loginPin">PIN personal (4 dígitos)</label>
-        <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" maxlength="6">
-      </div>
-      <button class="btn-generar" id="btnLogin" onclick="iniciarSesion()">Ingresar a mis boletos</button>
-    </div>
 
-    <!-- 2. PANEL DEL EMISOR -->
-    <div class="panel oculto" id="panelEmisor">
+      <form id="formLogin" onsubmit="event.preventDefault(); iniciarSesion();" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label for="loginMatricula">ID de Integrante (Ej. CX2 o PAIDI-40)</label>
+          <input
+            type="text"
+            id="loginMatricula"
+            name="username"
+            placeholder="EJ. CX2"
+            autocomplete="username"
+            style="text-transform: uppercase;"
+            oninput="this.value = this.value.toUpperCase()"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('loginPin').focus(); }"
+          >
+        </div>
+        <div>
+          <label for="loginPin">PIN personal (4 dígitos)</label>
+          <div class="pin-wrapper">
+            <input
+              type="password"
+              id="loginPin"
+              name="password"
+              placeholder="••••"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="current-password"
+            >
+            <button type="button" class="btn-ojo" onclick="togglePin()" aria-label="Mostrar u ocultar PIN">
+              <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-generar" id="btnLogin">Ingresar a mis boletos</button>
+      </form>
+    </section>
+
+    <!-- 2. PANEL DEL EMISOR + ADMIN -->
+    <section class="panel oculto" id="panelEmisor">
       <div class="barra-sesion">
         <div class="info-vendedor">
           <strong id="nombreVendedorActivo"></strong>
           <span id="metaVendedorActivo"></span>
         </div>
         <div class="acciones-sesion">
-          <button type="button" class="btn-actualizar" id="btnActualizar" onclick="actualizarEstado()">↻ Actualizar</button>
-          <button type="button" class="btn-salir" onclick="cerrarSesion()">Salir</button>
+          <button type="button" class="btn-actualizar btn-mini" id="btnActualizar" onclick="actualizarEstado()">↻</button>
+          <button type="button" class="btn-critico btn-mini" onclick="cerrarSesion()">Salir</button>
         </div>
       </div>
 
-      <!-- RESUMEN RÁPIDO DEL VENDEDOR -->
-      <div class="resumen-vendedor">
-        <div class="dato-resumen">
-          <strong id="statVendidos">0/0</strong>
-          <span>Vendidos</span>
+      <!-- META GLOBAL 300 ESTILO SISEI -->
+      <div class="bloque-meta">
+        <div class="meta-titulo">Meta Global CEFIX · 300 Boletos</div>
+        <div class="resumen-kpis">
+          <div class="dato-kpi"><strong id="mainMetaPct" class="azul">0%</strong><span>Avance</span></div>
+          <div class="dato-kpi"><strong id="mainMetaVendidos">0/300</strong><span>Vendidos</span></div>
+          <div class="dato-kpi"><strong id="mainMetaFaltan" class="pend">300</strong><span>Faltan</span></div>
         </div>
-        <div class="dato-resumen">
-          <strong id="statRevision">0</strong>
-          <span>Revisión</span>
-        </div>
-        <div class="dato-resumen">
-          <strong id="statDinero">$0</strong>
-          <span>Acumulado</span>
-        </div>
+        <div class="barra-meta-track"><div id="mainBarraMeta" class="barra-meta-fill"></div></div>
       </div>
 
-      <!-- INDICADOR VISUAL DE BOLETOS -->
-      <div id="estadoBoletos" class="estado-boletos"></div>
-      <p class="ayuda-chips">Toca un boleto verde o amarillo para consultar o reenviar su comprobante.</p>
+      <!-- PESTAÑAS (SOLO VISIBLES PARA ADMIN) -->
+      <nav class="nav-tabs oculto" id="navTabsAdmin">
+        <button type="button" class="tab-btn activo" id="tabBoletos" onclick="cambiarVista('boletos')">Mis Boletos</button>
+        <button type="button" class="tab-btn" id="tabAdmin" onclick="cambiarVista('admin')">Admin FiDEICO</button>
+      </nav>
 
-      <!-- TARJETA DE CONSULTA / REENVÍO -->
-      <div id="panelReenvio" class="panel-reenvio oculto">
-        <div class="reenvio-header">
-          <strong id="reenvioFolio">Boleto</strong>
-          <button type="button" class="btn-actualizar" onclick="cerrarPanelReenvio()">✕</button>
+      <!-- VISTA 1: MIS BOLETOS -->
+      <div id="vistaBoletos" style="display:flex; flex-direction:column; gap:15px;">
+        <!-- RESUMEN PERSONAL -->
+        <div class="resumen-vendedor">
+          <div class="dato-resumen">
+            <strong id="statVendidos">0/0</strong>
+            <span>Obligatorios</span>
+          </div>
+          <div class="dato-resumen">
+            <strong id="statExtras">0</strong>
+            <span>Extras</span>
+          </div>
+          <div class="dato-resumen">
+            <strong id="statDinero">$0</strong>
+            <span>Acumulado</span>
+          </div>
         </div>
-        <div class="reenvio-datos" id="reenvioDatos"></div>
-        <div class="reenvio-botones">
-          <button type="button" class="btn-whatsapp" onclick="reenviarWhatsApp()">Reenviar por WhatsApp</button>
-          <button type="button" class="btn-otro" id="btnCopiarReenvio" onclick="copiarMensajeReenvio()">Copiar mensaje</button>
-          <button type="button" class="btn-descargar" onclick="abrirPdfReenvio()">Abrir PDF en Drive</button>
+
+        <!-- CHIPS DE BOLETOS -->
+        <div id="estadoBoletos" class="estado-boletos"></div>
+        <p class="ayuda-chips">Toca un boleto verde o amarillo para consultar o reenviar su comprobante.</p>
+
+        <!-- TARJETA CONSULTA / REENVÍO -->
+        <div id="panelReenvio" class="panel-reenvio oculto">
+          <div class="reenvio-header">
+            <strong id="reenvioFolio">Boleto</strong>
+            <button type="button" class="btn-actualizar btn-mini" onclick="cerrarPanelReenvio()">✕</button>
+          </div>
+          <div class="reenvio-datos" id="reenvioDatos"></div>
+          <div class="reenvio-botones">
+            <button type="button" class="btn-whatsapp" onclick="reenviarWhatsApp()">Reenviar por WhatsApp</button>
+            <button type="button" class="btn-otro" id="btnCopiarReenvio" onclick="copiarMensajeReenvio()">Copiar mensaje</button>
+            <button type="button" class="btn-descargar" onclick="abrirPdfReenvio()">Abrir PDF en Drive</button>
+          </div>
+        </div>
+
+        <!-- AVISO DE META PERSONAL COMPLETA + BOLETOS EXTRAORDINARIOS -->
+        <div id="panelCompletado" class="panel-completado oculto">
+          <p id="textoCompletado">¡Completaste el 100% de tus boletos obligatorios!</p>
+          <small id="subtextoCompletado">Ya puedes habilitar boletos extraordinarios uno por uno o enviar tu corte a FiDEICO.</small>
+          <button type="button" class="btn-extra" id="btnAgregarExtra" onclick="agregarBoletoExtra()">+ Agregar boleto extraordinario</button>
+          <button type="button" class="btn-completado" onclick="notificarCorteCompleto()">Enviar resumen y notificar a FiDEICO</button>
+        </div>
+
+        <div>
+          <label for="numero">Selecciona tu Boleto #</label>
+          <select id="numero"></select>
+        </div>
+
+        <div>
+          <label for="nombre">Titular del Boleto (Comprador)</label>
+          <input type="text" id="nombre" placeholder="EJ. IAN PABLO REYES RAMÍREZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('telefono').focus(); }">
+        </div>
+
+        <div>
+          <label for="telefono">Teléfono (10 dígitos)</label>
+          <input type="tel" id="telefono" placeholder="Ej. 6562784337" maxlength="16" onblur="limpiarCampoTelefono()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); generarBoleto(); }">
+        </div>
+
+        <details class="caja-tyc">
+          <summary>Ver Términos y Condiciones (AR°8)</summary>
+          <div class="texto-tyc">
+            <p>Consulta el documento oficial de Términos y Condiciones aquí:</p>
+            <p><a href="https://drive.google.com/file/d/1I38z-LxOnhz3AKTxoKuvpfa_a-Qpqv5u/view?usp=drive_link" target="_blank" style="color:#0500ff; font-weight:700;">Abrir Términos y Condiciones (Drive)</a></p>
+          </div>
+        </details>
+
+        <label class="check-tyc">
+          <input type="checkbox" id="aceptoTyc" checked>
+          <span>El titular acepta los Términos y Condiciones.</span>
+        </label>
+
+        <button type="button" class="btn-generar" id="btnGenerar" onclick="generarBoleto()">Generar Boleto ($100.00 MXN)</button>
+        <button type="button" class="btn-ayuda" onclick="solicitarAyuda()">¿Error al llenar un boleto? Solicitar ayuda</button>
+      </div>
+
+      <!-- VISTA 2: PANEL ADMINISTRADOR FiDEICO -->
+      <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="resumen-vendedor">
+          <div class="dato-resumen">
+            <strong id="adminTotalDinero">$0</strong>
+            <span>Recaudado</span>
+          </div>
+          <div class="dato-resumen">
+            <strong id="adminTotalExtras">0</strong>
+            <span>Extras vend.</span>
+          </div>
+          <div class="dato-resumen">
+            <strong id="adminTotalRev">0</strong>
+            <span>En revisión</span>
+          </div>
+        </div>
+
+        <!-- BANDEJA DE REVISIÓN Y CORRECCIÓN DIRECTA -->
+        <div class="bloque-info">
+          <h4>Boletos en Revisión / Corrección</h4>
+          <div id="adminListaRevision" class="lista-scroll"></div>
+        </div>
+
+        <!-- CONTROL DE VENDEDORES -->
+        <div class="bloque-info">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h4>Avance por Vendedor (Series)</h4>
+            <button type="button" class="filtro-pill" id="btnFiltroIncompletos" onclick="toggleSoloIncompletos()">Solo pendientes</button>
+          </div>
+          <div id="adminListaVendedores" class="lista-scroll"></div>
+          <button type="button" class="btn-actualizar btn-mini" onclick="copiarPendientesWhatsApp()">Copiar lista de pendientes (WhatsApp)</button>
+        </div>
+
+        <!-- BUSCADOR GLOBAL DE BOLETOS -->
+        <div class="bloque-info">
+          <h4>Buscar cualquier boleto vendido</h4>
+          <input type="text" id="adminBuscadorBoleto" placeholder="Buscar por folio (A1), comprador o vendedor..." oninput="renderAdminBuscador()">
+          <div id="adminListaBuscador" class="lista-scroll"></div>
         </div>
       </div>
-
-      <!-- AVISO DE CORTE COMPLETO -->
-      <div id="panelCompletado" class="panel-completado oculto">
-        <p>¡Completaste el 100% de tus boletos asignados!</p>
-        <button class="btn-completado" onclick="notificarCorteCompleto()">Enviar resumen y notificar a FiDEICO</button>
-      </div>
-
-      <div>
-        <label for="numero">Selecciona tu Boleto #</label>
-        <select id="numero"></select>
-      </div>
-
-      <div>
-        <label for="nombre">Titular del Boleto (Comprador)</label>
-        <input type="text" id="nombre" placeholder="EJ. IAN PABLO REYES RAMÍREZ" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
-      </div>
-
-      <div>
-        <label for="telefono">Teléfono (10 dígitos)</label>
-        <input type="tel" id="telefono" placeholder="Ej. 6562784337" maxlength="16" onblur="limpiarCampoTelefono()">
-      </div>
-
-      <details class="caja-tyc">
-        <summary>Ver Términos y Condiciones (AR°8)</summary>
-        <div class="texto-tyc">
-          <p>Puedes consultar el documento oficial completo de Términos y Condiciones aquí:</p>
-          <p><a href="https://drive.google.com/file/d/1I38z-LxOnhz3AKTxoKuvpfa_a-Qpqv5u/view?usp=drive_link" target="_blank" style="color:#0500ff; font-weight:700;">Abrir Términos y Condiciones (Drive)</a></p>
-        </div>
-      </details>
-
-      <label class="check-tyc">
-        <input type="checkbox" id="aceptoTyc" checked>
-        <span>El titular acepta los Términos y Condiciones.</span>
-      </label>
-
-      <button class="btn-generar" id="btnGenerar" onclick="generarBoleto()">Generar Boleto ($100.00 MXN)</button>
-      <button type="button" class="btn-ayuda" onclick="solicitarAyuda()">¿Error al llenar un boleto? Solicitar ayuda</button>
-    </div>
+    </section>
 
     <!-- MARCO TRANSPARENTE PARA EL BOLETO -->
     <div id="marcoBoleto" class="marco-boleto-glass oculto">
@@ -754,9 +907,9 @@
 
     <!-- BOTONES DE ENTREGA -->
     <div class="acciones" id="panelAcciones">
-      <button class="btn-whatsapp" onclick="abrirWhatsApp()">1. Enviar por WhatsApp</button>
-      <button class="btn-otro" id="btnCopiarMensaje" onclick="copiarMensajeActual()">2. Copiar mensaje de WhatsApp</button>
-      <button class="btn-descargar" onclick="descargarPDF()">3. Descargar copia en PDF</button>
+      <button type="button" class="btn-whatsapp" onclick="abrirWhatsApp()">1. Enviar por WhatsApp</button>
+      <button type="button" class="btn-otro" id="btnCopiarMensaje" onclick="copiarMensajeActual()">2. Copiar mensaje de WhatsApp</button>
+      <button type="button" class="btn-descargar" onclick="descargarPDF()">3. Descargar copia en PDF</button>
     </div>
   </main>
 
@@ -766,6 +919,24 @@
     <img src="cefix-logo.png" alt="CEFIX" class="logo-cefix">
     <p class="leyenda-cargo">Sistema administrado y operado a cargo de <strong>FiDEICO</strong>.</p>
   </footer>
+
+  <!-- MODAL ADMIN: CORREGIR Y REGENERAR BOLETO -->
+  <div id="modalCorregir" class="modal-overlay oculto">
+    <div class="modal-card">
+      <h3 id="modalCorregirTitulo">Corregir Folio</h3>
+      <p id="modalCorregirMeta" style="margin:0; font-size:12px; color:#475569; font-weight:600;"></p>
+      <div>
+        <label for="editNombre">Nombre del Titular</label>
+        <input type="text" id="editNombre" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()">
+      </div>
+      <div>
+        <label for="editTelefono">Teléfono (10 dígitos)</label>
+        <input type="tel" id="editTelefono" maxlength="16">
+      </div>
+      <button type="button" class="btn-generar" onclick="guardarCorreccionAdmin()">Guardar y regenerar PDF</button>
+      <button type="button" class="btn-actualizar" onclick="cerrarModalCorregir()">Cancelar</button>
+    </div>
+  </div>
 
   <!-- PANTALLA DORADA DE MAQUINADO -->
   <div id="overlayMaquinando" class="overlay-maquinando oculto">
@@ -796,10 +967,15 @@
 
     let vendedorActivo = null;
     let pinActivo = "";
+    let metaGlobal = 300;
+    let totalVendidosGlobal = 0;
     let foliosVendidos = [];
     let foliosEnRevision = [];
     let detallesVentas = {};
+    let adminData = null;
     let boletoConsultaActual = null;
+    let boletoEditandoAdmin = null;
+    let soloIncompletos = false;
 
     let plantillaCargada = false;
     const imagenFondo = new Image();
@@ -813,7 +989,87 @@
     let ultimoUrlPdf = "";
     let boletoListoParaOtro = false;
 
-    // Limpia lada +52 / 521 y caracteres no numéricos para obtener 10 dígitos exactos
+    function toast(mensaje, tipo = "") {
+      const cont = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `toast ${tipo}`;
+      div.textContent = mensaje;
+      cont.appendChild(div);
+      setTimeout(() => div.remove(), 3200);
+    }
+
+    function animarPop(el) {
+      el.classList.remove('pop-num');
+      void el.offsetWidth;
+      el.classList.add('pop-num');
+    }
+
+    function togglePin() {
+      const inp = document.getElementById('loginPin');
+      const esPass = inp.type === 'password';
+      inp.type = esPass ? 'text' : 'password';
+      document.getElementById('iconoOjo').innerHTML = esPass
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    }
+
+    function contarVendidosPropios() {
+      if (!vendedorActivo) return 0;
+      const regex = new RegExp("^" + vendedorActivo.serie + "\\d+$", "i");
+      return foliosVendidos.filter(f => regex.test(f)).length;
+    }
+
+    function renderMetaGlobal() {
+      const meta = metaGlobal || 300;
+      const vendidos = totalVendidosGlobal || 0;
+      const faltan = Math.max(0, meta - vendidos);
+      const pct = Math.min(100, Math.round((vendidos / meta) * 100));
+
+      ['login', 'main'].forEach(pref => {
+        const elPct = document.getElementById(`${pref}MetaPct`);
+        const elVen = document.getElementById(`${pref}MetaVendidos`);
+        const elFal = document.getElementById(`${pref}MetaFaltan`);
+        const elBar = document.getElementById(`${pref}BarraMeta`);
+        if (!elPct) return;
+
+        elPct.textContent = `${pct}%`;
+        elVen.textContent = `${vendidos}/${meta}`;
+        elFal.textContent = faltan === 0 ? "¡META!" : `${faltan}`;
+        elFal.className = faltan === 0 ? "ok" : "pend";
+        elBar.style.width = `${pct}%`;
+
+        animarPop(elPct);
+        animarPop(elVen);
+        animarPop(elFal);
+      });
+    }
+
+    async function cargarMetaInicial() {
+      try {
+        const cache = JSON.parse(localStorage.getItem('sortek_meta_cache') || 'null');
+        if (cache) {
+          metaGlobal = cache.metaGlobal || 300;
+          totalVendidosGlobal = cache.totalVendidosGlobal || 0;
+          renderMetaGlobal();
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ accion: "estadoPublico" })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          metaGlobal = data.metaGlobal || 300;
+          totalVendidosGlobal = data.totalVendidosGlobal || 0;
+          localStorage.setItem('sortek_meta_cache', JSON.stringify({ metaGlobal, totalVendidosGlobal }));
+          renderMetaGlobal();
+        }
+      } catch (e) {}
+    }
+
     function limpiarTelefono10(valor) {
       let digitos = String(valor || "").replace(/\D/g, '');
       if (digitos.length === 13 && digitos.startsWith("521")) digitos = digitos.slice(3);
@@ -854,11 +1110,16 @@ ${URL_TYC}`;
     async function copiarTexto(texto, idBoton, textoOriginal) {
       try {
         await navigator.clipboard.writeText(texto);
-        const btn = document.getElementById(idBoton);
-        btn.textContent = "✓ ¡Mensaje copiado!";
-        setTimeout(() => { btn.textContent = textoOriginal; }, 2200);
+        toast("Mensaje copiado al portapapeles", "ok");
+        if (idBoton) {
+          const btn = document.getElementById(idBoton);
+          if (btn) {
+            btn.textContent = "✓ ¡Mensaje copiado!";
+            setTimeout(() => { btn.textContent = textoOriginal; }, 2200);
+          }
+        }
       } catch (e) {
-        alert("No se pudo copiar automáticamente. Usa el botón de WhatsApp.");
+        toast("No se pudo copiar automáticamente", "err");
       }
     }
 
@@ -939,16 +1200,13 @@ ${URL_TYC}`;
       return new Promise(resolve => {
         if (plantillaCargada) return resolve();
         const check = setInterval(() => {
-          if (plantillaCargada) {
-            clearInterval(check);
-            resolve();
-          }
+          if (plantillaCargada) { clearInterval(check); resolve(); }
         }, 100);
         setTimeout(() => { clearInterval(check); resolve(); }, 4000);
       });
     }
 
-    async function dibujarBoletoYGenerarBase64(folio, nombre, telefonoFormateado) {
+    async function dibujarBoletoYGenerarBase64(folio, nombre, telefonoFormateado, nombreVendedorParam) {
       await Promise.all([
         document.fonts.load("800 82px 'Blinker'"),
         document.fonts.load("800 88px 'Blinker'"),
@@ -980,13 +1238,34 @@ ${URL_TYC}`;
       ctx.textBaseline = "middle";
       ctx.fillText("TEL. " + telefonoFormateado, W * 0.095, H * 0.298);
 
-      const textoVendedor = `VENDEDOR: ${vendedorActivo.nombre.toUpperCase()}`;
-      dibujarTextoAjustado(ctx, textoVendedor, W * 0.905, H * 0.298, W * 0.50, 19, "italic 500", "'Inter', sans-serif", "#000000", "right");
+      const vendNombre = (nombreVendedorParam || vendedorActivo.nombre).toUpperCase();
+      dibujarTextoAjustado(ctx, `VENDEDOR: ${vendNombre}`, W * 0.905, H * 0.298, W * 0.50, 19, "italic 500", "'Inter', sans-serif", "#000000", "right");
 
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [W, H] });
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, W, H);
       return pdf.output('datauristring').split(',')[1];
+    }
+
+    function aplicarDatosServidor(data) {
+      vendedorActivo = data.vendedor;
+      metaGlobal = data.metaGlobal || 300;
+      totalVendidosGlobal = data.totalVendidosGlobal || 0;
+      foliosVendidos = data.vendidos || [];
+      foliosEnRevision = data.enRevision || [];
+      detallesVentas = data.detallesVentas || {};
+      adminData = data.adminData || null;
+
+      localStorage.setItem('sortek_meta_cache', JSON.stringify({ metaGlobal, totalVendidosGlobal }));
+
+      const esAdmin = vendedorActivo.rol === "ADMIN";
+      document.getElementById('nombreVendedorActivo').textContent = vendedorActivo.nombre.toUpperCase();
+      document.getElementById('metaVendedorActivo').textContent = `SERIE ${vendedorActivo.serie}  |  ${vendedorActivo.matricula}${esAdmin ? ' · ADMIN' : ''}`;
+      document.getElementById('navTabsAdmin').classList.toggle('oculto', !esAdmin);
+
+      renderMetaGlobal();
+      actualizarNumeros();
+      if (esAdmin) renderAdmin();
     }
 
     async function procesarRegeneracionesPendientes() {
@@ -1005,14 +1284,14 @@ ${URL_TYC}`;
 
           const telLimpio = limpiarTelefono10(boleto.telefono);
           const telFormateado = telLimpio.length === 10 ? formatearTelefono(telLimpio) : boleto.telefono;
-          const pdfBase64 = await dibujarBoletoYGenerarBase64(boleto.folio, boleto.nombre, telFormateado);
+          const pdfBase64 = await dibujarBoletoYGenerarBase64(boleto.folio, boleto.nombre, telFormateado, boleto.vendedorNombre);
 
           const res = await fetch(URL_SCRIPT, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               accion: "regenerar",
-              codigo: vendedorActivo.codigo,
+              matricula: vendedorActivo.matricula,
               pin: pinActivo,
               folio: boleto.folio,
               pdfBase64: pdfBase64
@@ -1020,12 +1299,10 @@ ${URL_TYC}`;
           });
           const data = await res.json();
           if (data.ok) {
-            detallesVentas[boleto.folio].urlPdf = data.urlPdf;
-            detallesVentas[boleto.folio].estatus = "OK";
-            foliosEnRevision = foliosEnRevision.filter(f => f !== boleto.folio);
+            aplicarDatosServidor(data);
+            toast(`Boleto ${boleto.folio} actualizado`, "ok");
           }
         }
-        actualizarNumeros();
       } catch (e) {
         console.error("Error al regenerar:", e);
       } finally {
@@ -1034,11 +1311,11 @@ ${URL_TYC}`;
     }
 
     async function iniciarSesion() {
-      const codigo = document.getElementById('loginCodigo').value.trim().toUpperCase();
+      const matricula = document.getElementById('loginMatricula').value.trim().toUpperCase();
       const pin = document.getElementById('loginPin').value.trim();
 
-      if (!codigo || !pin) {
-        alert("Ingresa tu código de vendedor y tu PIN.");
+      if (!matricula || !pin) {
+        toast("Ingresa tu ID de integrante y tu PIN", "err");
         return;
       }
 
@@ -1050,63 +1327,67 @@ ${URL_TYC}`;
         const res = await fetch(URL_SCRIPT, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ accion: "login", codigo: codigo, pin: pin })
+          body: JSON.stringify({ accion: "login", matricula: matricula, pin: pin })
         });
         const data = await res.json();
 
         if (!data.ok) {
-          alert(data.mensaje);
+          toast(data.mensaje, "err");
           return;
         }
 
-        vendedorActivo = data.vendedor;
         pinActivo = pin;
-        foliosVendidos = data.vendidos || [];
-        foliosEnRevision = data.enRevision || [];
-        detallesVentas = data.detallesVentas || {};
-
-        document.getElementById('nombreVendedorActivo').textContent = vendedorActivo.nombre.toUpperCase();
-        document.getElementById('metaVendedorActivo').textContent = `CÓDIGO ${vendedorActivo.codigo}  |  ${vendedorActivo.matricula}`;
         document.getElementById('panelLogin').classList.add('oculto');
         document.getElementById('panelEmisor').classList.remove('oculto');
-        document.getElementById('marcoBoleto').classList.remove('oculto');
 
-        actualizarNumeros();
+        aplicarDatosServidor(data);
+        const esAdminSoloGestion = vendedorActivo.rol === "ADMIN" && vendedorActivo.obligatorios === 0;
+        cambiarVista(esAdminSoloGestion ? 'admin' : 'boletos');
         await procesarRegeneracionesPendientes();
       } catch (err) {
-        alert("Error de conexión: " + err.message);
+        toast("Error de conexión: " + err.message, "err");
       } finally {
         btn.disabled = false;
         btn.textContent = "Ingresar a mis boletos";
       }
     }
 
-    // Botón rápido para sincronizar estados desde Sheets sin cerrar sesión
     async function actualizarEstado() {
       if (!vendedorActivo) return;
       const btn = document.getElementById('btnActualizar');
       btn.disabled = true;
-      btn.textContent = "↻ ...";
+      btn.textContent = "...";
 
       try {
         const res = await fetch(URL_SCRIPT, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ accion: "login", codigo: vendedorActivo.codigo, pin: pinActivo })
+          body: JSON.stringify({ accion: "login", matricula: vendedorActivo.matricula, pin: pinActivo })
         });
         const data = await res.json();
         if (data.ok) {
-          foliosVendidos = data.vendidos || [];
-          foliosEnRevision = data.enRevision || [];
-          detallesVentas = data.detallesVentas || {};
-          actualizarNumeros();
+          aplicarDatosServidor(data);
+          toast("Información sincronizada", "ok");
           await procesarRegeneracionesPendientes();
         }
       } catch (err) {
-        alert("No se pudo actualizar: " + err.message);
+        toast("No se pudo actualizar", "err");
       } finally {
         btn.disabled = false;
-        btn.textContent = "↻ Actualizar";
+        btn.textContent = "↻";
+      }
+    }
+
+    function cambiarVista(vista) {
+      const esBoletos = vista === 'boletos';
+      document.getElementById('vistaBoletos').classList.toggle('oculto', !esBoletos);
+      document.getElementById('vistaAdmin').classList.toggle('oculto', esBoletos);
+      document.getElementById('marcoBoleto').classList.toggle('oculto', !esBoletos);
+      document.getElementById('tabBoletos').classList.toggle('activo', esBoletos);
+      document.getElementById('tabAdmin').classList.toggle('activo', !esBoletos);
+      if (!esBoletos) {
+        document.getElementById('panelAcciones').style.display = "none";
+        renderAdmin();
       }
     }
 
@@ -1116,9 +1397,9 @@ ${URL_TYC}`;
       foliosVendidos = [];
       foliosEnRevision = [];
       detallesVentas = {};
+      adminData = null;
       cerrarPanelReenvio();
       activarModoOtroBoleto(false);
-      document.getElementById('loginPin').value = "";
       document.getElementById('nombre').value = "";
       document.getElementById('telefono').value = "";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1126,16 +1407,55 @@ ${URL_TYC}`;
       document.getElementById('marcoBoleto').classList.add('oculto');
       document.getElementById('panelAcciones').style.display = "none";
       document.getElementById('panelLogin').classList.remove('oculto');
+      cargarMetaInicial();
+    }
+
+    async function agregarBoletoExtra() {
+      if (!vendedorActivo) return;
+      const btn = document.getElementById('btnAgregarExtra');
+      btn.disabled = true;
+      btn.textContent = "Habilitando boleto extra...";
+
+      try {
+        const res = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "agregarExtra",
+            matricula: vendedorActivo.matricula,
+            pin: pinActivo
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          toast(data.mensaje, "err");
+          return;
+        }
+        aplicarDatosServidor(data);
+        const nuevoFolio = `${vendedorActivo.serie}${vendedorActivo.maxBoletos}`;
+        activarModoOtroBoleto(false);
+        document.getElementById('nombre').value = "";
+        document.getElementById('telefono').value = "";
+        document.getElementById('panelAcciones').style.display = "none";
+        toast(`¡Boleto extraordinario ${nuevoFolio} habilitado!`, "ok");
+        document.getElementById('nombre').focus();
+      } catch (e) {
+        toast("Error al habilitar boleto extra", "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Agregar boleto extraordinario";
+      }
     }
 
     function abrirPanelReenvio(folio) {
       const info = detallesVentas[folio];
       if (!info) {
-        alert(`No se encontraron detalles guardados para ${folio}. Pulsa "↻ Actualizar".`);
+        toast(`Sin detalles para ${folio}. Pulsa ↻ para actualizar.`, "err");
         return;
       }
       boletoConsultaActual = info;
-      document.getElementById('reenvioFolio').textContent = `Boleto ${info.folio} (${info.estatus === "REVISION" ? "En revisión" : "Vendido"})`;
+      const etiquetaTipo = info.tipo === "EXTRAORDINARIO" ? " · Extra" : "";
+      document.getElementById('reenvioFolio').textContent = `Boleto ${info.folio}${etiquetaTipo} (${info.estatus === "REVISION" ? "En revisión" : "Vendido"})`;
       document.getElementById('reenvioDatos').innerHTML =
         `<strong>Titular:</strong> ${info.nombre}<br><strong>Teléfono:</strong> ${info.telefono}`;
       document.getElementById('panelReenvio').classList.remove('oculto');
@@ -1172,25 +1492,29 @@ ${URL_TYC}`;
       selectNumero.innerHTML = "";
       contenedor.innerHTML = "";
 
-      let vendidosPropios = 0;
-      let revisionPropios = 0;
+      let vendidosObligatorios = 0;
+      let vendidosExtras = 0;
       let primerDisponible = null;
 
       for (let i = 1; i <= vendedorActivo.maxBoletos; i++) {
-        const folioActual = vendedorActivo.codigo + i;
+        const esExtra = i > vendedorActivo.obligatorios;
+        const folioActual = vendedorActivo.serie + i;
         const estaVendido = foliosVendidos.includes(folioActual);
         const estaEnRevision = foliosEnRevision.includes(folioActual);
         const bloqueado = estaVendido || estaEnRevision;
 
-        if (estaVendido) vendidosPropios++;
-        if (estaEnRevision) revisionPropios++;
+        if (estaVendido) {
+          if (esExtra) vendidosExtras++;
+          else vendidosObligatorios++;
+        }
         if (!bloqueado && primerDisponible === null) primerDisponible = i;
 
         const opcion = document.createElement('option');
         opcion.value = i;
+        const sufijoExtra = esExtra ? " ★ Extra" : "";
         opcion.textContent = estaEnRevision
-          ? `${folioActual} (En revisión)`
-          : (estaVendido ? `${folioActual} (Vendido)` : folioActual);
+          ? `${folioActual}${sufijoExtra} (En revisión)`
+          : (estaVendido ? `${folioActual}${sufijoExtra} (Vendido)` : `${folioActual}${sufijoExtra}`);
         opcion.disabled = bloqueado;
         selectNumero.appendChild(opcion);
 
@@ -1201,31 +1525,44 @@ ${URL_TYC}`;
           chip.onclick = () => abrirPanelReenvio(folioActual);
         } else if (estaVendido) {
           chip.className = 'chip vendido';
-          chip.textContent = `✓ ${folioActual}`;
+          chip.textContent = esExtra ? `★ ✓ ${folioActual}` : `✓ ${folioActual}`;
           chip.onclick = () => abrirPanelReenvio(folioActual);
         } else {
-          chip.className = 'chip';
-          chip.textContent = folioActual;
+          chip.className = esExtra ? 'chip extra-disp' : 'chip';
+          chip.textContent = esExtra ? `★ ${folioActual}` : folioActual;
         }
         contenedor.appendChild(chip);
       }
 
-      // Actualiza resumen rápido
-      document.getElementById('statVendidos').textContent = `${vendidosPropios}/${vendedorActivo.maxBoletos}`;
-      document.getElementById('statRevision').textContent = revisionPropios;
-      document.getElementById('statDinero').textContent = `$${vendidosPropios * 100}`;
+      const vendidosTotalesPropios = vendidosObligatorios + vendidosExtras;
+      document.getElementById('statVendidos').textContent = vendedorActivo.obligatorios > 0
+        ? `${vendidosObligatorios}/${vendedorActivo.obligatorios}`
+        : "—";
+      document.getElementById('statExtras').textContent = `${vendidosExtras}`;
+      document.getElementById('statDinero').textContent = `$${vendidosTotalesPropios * 100}`;
 
       if (primerDisponible !== null) {
         selectNumero.value = primerDisponible;
       }
 
-      if (vendidosPropios >= vendedorActivo.maxBoletos) {
+      if (vendidosTotalesPropios >= vendedorActivo.maxBoletos) {
         panelCompletado.classList.remove('oculto');
+        if (vendedorActivo.obligatorios === 0) {
+          document.getElementById('textoCompletado').textContent = vendidosExtras > 0
+            ? `Llevas ${vendidosExtras} boleto(s) extraordinario(s) emitido(s).`
+            : `Cuenta sin cuota obligatoria · Serie ${vendedorActivo.serie}`;
+          document.getElementById('subtextoCompletado').textContent = "Pulsa el botón azul para habilitar un boleto extraordinario.";
+        } else {
+          document.getElementById('textoCompletado').textContent = vendidosExtras > 0
+            ? `¡Completaste tus ${vendedorActivo.obligatorios} obligatorios + ${vendidosExtras} extraordinario(s)!`
+            : `¡Completaste el 100% de tus ${vendedorActivo.obligatorios} boletos obligatorios!`;
+          document.getElementById('subtextoCompletado').textContent = "Ya puedes habilitar boletos extraordinarios uno por uno o enviar tu corte a FiDEICO.";
+        }
         boletoListoParaOtro = false;
         btnGenerar.disabled = true;
         btnGenerar.classList.remove('btn-otro');
         btnGenerar.classList.add('btn-generar');
-        btnGenerar.textContent = "Todos tus boletos han sido vendidos";
+        btnGenerar.textContent = "Habilita un boleto extra arriba para continuar";
       } else {
         panelCompletado.classList.add('oculto');
         btnGenerar.disabled = false;
@@ -1246,24 +1583,28 @@ ${URL_TYC}`;
     }
 
     function notificarCorteCompleto() {
-      const totalDinero = vendedorActivo.maxBoletos * 100;
+      const vendidosPropios = contarVendidosPropios();
+      const extrasVendidos = Math.max(0, vendidosPropios - vendedorActivo.obligatorios);
+      const totalDinero = vendidosPropios * 100;
       const mensaje =
-`*CORTE COMPLETO — RIFA AR°8 (FiDEICO | CEFIX)*
+`*CORTE DE VENTAS — RIFA AR°8 (FiDEICO | CEFIX)*
 
 *Vendedor:* ${vendedorActivo.nombre.toUpperCase()}
-*Matrícula:* ${vendedorActivo.matricula} (Código ${vendedorActivo.codigo})
-*Boletos vendidos:* ${vendedorActivo.maxBoletos} / ${vendedorActivo.maxBoletos}
+*ID:* ${vendedorActivo.matricula} (Serie ${vendedorActivo.serie})
+*Boletos obligatorios:* ${Math.min(vendidosPropios, vendedorActivo.obligatorios)} / ${vendedorActivo.obligatorios}
+*Boletos extraordinarios:* ${extrasVendidos}
+*Total de boletos:* ${vendidosPropios}
 *Total a entregar:* $${totalDinero}.00 MXN
 
-Listo, ya terminé de vender el 100% de mis boletos asignados.`;
+Listo, envío mi resumen de ventas para corte con FiDEICO.`;
 
       window.open(`https://wa.me/52${TELEFONO_ADMIN}?text=${encodeURIComponent(mensaje)}`, '_blank');
     }
 
     async function solicitarAyuda() {
       const folioError = prompt(
-        `¿Qué boleto tuvo el error? (Ej. ${vendedorActivo.codigo}1)`,
-        ultimoFolio || `${vendedorActivo.codigo}1`
+        `¿Qué boleto tuvo el error? (Ej. ${vendedorActivo.serie}1)`,
+        ultimoFolio || `${vendedorActivo.serie}1`
       );
       if (!folioError) return;
 
@@ -1273,22 +1614,28 @@ Listo, ya terminé de vender el 100% de mis boletos asignados.`;
         await fetch(URL_SCRIPT, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ accion: "reportar", folio: folioLimpio })
+          body: JSON.stringify({
+            accion: "reportar",
+            matricula: vendedorActivo.matricula,
+            pin: pinActivo,
+            folio: folioLimpio
+          })
         });
         if (!foliosEnRevision.includes(folioLimpio)) {
           foliosEnRevision.push(folioLimpio);
           if (detallesVentas[folioLimpio]) detallesVentas[folioLimpio].estatus = "REVISION";
           actualizarNumeros();
         }
+        toast(`Folio ${folioLimpio} marcado en revisión`, "ok");
       } catch (e) {
-        console.error(e);
+        toast("Error al reportar folio", "err");
       }
 
       const mensaje =
 `*SOLICITUD DE AYUDA — SORTEK (FiDEICO | CEFIX)*
 
 *Vendedor:* ${vendedorActivo.nombre.toUpperCase()}
-*Matrícula:* ${vendedorActivo.matricula} (Código ${vendedorActivo.codigo})
+*ID:* ${vendedorActivo.matricula} (Serie ${vendedorActivo.serie})
 *Boleto con error:* ${folioLimpio}
 
 Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión.`;
@@ -1303,22 +1650,27 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
       }
 
       if (!document.getElementById('aceptoTyc').checked) {
-        alert("Es necesario aceptar los Términos y Condiciones para emitir el boleto.");
+        toast("Es necesario aceptar los Términos y Condiciones", "err");
         return;
       }
 
       const numero = selectNumero.value;
+      if (!numero) {
+        toast("Habilita un boleto disponible antes de generar", "err");
+        return;
+      }
+
       const nombre = document.getElementById('nombre').value.trim().toUpperCase();
       const telefonoLimpio = limpiarTelefono10(document.getElementById('telefono').value);
 
       if (!nombre || telefonoLimpio.length !== 10) {
-        alert("Por favor ingresa el nombre del titular y un teléfono válido de 10 dígitos.");
+        toast("Ingresa el nombre del titular y teléfono de 10 dígitos", "err");
         return;
       }
 
-      const folio = vendedorActivo.codigo + numero;
+      const folio = vendedorActivo.serie + numero;
       if (foliosVendidos.includes(folio) || foliosEnRevision.includes(folio)) {
-        alert(`El boleto ${folio} ya fue vendido o está en revisión.`);
+        toast(`El boleto ${folio} ya fue vendido o está en revisión`, "err");
         return;
       }
 
@@ -1336,41 +1688,11 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
       const telefonoFormateado = formatearTelefono(telefonoLimpio);
 
       try {
-        await document.fonts.ready;
-
         ultimoFolio = folio;
         ultimoNombre = nombre;
         ultimoTelefonoLimpio = telefonoLimpio;
 
-        canvas.width = 898;
-        canvas.height = 1920;
-        const W = canvas.width;
-        const H = canvas.height;
-
-        ctx.clearRect(0, 0, W, H);
-        if (plantillaCargada) {
-          ctx.drawImage(imagenFondo, 0, 0, W, H);
-        } else {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, W, H);
-        }
-
-        dibujarNombreEnCaja(ctx, ultimoNombre, W * 0.410, H * 0.231, W * 0.55, H * 0.076, 82);
-        dibujarTextoAjustado(ctx, ultimoFolio, W * 0.8045, H * 0.231, W * 0.132, 88, "800", "'Blinker', sans-serif", "#ffffff", "center");
-
-        ctx.font = "500 20px 'Inter', sans-serif";
-        ctx.fillStyle = "#000000";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillText("TEL. " + telefonoFormateado, W * 0.095, H * 0.298);
-
-        const textoVendedor = `VENDEDOR: ${vendedorActivo.nombre.toUpperCase()}`;
-        dibujarTextoAjustado(ctx, textoVendedor, W * 0.905, H * 0.298, W * 0.50, 19, "italic 500", "'Inter', sans-serif", "#000000", "right");
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [W, H] });
-        pdf.addImage(canvas.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, W, H);
-        const pdfBase64 = pdf.output('datauristring').split(',')[1];
+        const pdfBase64 = await dibujarBoletoYGenerarBase64(ultimoFolio, ultimoNombre, telefonoFormateado, vendedorActivo.nombre);
 
         textoOro.textContent = "SUBIENDO A LA NUBE";
         subtextoOro.textContent = "Registrando en FiDEICO y guardando PDF...";
@@ -1380,7 +1702,7 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             accion: "emitir",
-            codigo: vendedorActivo.codigo,
+            matricula: vendedorActivo.matricula,
             pin: pinActivo,
             numero: numero,
             nombre: ultimoNombre,
@@ -1391,29 +1713,25 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
 
         const resultado = await respuesta.json();
         if (!resultado.ok) {
-          alert(resultado.mensaje);
+          toast(resultado.mensaje, "err");
           return;
         }
 
         ultimoUrlPdf = resultado.urlPdf;
-        foliosVendidos.push(folio);
-        detallesVentas[folio] = {
-          folio: folio,
-          nombre: ultimoNombre,
-          telefono: telefonoFormateado,
-          urlPdf: ultimoUrlPdf,
-          estatus: "OK"
-        };
-        actualizarNumeros();
-        activarModoOtroBoleto(true);
+        aplicarDatosServidor(resultado);
+        if (contarVendidosPropios() < vendedorActivo.maxBoletos) {
+          activarModoOtroBoleto(true);
+        }
         document.getElementById('panelAcciones').style.display = "flex";
+        toast(`¡Boleto ${folio} emitido con éxito!`, "ok");
 
       } catch (error) {
-        alert("Detalle del error: " + error.message);
+        toast("Detalle del error: " + error.message, "err");
       } finally {
         overlay.classList.add('oculto');
-        boton.disabled = false;
-        if (!boletoListoParaOtro) {
+        const agotados = contarVendidosPropios() >= vendedorActivo.maxBoletos;
+        boton.disabled = agotados;
+        if (!boletoListoParaOtro && !agotados) {
           boton.textContent = "Generar Boleto ($100.00 MXN)";
         }
       }
@@ -1436,16 +1754,185 @@ Hola, tuve un error al llenar o emitir este boleto y quedó marcado en revisión
       copiarTexto(mensaje, 'btnCopiarMensaje', '2. Copiar mensaje de WhatsApp');
     }
 
-    // Efecto rebote slime al soltar cualquier botón
-    document.querySelectorAll('button').forEach(btn => {
-      btn.addEventListener('pointerup', () => {
-        if (btn.disabled) return;
-        btn.classList.remove('slime-bounce');
-        void btn.offsetWidth;
-        btn.classList.add('slime-bounce');
-      });
-    });
-  </script>
+    /* =========================================================
+       PANEL ADMIN FiDEICO
+       ========================================================= */
+    function toggleSoloIncompletos() {
+      soloIncompletos = !soloIncompletos;
+      document.getElementById('btnFiltroIncompletos').classList.toggle('activo', soloIncompletos);
+      renderAdminVendedores();
+    }
 
+    function renderAdmin() {
+      if (!adminData) return;
+      const ventas = adminData.todasLasVentas || [];
+      const totalDinero = ventas.length * 100;
+      const totalExtras = ventas.filter(v => v.tipo === "EXTRAORDINARIO").length;
+      const enRev = ventas.filter(v => v.estatus === "REVISION" || v.estatus === "REGENERAR");
+
+      document.getElementById('adminTotalDinero').textContent = `$${totalDinero.toLocaleString('es-MX')}`;
+      document.getElementById('adminTotalExtras').textContent = totalExtras;
+      document.getElementById('adminTotalRev').textContent = enRev.length;
+
+      const contRev = document.getElementById('adminListaRevision');
+      contRev.innerHTML = enRev.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin boletos pendientes de revisión.</p>`
+        : enRev.map(v => `
+          <div class="fila-admin">
+            <div style="min-width:0;">
+              <strong>${v.folio}</strong> · ${v.nombre}<br>
+              <span style="font-size:11px; color:#555;">${v.telefono} · Vende: ${v.vendedorNombre}</span>
+            </div>
+            <button type="button" class="btn-generar btn-mini" onclick="abrirModalCorregir('${v.folio}')">Corregir</button>
+          </div>
+        `).join('');
+
+      renderAdminVendedores();
+      renderAdminBuscador();
+    }
+
+    function renderAdminVendedores() {
+      if (!adminData) return;
+      const lista = adminData.vendedores || [];
+      const filtrados = soloIncompletos ? lista.filter(v => v.vendidos < v.obligatorios) : lista;
+      const cont = document.getElementById('adminListaVendedores');
+
+      cont.innerHTML = filtrados.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#15803d; text-align:center; font-weight:700;">¡Todos los vendedores completaron sus obligatorios!</p>`
+        : filtrados.map(v => {
+          const completo = v.vendidos >= v.obligatorios;
+          const badgeExtra = v.extrasVendidos > 0 ? `<span class="badge-pill ext">+${v.extrasVendidos} ext</span>` : '';
+          const textoCuota = v.obligatorios > 0
+            ? `${Math.min(v.vendidos, v.obligatorios)}/${v.obligatorios}`
+            : `Club`;
+          return `
+            <div class="fila-admin">
+              <div style="min-width:0;">
+                <strong>Serie ${v.serie}</strong> · ${v.nombre}<br>
+                <span style="font-size:11px; color:#555;">${v.matricula} · $${v.vendidos * 100} MXN</span>
+              </div>
+              <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+                ${badgeExtra}
+                <span class="badge-pill ${completo ? 'ok' : 'pend'}">${textoCuota}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    function renderAdminBuscador() {
+      if (!adminData) return;
+      const q = (document.getElementById('adminBuscadorBoleto')?.value || "").trim().toUpperCase();
+      const ventas = adminData.todasLasVentas || [];
+      const filtrados = q
+        ? ventas.filter(v => v.folio.includes(q) || v.nombre.toUpperCase().includes(q) || v.vendedorNombre.toUpperCase().includes(q) || v.telefono.includes(q))
+        : ventas.slice(-10).reverse();
+
+      const cont = document.getElementById('adminListaBuscador');
+      cont.innerHTML = filtrados.length === 0
+        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin coincidencias.</p>`
+        : filtrados.slice(0, 25).map(v => `
+          <div class="fila-admin">
+            <div style="min-width:0;">
+              <strong>${v.folio}</strong> · ${v.nombre}<br>
+              <span style="font-size:11px; color:#555;">${v.telefono} · ${v.tipo === 'EXTRAORDINARIO' ? '★ Extra' : 'Oblig.'}</span>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="btn-actualizar btn-mini" style="padding:6px 10px;" onclick="window.open('${v.urlPdf}','_blank')">PDF</button>
+              <button type="button" class="btn-generar btn-mini" style="padding:6px 10px;" onclick="abrirModalCorregir('${v.folio}')">Editar</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function copiarPendientesWhatsApp() {
+      if (!adminData) return;
+      const pendientes = (adminData.vendedores || []).filter(v => v.vendidos < v.obligatorios);
+      if (!pendientes.length) {
+        toast("Todos los vendedores ya completaron su cuota", "ok");
+        return;
+      }
+      const texto = `*CORTE SORTEK — JUÁREZ A LAS ALTURAS (Meta ${totalVendidosGlobal}/${metaGlobal})*\n\nIntegrantes con boletos obligatorios pendientes:\n` +
+        pendientes.map(v => `- Serie ${v.serie} · ${v.nombre}: ${v.vendidos}/${v.obligatorios} (faltan ${v.obligatorios - v.vendidos})`).join('\n');
+      copiarTexto(texto);
+    }
+
+    function abrirModalCorregir(folio) {
+      if (!adminData) return;
+      const reg = (adminData.todasLasVentas || []).find(v => v.folio === folio);
+      if (!reg) return;
+      boletoEditandoAdmin = reg;
+      document.getElementById('modalCorregirTitulo').textContent = `Corregir Folio ${reg.folio}`;
+      document.getElementById('modalCorregirMeta').textContent = `Vendedor: ${reg.vendedorNombre} (${reg.matricula})`;
+      document.getElementById('editNombre').value = reg.nombre;
+      document.getElementById('editTelefono').value = limpiarTelefono10(reg.telefono) || reg.telefono;
+      document.getElementById('modalCorregir').classList.remove('oculto');
+    }
+
+    function cerrarModalCorregir() {
+      boletoEditandoAdmin = null;
+      document.getElementById('modalCorregir').classList.add('oculto');
+    }
+
+    async function guardarCorreccionAdmin() {
+      if (!boletoEditandoAdmin) return;
+      const nuevoNombre = document.getElementById('editNombre').value.trim().toUpperCase();
+      const telLimpio = limpiarTelefono10(document.getElementById('editTelefono').value);
+
+      if (!nuevoNombre || telLimpio.length !== 10) {
+        toast("Ingresa nombre válido y teléfono de 10 dígitos", "err");
+        return;
+      }
+
+      const telFormateado = formatearTelefono(telLimpio);
+      const folio = boletoEditandoAdmin.folio;
+      const vendNombre = boletoEditandoAdmin.vendedorNombre;
+      cerrarModalCorregir();
+
+      const overlay = document.getElementById('overlayMaquinando');
+      document.getElementById('textoEstadoOro').textContent = `REGENERANDO ${folio}`;
+      document.getElementById('subtextoEstadoOro').textContent = "Reemplazando PDF oficial en Drive y Sheets...";
+      overlay.classList.remove('oculto');
+
+      try {
+        const pdfBase64 = await dibujarBoletoYGenerarBase64(folio, nuevoNombre, telFormateado, vendNombre);
+        const res = await fetch(URL_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "regenerar",
+            matricula: vendedorActivo.matricula,
+            pin: pinActivo,
+            folio: folio,
+            nombreCorregido: nuevoNombre,
+            telefonoCorregido: telFormateado,
+            pdfBase64: pdfBase64
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          toast(data.mensaje, "err");
+          return;
+        }
+        aplicarDatosServidor(data);
+        toast(`¡Folio ${folio} corregido y PDF actualizado!`, "ok");
+      } catch (e) {
+        toast("Error al regenerar el boleto", "err");
+      } finally {
+        overlay.classList.add('oculto');
+      }
+    }
+
+    // Rebote slime global (excepto ojito del PIN)
+    document.addEventListener('pointerup', e => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled || btn.classList.contains('btn-ojo')) return;
+      btn.classList.remove('slime-bounce');
+      void btn.offsetWidth;
+      btn.classList.add('slime-bounce');
+    });
+
+    cargarMetaInicial();
+  </script>
 </body>
 </html>
