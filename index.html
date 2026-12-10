@@ -1062,11 +1062,13 @@
     imagenFondo.onload = () => { plantillaCargada = true; };
 
     const cachePlantillasDocumento = {};
+    // Las cuatro variantes documentales comparten una sola plantilla interior limpia.
+    // El contenido jurídico/administrativo se compone dinámicamente sobre este fondo.
     const NOMBRES_PLANTILLAS = {
-      CEGB_O: { frontal: "plantilla-frontal-cegb[o].png", texto: "plantilla-texto-cegb[o].png" },
-      CEGB_E: { frontal: "plantilla-frontal-cegb[e].png", texto: "plantilla-texto-cegb[e].png" },
-      ARF_O:  { frontal: "plantilla-frontal-arf[o].png", texto: "plantilla-texto-arf[o].png" },
-      ARF_E:  { frontal: "plantilla-frontal-arf[e].png", texto: "plantilla-texto-arf[e].png" }
+      CEGB_O: { frontal: "plantilla-frontal-cegb[o].png", texto: "plantilla-texto-general.png" },
+      CEGB_E: { frontal: "plantilla-frontal-cegb[e].png", texto: "plantilla-texto-general.png" },
+      ARF_O:  { frontal: "plantilla-frontal-arf[o].png", texto: "plantilla-texto-general.png" },
+      ARF_E:  { frontal: "plantilla-frontal-arf[e].png", texto: "plantilla-texto-general.png" }
     };
     function cargarImagenPlantilla(nombre) {
       if (!URL_PLANTILLAS_ACTIVA || /USUARIO\/REPOSITORIO|BRANCH\/CARPETA_PLANTILLAS/i.test(URL_PLANTILLAS_ACTIVA)) {
@@ -1711,13 +1713,13 @@ ${URL_TYC}`;
 
       // Fecha y folio del documento: bloque superior derecho de la plantilla.
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#111111';
-      c.font = "500 27px Inter, sans-serif";
+      c.font = "500 21px Inter, sans-serif";
       c.fillText(textoSeguroPDF(d.fechaEmision, ''), 1060, 120);
-      c.font = "800 22px Inter, sans-serif";
+      c.font = "800 17px Inter, sans-serif";
       c.fillText(textoSeguroPDF(folio, ''), 1060, 205);
 
       // Nombre adaptable a la caja negra principal. Se reutiliza el mismo algoritmo de ajuste del boleto.
-      dibujarNombreEnCaja(c, String(d.nombre || '').toUpperCase(), 772, 596, 830, 190, 78);
+      dibujarNombreEnCaja(c, String(d.nombre || '').toUpperCase(), 772, 596, 830, 190, 48);
 
       // Tres campos inferiores: adscripción, identificador numérico y teléfono.
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff';
@@ -1796,16 +1798,18 @@ ${URL_TYC}`;
       const metricas = document.createElement('canvas').getContext('2d');
       const paginas = [];
       let cv, c, y;
-      const xInicio = 108, anchoTexto = 1320, limiteY = 1740;
+      const xInicio = 112, anchoTexto = 1320, limiteY = 1810;
       const crearPagina = (continuacion = false) => {
         cv = document.createElement('canvas'); cv.width = W; cv.height = H;
         c = cv.getContext('2d');
         c.drawImage(imgTexto, 0, 0, W, H);
-        limpiarTextoImpresoPlantilla(c, W, H);
+        // Velo blanco muy ligero para asegurar legibilidad sin borrar la identidad gráfica.
+        c.fillStyle = 'rgba(255,255,255,0.84)';
+        c.fillRect(72, 72, W - 144, H - 144);
         c.textAlign = 'left'; c.textBaseline = 'top';
         y = 112;
         if (continuacion) {
-          c.fillStyle = '#102040'; c.font = "800 18px Inter, sans-serif";
+          c.fillStyle = '#102040'; c.font = "700 14px Inter, sans-serif";
           c.fillText('CONTINUACIÓN', xInicio, 82);
         }
         paginas.push({ cv, c });
@@ -1824,19 +1828,19 @@ ${URL_TYC}`;
       };
       crearPagina(false);
       texto.split('\n').forEach((parrafo, idx) => {
-        if (!parrafo.trim()) { y += 13; return; }
+        if (!parrafo.trim()) { y += 10; return; }
         const esTitulo = idx === 0;
         const esSeccion = /^[IVX]+\./.test(parrafo);
-        const tam = esTitulo ? 25 : esSeccion ? 20 : 19;
+        const tam = esTitulo ? 19 : esSeccion ? 15 : 14;
         const peso = esTitulo || esSeccion ? 800 : 400;
         const font = `${peso} ${tam}px Inter, sans-serif`;
-        const altoLinea = esTitulo ? 34 : esSeccion ? 28 : 25;
+        const altoLinea = esTitulo ? 25 : esSeccion ? 20 : 19;
         const lineas = envolver(parrafo, font);
         for (const linea of lineas) {
           if (y + altoLinea > limiteY) crearPagina(true);
           c.font = font; c.fillStyle = '#111111'; c.fillText(linea, xInicio, y); y += altoLinea;
         }
-        y += esTitulo ? 17 : esSeccion ? 7 : 4;
+        y += esTitulo ? 13 : esSeccion ? 5 : 3;
       });
       return paginas;
     }
