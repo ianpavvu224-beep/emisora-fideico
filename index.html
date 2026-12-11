@@ -1709,23 +1709,26 @@ ${URL_TYC}`;
       const esPaidi = /PAI[- ]?DI/i.test(String(d.programa || ''));
       const tipoIntegrante = esPaidi ? 'PAI-DI' : 'INTEGR';
       const idSoloNumero = String(d.matricula || '').match(/\d+/g)?.join('') || String(d.matricula || '').toUpperCase();
-      const telefono = String(d.telefono || '').replace(/\D/g, '');
+      const telefonoDigitos = String(d.telefono || '').replace(/\D/g, '').slice(-10);
+      const telefono = telefonoDigitos.length === 10
+        ? telefonoDigitos.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')
+        : telefonoDigitos;
 
-      // Fecha y folio del documento: bloque superior derecho de la plantilla.
+      // Fecha y folio: jerarquía clara y separación del texto descriptivo impreso en la plantilla.
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#111111';
-      c.font = "500 21px Inter, sans-serif";
+      c.font = "700 30px Inter, sans-serif";
       c.fillText(textoSeguroPDF(d.fechaEmision, ''), 1060, 120);
-      c.font = "800 17px Inter, sans-serif";
-      c.fillText(textoSeguroPDF(folio, ''), 1060, 205);
+      c.font = "800 18px Inter, sans-serif";
+      c.fillText(textoSeguroPDF(folio, ''), 1060, 260);
 
-      // Nombre adaptable a la caja negra principal. Se reutiliza el mismo algoritmo de ajuste del boleto.
-      dibujarNombreEnCaja(c, String(d.nombre || '').toUpperCase(), 772, 596, 830, 190, 48);
+      // Nombre dimensionado para aprovechar el área útil completa del recuadro negro.
+      dibujarNombreEnCaja(c, String(d.nombre || '').toUpperCase(), 772, 596, 1300, 270, 112);
 
-      // Tres campos inferiores: adscripción, identificador numérico y teléfono.
+      // Campos inferiores ajustados a sus respectivas cápsulas; teléfono en formato XXX XXX XXXX.
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff';
       dibujarTextoAjustado(c, tipoIntegrante, 511, 757, 124, 25, '800', "'Blinker', sans-serif", '#ffffff', 'center');
-      dibujarTextoAjustado(c, idSoloNumero, 737, 757, 90, 26, '800', "'Blinker', sans-serif", '#ffffff', 'center');
-      dibujarTextoAjustado(c, telefono, 1049, 757, 232, 26, '800', "'Blinker', sans-serif", '#ffffff', 'center');
+      dibujarTextoAjustado(c, idSoloNumero, 737, 757, 112, 32, '800', "'Blinker', sans-serif", '#ffffff', 'center');
+      dibujarTextoAjustado(c, telefono, 1049, 757, 232, 27, '800', "'Blinker', sans-serif", '#ffffff', 'center');
 
       // Serie en el recuadro azul.
       dibujarTextoAjustado(c, String(d.serie || '').toUpperCase(), 874, 903, 118, 39, '900', "'Blinker', sans-serif", '#ffffff', 'center');
