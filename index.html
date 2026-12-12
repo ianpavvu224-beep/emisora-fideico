@@ -2359,9 +2359,15 @@ ${URL_TYC}`;
       document.getElementById('statDinero').textContent = `$${total * 100}`;
       if (primerDisp !== null) selectNumero.value = primerDisp;
 
-      // Al terminar los ordinarios sin aval, desaparecen estadísticas y formularios:
-      // quedan los folios verdes seleccionables y el panel de cierre.
-      const ocultarFormulario = bloqueadoOrd || procesoFinalizado || primerDisp === null;
+      // El cierre definitivo SOLO debe bloquear folios extraordinarios.
+      // Si aún existe algún boleto obligatorio disponible, el vendedor puede seguir emitiéndolo.
+      const primerDispEsExtra = primerDisp !== null &&
+        Number(primerDisp) > Number(vendedorActivo.obligatorios || 0);
+      const bloqueoExtraSinDisponibilidadOrdinaria = procesoFinalizado && primerDispEsExtra;
+      const ocultarFormulario = bloqueadoOrd ||
+        bloqueoExtraSinDisponibilidadOrdinaria ||
+        primerDisp === null;
+
       console.info('[SORTEK] Estado de emisión:', {
         serie: vendedorActivo.serie,
         obligatorios: Number(vendedorActivo.obligatorios) || 0,
@@ -2370,15 +2376,23 @@ ${URL_TYC}`;
         extrasVendidosValidos: vendExt,
         foliosEnRevision: foliosEnRevision.length,
         primerFolioDisponible: primerDisp,
+        primerDisponibleEsExtraordinario: primerDispEsExtra,
         cierreOrdinarioValidado: cierreOk,
         procesoExtraDefinitivamenteCerrado: procesoFinalizado,
         cierreOrdinarioBloqueaVenta: bloqueadoOrd,
+        cierreExtraBloqueaSiguienteFolio: bloqueoExtraSinDisponibilidadOrdinaria,
         formularioOculto: ocultarFormulario
       });
+
       form?.classList.toggle('oculto', ocultarFormulario);
       form?.setAttribute('aria-hidden', ocultarFormulario ? 'true' : 'false');
       aviso?.classList.toggle('oculto', !bloqueadoOrd);
-      [resumen, ayuda, ayudaRev].forEach(el => el?.classList.toggle('oculto', bloqueadoOrd || procesoFinalizado));
+
+      // Mantener los indicadores de ventas visibles aunque la venta extraordinaria ya esté cerrada.
+      resumen?.classList.toggle('oculto', bloqueadoOrd);
+      [ayuda, ayudaRev].forEach(el =>
+        el?.classList.toggle('oculto', bloqueadoOrd || procesoFinalizado)
+      );
       cont?.classList.remove('oculto');
 
       const puedeSolicitarExtra = cierreOk && !procesoFinalizado && !tieneCEGBPendiente && todosHabilitadosVendidos;
@@ -2401,15 +2415,20 @@ ${URL_TYC}`;
       }
 
       panelComp?.classList.add('oculto');
-      const ocultarPreview = bloqueadoOrd || procesoFinalizado || tieneCEGBPendiente || primerDisp === null || !ultimoFolio;
+      const ocultarPreview = bloqueadoOrd ||
+        bloqueoExtraSinDisponibilidadOrdinaria ||
+        tieneCEGBPendiente ||
+        primerDisp === null ||
+        !ultimoFolio;
       document.getElementById('marcoBoleto')?.classList.toggle('oculto', ocultarPreview);
       if (ocultarPreview) document.getElementById('panelAcciones').style.display = 'none';
+
       if (procesoFinalizado) {
-        form?.classList.add('oculto');
+        // El cierre definitivo oculta controles de extras, pero no vuelve a bloquear
+        // los boletos ordinarios que todavía estén disponibles.
         btnExt?.classList.add('oculto');
         btnClub?.classList.add('oculto');
         btnTerminar?.classList.add('oculto');
-        aviso?.classList.add('oculto');
         document.getElementById('cardFirmaCEGBExtra')?.classList.add('oculto');
         document.getElementById('cardEsperaCEGBExtra')?.classList.add('oculto');
         ayudaRev?.classList.add('oculto');
