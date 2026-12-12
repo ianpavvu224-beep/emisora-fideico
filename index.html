@@ -1556,26 +1556,79 @@ ${URL_TYC}`;
 
     /* ================= DIBUJO DE BOLETO 898x1920 ================= */
     function dibujarNombreEnCaja(ctx, texto, centroX, centroY, anchoMax, altoMax, tamInicial) {
-      let tam = tamInicial, lineas = [];
-      while (tam > 14) {
+      const nombre = String(texto || "").trim().replace(/\s+/g, " ").toUpperCase();
+      const palabras = nombre.split(" ").filter(Boolean);
+      if (!palabras.length) return;
+
+      const anchoSeguro = Math.max(40, anchoMax - 24);
+      const altoSeguro = Math.max(30, altoMax - 18);
+      let mejor = null;
+
+      // Busca primero una sola línea; si no cabe, prueba todas las divisiones
+      // posibles en dos líneas y elige la distribución más equilibrada.
+      for (let tam = tamInicial; tam >= 28; tam -= 2) {
         ctx.font = `800 ${tam}px 'Blinker', sans-serif`;
-        const palabras = texto.split(/\s+/);
-        lineas = [];
-        let actual = palabras[0] || "";
-        for (let i = 1; i < palabras.length; i++) {
-          const prueba = actual + " " + palabras[i];
-          if (ctx.measureText(prueba).width <= anchoMax) actual = prueba;
-          else { lineas.push(actual); actual = palabras[i]; }
+        const interlineado = tam * 0.90;
+        let lineas = null;
+
+        const unaLinea = nombre;
+        if (ctx.measureText(unaLinea).width <= anchoSeguro) {
+          lineas = [unaLinea];
+        } else if (palabras.length > 1) {
+          let mejorPuntaje = Infinity;
+          for (let corte = 1; corte < palabras.length; corte++) {
+            const izquierda = palabras.slice(0, corte).join(" ");
+            const derecha = palabras.slice(corte).join(" ");
+            const anchoIzq = ctx.measureText(izquierda).width;
+            const anchoDer = ctx.measureText(derecha).width;
+            const maxLinea = Math.max(anchoIzq, anchoDer);
+            if (anchoIzq > anchoSeguro || anchoDer > anchoSeguro) continue;
+            const puntaje = maxLinea + Math.abs(anchoIzq - anchoDer) * 0.08;
+            if (puntaje < mejorPuntaje) {
+              mejorPuntaje = puntaje;
+              lineas = [izquierda, derecha];
+            }
+          }
         }
-        lineas.push(actual);
-        const inter = tam * 0.73;
-        if (lineas.length <= 2 && lineas.every(l => ctx.measureText(l).width <= anchoMax) && lineas.length * inter <= altoMax) break;
-        tam -= 2;
+
+        if (!lineas) continue;
+        const altoTexto = lineas.length === 1 ? tam : interlineado * 2;
+        if (altoTexto <= altoSeguro) {
+          mejor = { tam, lineas, interlineado };
+          break;
+        }
       }
-      const inter = tam * 0.73, inicioY = centroY - ((lineas.length - 1) * inter) / 2;
-      ctx.font = `800 ${tam}px 'Blinker', sans-serif`;
-      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      lineas.forEach((l, i) => ctx.fillText(l, centroX, inicioY + i * inter));
+
+      // Caso extremo (apellido excepcionalmente largo): conservar el nombre
+      // completo y reducirlo proporcionalmente dentro del ancho disponible.
+      if (!mejor) {
+        const tam = 28;
+        ctx.font = `800 ${tam}px 'Blinker', sans-serif`;
+        mejor = { tam, lineas: [nombre], interlineado: tam * 0.90 };
+      }
+
+      ctx.save();
+      ctx.font = `800 ${mejor.tam}px 'Blinker', sans-serif`;
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const totalAlto = mejor.lineas.length === 1
+        ? 0
+        : mejor.interlineado * (mejor.lineas.length - 1);
+      const primerY = centroY - totalAlto / 2;
+
+      mejor.lineas.forEach((linea, indice) => {
+        const anchoReal = ctx.measureText(linea).width || 1;
+        const escalaX = Math.min(1, anchoSeguro / anchoReal);
+        const y = primerY + indice * mejor.interlineado;
+        ctx.save();
+        ctx.translate(centroX, y);
+        ctx.scale(escalaX, 1);
+        ctx.fillText(linea, 0, 0);
+        ctx.restore();
+      });
+      ctx.restore();
     }
 
     function dibujarTextoAjustado(ctx, texto, x, y, anchoMax, tamInicial, estilo, familia, color, alin) {
@@ -1714,15 +1767,21 @@ ${URL_TYC}`;
         ? telefonoDigitos.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')
         : telefonoDigitos;
 
-      // Fecha y folio: jerarquía clara y separación del texto descriptivo impreso en la plantilla.
-      c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#111111';
-      c.font = "700 30px Inter, sans-serif";
-      c.fillText(textoSeguroPDF(d.fechaEmision, ''), 1060, 120);
-      c.font = "800 18px Inter, sans-serif";
-      c.fillText(textoSeguroPDF(folio, ''), 1060, 260);
+      // Fecha más visible en el espacio disponible del encabezado.
+      dibujarTextoAjustado(
+        c, textoSeguroPDF(d.fechaEmision, ''),
+        1060, 125, 420, 38, '800', "'Inter', sans-serif", '#111111', 'left'
+      );
+      // El folio queda inmediatamente debajo de la descripción impresa,
+      // con tamaño pequeño y ajuste horizontal para no invadir el encabezado.
+      dibujarTextoAjustado(
+        c, textoSeguroPDF(folio, ''),
+        1060, 220, 420, 18, '800', "'Inter', sans-serif", '#111111', 'left'
+      );
 
-      // Nombre dimensionado para aprovechar el área útil completa del recuadro negro.
-      dibujarNombreEnCaja(c, String(d.nombre || '').toUpperCase(), 772, 596, 1300, 270, 112);
+      // Rectángulo negro real: aprox. x=319..1227 / y=477..717.
+      // Se reserva margen interior para que ningún apellido toque los bordes.
+      dibujarNombreEnCaja(c, String(d.nombre || '').toUpperCase(), 773, 597, 820, 190, 90);
 
       // Campos inferiores ajustados a sus respectivas cápsulas; teléfono en formato XXX XXX XXXX.
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff';
@@ -1849,6 +1908,11 @@ ${URL_TYC}`;
     }
 
     async function construirPdfCEGBBase64(d) {
+      await Promise.all([
+        document.fonts.load("800 90px 'Blinker'"),
+        document.fonts.load("700 38px 'Inter'"),
+        document.fonts.load("800 18px 'Inter'")
+      ]);
       await document.fonts.ready;
       const extra=String(d.tipoCEGB||'ORDINARIA').toUpperCase()==='EXTRAORDINARIA';
       const tipoDoc=extra?'CEGB_E':'CEGB_O';
@@ -1875,10 +1939,25 @@ ${URL_TYC}`;
       return pdf.output('datauristring').split(',')[1];
     }
 
+    function normalizarBooleanoSORTEK(valor) {
+      if (valor === true || valor === 1) return true;
+      if (valor === false || valor === 0 || valor == null) return false;
+      const texto = String(valor).trim().toUpperCase();
+      return ['TRUE', '1', 'SI', 'SÍ', 'YES', 'OK'].includes(texto);
+    }
+
     function aplicarDatosServidor(data) {
       const maxBoletosPrevio = vendedorActivo ? Number(vendedorActivo.maxBoletos || 0) : null;
-      const cierreExtraPrevio = vendedorActivo ? Boolean(vendedorActivo.cierreExtraDefinitivo) : false;
-      vendedorActivo = data.vendedor;
+      const cierreExtraPrevio = vendedorActivo
+        ? normalizarBooleanoSORTEK(vendedorActivo.cierreExtraDefinitivo)
+        : false;
+      vendedorActivo = data.vendedor || {};
+      vendedorActivo.esCuentaClub = normalizarBooleanoSORTEK(vendedorActivo.esCuentaClub);
+      vendedorActivo.requiereCEGB = normalizarBooleanoSORTEK(vendedorActivo.requiereCEGB);
+      vendedorActivo.cierreOrdinarioValidado = normalizarBooleanoSORTEK(vendedorActivo.cierreOrdinarioValidado);
+      vendedorActivo.cegbExtraAutorizada = normalizarBooleanoSORTEK(vendedorActivo.cegbExtraAutorizada);
+      vendedorActivo.cierreExtraDefinitivo = normalizarBooleanoSORTEK(vendedorActivo.cierreExtraDefinitivo);
+      vendedorActivo.ventaExtraLiquidada = normalizarBooleanoSORTEK(vendedorActivo.ventaExtraLiquidada);
       if (maxBoletosPrevio !== null && Number(vendedorActivo.maxBoletos || 0) > maxBoletosPrevio) {
         ultimoFolio = ''; ultimoNombre = ''; ultimoTelefonoLimpio = ''; ultimoUrlPdf = '';
         document.getElementById('marcoBoleto')?.classList.add('oculto');
@@ -1910,7 +1989,7 @@ ${URL_TYC}`;
 
       localStorage.setItem('sortek_meta_cache_v2', JSON.stringify({ metaGlobal, totalVendidosGlobal, vendidosHoy, vendidosAyer, fechaRifaIso, topExtras }));
 
-      const esAdmin = vendedorActivo.rol === "ADMIN", esClub = Boolean(vendedorActivo.esCuentaClub);
+      const esAdmin = vendedorActivo.rol === "ADMIN", esClub = normalizarBooleanoSORTEK(vendedorActivo.esCuentaClub);
       document.getElementById('nombreVendedorActivo').textContent = vendedorActivo.nombre.toUpperCase();
       document.getElementById('metaVendedorActivo').textContent = esAdmin
         ? `ADMINISTRACIÓN FiDEICO · ${vendedorActivo.matricula}`
@@ -2243,8 +2322,10 @@ ${URL_TYC}`;
         const folio = vendedorActivo.serie + i;
         const vend = foliosVendidos.includes(folio);
         const rev = foliosEnRevision.includes(folio);
+        const estatusVenta = String(detallesVentas[folio]?.estatus || "OK").trim().toUpperCase();
+        const ventaContabilizable = vend && !["REVISION", "REGENERAR"].includes(estatusVenta);
         const bloq = vend || rev;
-        if (vend) { if (extra) vendExt++; else vendObl++; }
+        if (ventaContabilizable) { if (extra) vendExt++; else vendObl++; }
         if (!bloq && primerDisp === null) primerDisp = i;
 
         const op = document.createElement('option');
@@ -2262,12 +2343,14 @@ ${URL_TYC}`;
 
       const total = vendObl + vendExt;
       const completos = Number(vendedorActivo.obligatorios) > 0 && vendObl >= Number(vendedorActivo.obligatorios);
-      const cierreOk = Boolean(vendedorActivo.cierreOrdinarioValidado || String(miCierreOrd?.estatus || '').toUpperCase() === 'AVALADA' || vendedorActivo.esCuentaClub);
-      const procesoFinalizado = Boolean(vendedorActivo.cierreExtraDefinitivo);
-      const bloqueadoOrd = !vendedorActivo.esCuentaClub && completos && !cierreOk;
+      const cuentaClub = normalizarBooleanoSORTEK(vendedorActivo.esCuentaClub);
+      const cierreOk = normalizarBooleanoSORTEK(vendedorActivo.cierreOrdinarioValidado) ||
+        String(miCierreOrd?.estatus || '').toUpperCase() === 'AVALADA' || cuentaClub;
+      const procesoFinalizado = normalizarBooleanoSORTEK(vendedorActivo.cierreExtraDefinitivo);
+      const bloqueadoOrd = !cuentaClub && completos && !cierreOk;
       const estCEGBExtra = String(cegbExtraPendiente?.estatus || '').toUpperCase();
       const tieneCEGBPendiente = ['PENDIENTE_FIRMA','PENDIENTE_AVAL','RECHAZADA'].includes(estCEGBExtra);
-      const extraAutorizado = Boolean(vendedorActivo.cegbExtraAutorizada);
+      const extraAutorizado = normalizarBooleanoSORTEK(vendedorActivo.cegbExtraAutorizada);
       const todosHabilitadosVendidos = total >= Number(vendedorActivo.maxBoletos);
       const extrasEnCurso = vendExt > 0 && !procesoFinalizado;
 
@@ -2278,8 +2361,22 @@ ${URL_TYC}`;
 
       // Al terminar los ordinarios sin aval, desaparecen estadísticas y formularios:
       // quedan los folios verdes seleccionables y el panel de cierre.
-      const ocultarFormulario = bloqueadoOrd || procesoFinalizado || tieneCEGBPendiente || primerDisp === null;
+      const ocultarFormulario = bloqueadoOrd || procesoFinalizado || primerDisp === null;
+      console.info('[SORTEK] Estado de emisión:', {
+        serie: vendedorActivo.serie,
+        obligatorios: Number(vendedorActivo.obligatorios) || 0,
+        maxBoletos: Number(vendedorActivo.maxBoletos) || 0,
+        obligatoriosVendidosValidos: vendObl,
+        extrasVendidosValidos: vendExt,
+        foliosEnRevision: foliosEnRevision.length,
+        primerFolioDisponible: primerDisp,
+        cierreOrdinarioValidado: cierreOk,
+        procesoExtraDefinitivamenteCerrado: procesoFinalizado,
+        cierreOrdinarioBloqueaVenta: bloqueadoOrd,
+        formularioOculto: ocultarFormulario
+      });
       form?.classList.toggle('oculto', ocultarFormulario);
+      form?.setAttribute('aria-hidden', ocultarFormulario ? 'true' : 'false');
       aviso?.classList.toggle('oculto', !bloqueadoOrd);
       [resumen, ayuda, ayudaRev].forEach(el => el?.classList.toggle('oculto', bloqueadoOrd || procesoFinalizado));
       cont?.classList.remove('oculto');
@@ -3325,6 +3422,11 @@ ${URL_TYC}`;
     }
 
     async function construirPdfARFBase64(d) {
+      await Promise.all([
+        document.fonts.load("800 90px 'Blinker'"),
+        document.fonts.load("700 38px 'Inter'"),
+        document.fonts.load("800 18px 'Inter'")
+      ]);
       await document.fonts.ready;
       const extra=d.tipoCierre==='EXTRAORDINARIO',tipoDoc=extra?'ARF_E':'ARF_O';
       const [imgFrontal,imgTexto,imgAdmin,imgVend]=await Promise.all([
