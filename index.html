@@ -2378,6 +2378,10 @@ ${URL_TYC}`;
         primerFolioDisponible: primerDisp,
         primerDisponibleEsExtraordinario: primerDispEsExtra,
         cierreOrdinarioValidado: cierreOk,
+        autorizacionCEGBExtraAvalada: extraAutorizado,
+        autorizacionCEGBExtraPendiente: tieneCEGBPendiente,
+        todosFoliosHabilitadosVendidos: todosHabilitadosVendidos,
+        puedeSolicitarOAgregarExtra: puedeSolicitarExtra,
         procesoExtraDefinitivamenteCerrado: procesoFinalizado,
         cierreOrdinarioBloqueaVenta: bloqueadoOrd,
         cierreExtraBloqueaSiguienteFolio: bloqueoExtraSinDisponibilidadOrdinaria,
@@ -2395,7 +2399,11 @@ ${URL_TYC}`;
       );
       cont?.classList.remove('oculto');
 
-      const puedeSolicitarExtra = cierreOk && !procesoFinalizado && !tieneCEGBPendiente && todosHabilitadosVendidos;
+      // Primera autorización: basta con el cierre ordinario avalado.
+      // Siguientes folios: solo se habilita otro cuando ya se vendieron todos
+      // los folios extraordinarios previamente habilitados.
+      const puedeSolicitarExtra = cierreOk && !procesoFinalizado && !tieneCEGBPendiente &&
+        (!extraAutorizado || todosHabilitadosVendidos);
       if (btnExt) {
         btnExt.classList.toggle('oculto', vendedorActivo.esCuentaClub || !puedeSolicitarExtra);
         btnExt.disabled = !puedeSolicitarExtra;
