@@ -2378,9 +2378,6 @@ ${URL_TYC}`;
         primerFolioDisponible: primerDisp,
         primerDisponibleEsExtraordinario: primerDispEsExtra,
         cierreOrdinarioValidado: cierreOk,
-        autorizacionCEGBExtraAvalada: extraAutorizado,
-        autorizacionCEGBExtraPendiente: tieneCEGBPendiente,
-        todosFoliosHabilitadosVendidos: todosHabilitadosVendidos,
         procesoExtraDefinitivamenteCerrado: procesoFinalizado,
         cierreOrdinarioBloqueaVenta: bloqueadoOrd,
         cierreExtraBloqueaSiguienteFolio: bloqueoExtraSinDisponibilidadOrdinaria,
@@ -2398,11 +2395,14 @@ ${URL_TYC}`;
       );
       cont?.classList.remove('oculto');
 
-      // Primera autorización: basta con el cierre ordinario avalado.
-      // Siguientes folios: solo se habilita otro cuando ya se vendieron todos
-      // los folios extraordinarios previamente habilitados.
-      const puedeSolicitarExtra = cierreOk && !procesoFinalizado && !tieneCEGBPendiente &&
-        (!extraAutorizado || todosHabilitadosVendidos);
+      // El primer proceso extraordinario se solicita cuando todos los folios actuales
+      // (ordinarios y extras previamente habilitados) ya están vendidos.
+      // Tras el aval CEGB extraordinario, la misma condición permite habilitar el siguiente.
+      const paqueteActualCompleto =
+        vendObl >= Number(vendedorActivo.obligatorios || 0) &&
+        vendExt >= Number(vendedorActivo.extras || 0);
+      const puedeSolicitarExtra = cierreOk && !procesoFinalizado &&
+        !tieneCEGBPendiente && paqueteActualCompleto;
       if (btnExt) {
         btnExt.classList.toggle('oculto', vendedorActivo.esCuentaClub || !puedeSolicitarExtra);
         btnExt.disabled = !puedeSolicitarExtra;
